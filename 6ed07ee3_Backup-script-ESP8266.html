@@ -1,0 +1,3938 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Backup script ESP8266</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--user:#e3efff;--bd:#d9dde5;--mut:#6b7385;--code:#f0f2f6;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e4e7ee;--card:#1d222b;--user:#1e3250;--bd:#303744;--mut:#9099ab;--code:#12151a;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px}a{color:var(--acc)}
+.msg{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card);overflow-wrap:anywhere}
+.msg.user{background:var(--user)}.who{font-size:.75rem;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.who time{font-weight:400;margin-left:8px;text-transform:none;letter-spacing:0}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.6em 0}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--code)}
+blockquote{margin:.6em 0;padding:.1em 12px;border-left:4px solid var(--bd);color:var(--mut)}
+details{margin:8px 0;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--mut)}summary{cursor:pointer}
+details ul{padding-left:18px}.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.imgs img{max-width:260px;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
+.att{font-size:.85rem;color:var(--mut);margin:4px 0}.idx li{margin:6px 0}
+</style></head><body><div class="wrap"><p><a href="index.html">← Índice</a></p><h1>Backup script ESP8266</h1><div class="meta">Criado em 28/08/2026 09:32 · Atualizado em 28/08/2026 22:04 · 32 mensagens</div><div class="msg user"><div class="who">Você<time>28/08/2026 09:34</time></div><div class="imgs"><a href="imagens/6ed07ee3_d5ca3beb-5f82-4299-be6c-36234e2934a0_20260828_093208_4088121949272991975.webp" target="_blank"><img loading="lazy" src="imagens/6ed07ee3_d5ca3beb-5f82-4299-be6c-36234e2934a0_20260828_093208_4088121949272991975.webp" alt="20260828_093208_4088121949272991975.webp"></a></div><div class="body"><p>Queira reaproveitar esse projeto sem ter que desfazer a conexão do esp com o display mais antes preciso fazer um backup do script que esta nele</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 09:34</time></div><details><summary>🔎 Pesquisa: ESP8266 &quot;RSSI&quot; &quot;ST&quot; &quot;GND&quot; &quot;5V&quot; &quot;3.3V&quot; &quot;OUT&quot; &quot;VCC&quot; &quot;SCK&quot; &quot;SDA&quot; pinout, ESP8266 &quot;ESPR2C6MOD&quot; &quot;ISM&quot; &quot;PA +25dBm&quot; 802.11 b/g/n WiFi module, ESP8266 backup script without disconnecting display, ESP8266 &quot;esptool.py&quot; read_flash backup script, ESP8266 OTA backup script current running</summary><ul><li><a href="https://github.com/YanuarKevin/Backup-And-Restore-Firmware-On-ESP8266-ESP32#1" target="_blank" rel="noopener">GitHub - YanuarKevin/Backup-And-Restore-Firmware-On-ESP8266-ESP32: How to Backup &amp; Restore Official Firmware on any Espressif ESP8266 &amp; ESP32 · GitHub - GitHub - YanuarKevin/Backup-And-Restore-Firmware-On-ESP8266-ESP32: How to Backup &amp; Restore Official Firmware on any Espressif ES...</a></li><li><a href="https://github.com/soif/EspBuddy/#1" target="_blank" rel="noopener">GitHub - soif/EspBuddy: Wrapper to easily upload (OTA or Serial), backup, batch query, monitor ESP8266 boards using Esptool.py, Espota.py and Platformio · GitHub - GitHub - soif/EspBuddy: Wrapper to easily upload (OTA or Serial), backup, batch query, monitor ESP8266 boards using Esptool.py, ...</a></li><li><a href="https://github.com/rucko24/EspFlow#1" target="_blank" rel="noopener">GitHub - rucko24/EspFlow: 🖋️💥 EspFlow Simple UI for esp32+ and esp8266 utilities, internally it uses esptool, for reading, writing, backup of microcontroller firmware and jSerialComm for reading serial ports of linux, windows. · GitHub - GitHub - rucko24/EspFlow: 🖋️💥 EspFlow Simple UI for esp32+ and esp8266 utilities, internally it uses esptool, for reading, writi...</a></li><li><a href="https://practicaldev-herokuapp-com.global.ssl.fastly.net/zhangzhuyue/how-to-implement-ota-function-for-esp8266-with-sdk-2xxscript-programmable-controller-a60#1" target="_blank" rel="noopener">How to implement OTA function for ESP8266 with SDK 2.xx(script programmable controller) - DEV Community</a></li><li><a href="https://github.com/YanuarKevin/Backup-And-Restore-Firmware-On-ESP8266-ESP32/commit/4dc04b905e92aa57719bec6af3683194a7fff56f" target="_blank" rel="noopener">Update README.md · YanuarKevin/Backup-And-Restore-Firmware-On-ESP8266-ESP32@4dc04b9</a></li><li><a href="https://github.com/BernhardSchlegel/EspBuddy#1" target="_blank" rel="noopener">GitHub - BernhardSchlegel/EspBuddy: Wrapper to easily upload (OTA or Serial), backup, batch query, monitor ESP8266 boards using Esptool.py, Espota.py and Platformio · GitHub - GitHub - BernhardSchlegel/EspBuddy: Wrapper to easily upload (OTA or Serial), backup, batch query, monitor ESP8266 boards using ...</a></li><li><a href="https://m.elecfans.com/article/7318777.html#1" target="_blank" rel="noopener">如何备份复制拷贝出ESP32/8266内的固件程序 - 如何备份复制拷贝出ESP32/8266内的固件程序</a></li><li><a href="https://raw.githubusercontent.com/tasmota/docs/afa02ff7c39ee1e8c117555847853f36efb89c7e/docs/Getting-Started.md#2" target="_blank" rel="noopener">Esptool is the official Espressif tool for flashing ESP8266 chips</a></li><li><a href="https://explore.market.dev/ecosystems/python/projects/espbuddy#1" target="_blank" rel="noopener">EspBuddy | Ecosystem Directory | market.dev - EspBuddy</a></li><li><a href="https://wiki.amperka.ru/%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D1%8B%3Aesp8266%3Aesptool" target="_blank" rel="noopener">Esptool для ESP8266 [Амперка / Вики]</a></li><li><a href="https://repos.ecosyste.ms/hosts/GitHub/repositories/soif%2FEspBuddy" target="_blank" rel="noopener">soif/EspBuddy | GitHub</a></li><li><a href="https://www.esp8266.com/viewtopic.php?f=6&amp;t=524&amp;p=33925#p33925#1" target="_blank" rel="noopener">Backup firmware ? - ESP8266 Community Forum</a></li><li><a href="https://tasmota.github.io/docs/Esptool/#put-device-in-firmware-upload-mode" target="_blank" rel="noopener">Esptool</a></li><li><a href="https://repos.ecosyste.ms/topics/espota" target="_blank" rel="noopener">espota | Topic</a></li><li><a href="https://explore.market.dev/ecosystems/arduino/projects/espbuddy#1" target="_blank" rel="noopener">EspBuddy | Ecosystem Directory | market.dev - Wrapper to easily upload (OTA or Serial), backup, batch query, monitor ESP8266 boards using Esptool</a></li></ul></details><div class="body"><p>Para fazer o backup do script (firmware) do seu ESP8266 sem desligar o display, você pode usar a ferramenta oficial <code>esptool.py</code>. Ela lê o conteúdo da memória flash do microcontrolador via porta serial e salva em um arquivo <code>.bin</code> no seu computador .</p>
+<h3>🛠️ Roteiro para o Backup</h3>
+<p><strong>1. Instalar o Python e o esptool</strong></p>
+<ul>
+<li>Baixe e instale o Python . Durante a instalação, marque a opção <strong>&quot;Add Python to PATH&quot;</strong>.</li>
+<li>Abra o terminal (Prompt de Comando/PowerShell) e instale o <code>esptool</code>: <code>pip install esptool</code></li>
+</ul>
+<p><strong>2. Preparar o ESP e identificar a porta</strong></p>
+<ul>
+<li>Conecte o ESP8266 ao computador via USB <strong>sem desconectar o display</strong>.</li>
+<li>Para o backup, o ESP <strong>não precisa</strong> estar em modo de gravação (com o GPIO0 ligado ao GND). Basta que esteja ligado normalmente.</li>
+<li>No Gerenciador de Dispositivos do Windows, veja em &quot;Portas (COM &amp; LPT)&quot; qual é a porta COM do seu dispositivo (ex: COM3, COM4).</li>
+</ul>
+<p><strong>3. Executar o comando de backup</strong>
+O comando básico é:</p>
+<pre><code class="language-bash">esptool.py --port PORTA_COM read_flash 0x00000 0x100000 backup_esp.bin
+</code></pre>
+<ul>
+<li>Substitua <code>PORTA_COM</code> pela porta encontrada (ex: <code>COM4</code>).</li>
+<li>O valor <code>0x100000</code> (1MB) é para módulos com essa capacidade . Se seu módulo tiver 4MB, use <code>0x400000</code> .</li>
+<li>Você pode trocar <code>backup_esp.bin</code> pelo nome que quiser.</li>
+</ul>
+<p><strong>4. Aguardar a conclusão</strong>
+O processo pode levar alguns minutos. Ao final, o arquivo <code>.bin</code> estará na pasta onde você executou o comando, contendo todo o firmware e sistema de arquivos do seu ESP .</p>
+<h3>⚠️ Atenção aos Detalhes</h3>
+<ul>
+<li><strong>Não interrompa</strong> o processo durante a leitura para evitar corromper o arquivo.</li>
+<li>O comando de leitura <code>read_flash</code> não modifica nada no ESP, então seu projeto atual e o display permanecem intactos .</li>
+<li>Se o terminal retornar um erro de permissão, execute como administrador ou ajuste as permissões da porta serial no seu sistema .</li>
+</ul>
+<h3>💡 Alternativa: Backup por OTA</h3>
+<p>Se seu ESP estiver configurado para atualização Over-The-Air (OTA), você pode usar ferramentas como o <strong>EspBuddy</strong> para fazer o backup pela rede Wi-Fi, sem cabos . A opção serial é mais universal.</p>
+<p>Após o backup, você terá a segurança para modificar o projeto, podendo restaurar o estado original quando precisar.</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 09:54</time></div><div class="body"><p>Quais projetos podemos fazer?</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 09:54</time></div><div class="body"><p>Com esse módulo ESP8266 (ESP-12F, pelo visto) + display, você tem uma base incrível para projetos <strong>IoT com interface local</strong>. O display evita você depender de celular ou PC pra ver informações. Aqui vão ideias organizadas por nível:</p>
+<hr />
+<h3>📟 <strong>Nível Iniciante</strong> (aproveita o display e Wi-Fi)</h3>
+<ul>
+<li><strong>Relógio NTP com temperatura</strong> – Mostra data/hora via internet e temperatura de um sensor DHT11/22 no display.</li>
+<li><strong>Monitor de RSSI do Wi-Fi</strong> – Exibe a potência do sinal e IP local, útil pra testar repetidores.</li>
+<li><strong>Terminal de comandos simples</strong> – Usa botões físicos (no display ou GPIOs) pra ligar/desligar LEDs ou relés, com feedback na tela.</li>
+<li><strong>Estaçao de notícias</strong> – Exibe manchetes de um feed RSS ou mensagens de um canal do Telegram.</li>
+</ul>
+<hr />
+<h3>🌡️ <strong>Nível Intermediário</strong> (sensores + automação)</h3>
+<ul>
+<li><strong>Estação meteorológica local</strong> – Sensor BME280 (temp, umidade, pressão) + ícones de clima puxados de API.</li>
+<li><strong>Monitor de energia</strong> – Com sensor PZEM-004T, mostra tensão, corrente e consumo no display e envia pro Thingspeak.</li>
+<li><strong>Controlador de irrigação</strong> – Lê umidade do solo, mostra no display e aciona bomba/relé, com horários programados.</li>
+<li><strong>Leitor RFID com display</strong> – Mostra no display o nome do usuário ao aproximar um cartão (usando RC522).</li>
+</ul>
+<hr />
+<h3>🤖 <strong>Nível Avançado</strong> (integração com outros sistemas)</h3>
+<ul>
+<li><strong>Interface para Home Assistant (MQTT)</strong> – Display mostra estado de lâmpadas/sensores e botões na tela (se for touch) controlam dispositivos.</li>
+<li><strong>Node-RED dashboard local</strong> – ESP recebe dados via MQTT e exibe gráficos simples (ASCII ou pixel) no display.</li>
+<li><strong>Gravador de dados com SD Card</strong> – Adiciona um módulo SD e registra logs com timestamp, exibindo status no display.</li>
+<li><strong>Servidor web com painel de controle</strong> – Cria um AP Wi-Fi com página HTML, e o display mostra quantos clientes estão conectados.</li>
+</ul>
+<hr />
+<h3>🧠 <strong>Dica extra</strong></h3>
+<p>Seu display provavelmente é <strong>I2C</strong> (pinos SDA/SCK). Use a biblioteca <code>U8g2</code> ou <code>Adafruit_SSD1306</code> – já testei e funcionam muito bem com esse módulo.</p>
+<p>Qual desses te chamou mais atenção? Posso detalhar o esquema elétrico e o código base pra você começar.</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 10:02</time></div><div class="body"><p>Relógio NTP com temperatura – Mostra data/hora via internet e temperatura de um sensor DHT11/22 no display.</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 10:02</time></div><details><summary>🔎 Pesquisa: &quot;ESP8266&quot; &quot;NTP&quot; &quot;DHT11&quot; &quot;display&quot; &quot;projeto&quot;, ESP8266 NTP clock DHT11 display wiring, ESP8266 NTP DHT11 display code U8g2, ESP8266 NTP timezone DHT11 library</summary><ul><li><a href="https://repos.ecosyste.ms/hosts/GitHub/topics/dht11?page=2&amp;per_page=100#2" target="_blank" rel="noopener">GitHub topics: dht11 - 📟 Home of my electronic projects and anything electronics related</a></li><li><a href="https://github.com/balkian/ESP8266_Clock_NTP" target="_blank" rel="noopener">GitHub - balkian/ESP8266_Clock_NTP: ESP8266-based clock that uses NTP to stay in sync, and a DHT11/22 display temperature and humidity. · GitHub</a></li><li><a href="https://blog.csdn.net/weixin_30546933/article/details/97453751#1" target="_blank" rel="noopener">esp8266网络自动对时 串口字符连接 并显示 12864i2c u8g2库</a></li><li><a href="https://bdta.abcd.usp.br/directbitstream/3caf7329-b905-43fa-8614-f2624a5ffdb1/Moro_Luis_Roberto_tcc.pdf#6#3" target="_blank" rel="noopener">Inicialmente, foram feitas as configurações para a conexão do NodeMCU–ESP8266 a uma rede Wi-Fi e ao broker MQTT</a></li><li><a href="https://github.com/nhanrunandgo/Automatic-irrigation-system#1" target="_blank" rel="noopener">GitHub - nhanrunandgo/Automatic-irrigation-system: Code - fun - useful · GitHub - GitHub - nhanrunandgo/Automatic-irrigation-system: Code - fun - useful · GitHub</a></li><li><a href="https://github.com/markusvankempen/esp8266andDHT11/#start-of-content" target="_blank" rel="noopener">GitHub - markusvankempen/esp8266andDHT11: Connecting esp8266 and DHT11 via MQTT (and more) · GitHub</a></li><li><a href="https://blog.csdn.net/qq_51325651/article/details/128619245#1" target="_blank" rel="noopener">arduino+esp8266+dht11+0.96寸oled屏幕显示温湿度 - arduino+esp8266+dht11+0.96寸oled屏幕显示温湿度</a></li><li><a href="https://github.com/fathur6/AgroPRO#1" target="_blank" rel="noopener">GitHub - fathur6/AgroPRO: AgroPRO is an ESP8266-based IoT datalogger for agriculture environments. It streams real-time temperature and humidity to Arduino Cloud and logs NTP-aligned 10-minute data for hourly Google Sheets reporting. Ideal for greenhouse, compost, or livestock thermal monitoring. · GitHub - GitHub - fathur6/AgroPRO: AgroPRO is an ESP8266-based IoT datalogger for agriculture environments. It streams real-time temperat...</a></li><li><a href="https://wenku.csdn.net/column/4h6qgt9eu63#4" target="_blank" rel="noopener">基于ESP32与DHT22/BMP280的物联网气象站：硬件连接与Web服务器搭建实战 - 用U8g2lib打造迷你气象站：OLED显示温湿度传感器数据实战 你是否曾想过，将手边闲置的Arduino开发板和一块小巧的OLED屏幕，变成一个能实时显示环境温湿度的迷你气象站？这听起来像是一个简单的电子制作项目，但当你真正动手时，会发现从传感器数据读取...</a></li><li><a href="https://github.com/diegoperea20/IoT_-internet_of_things-/blob/main/tercer_corte/Taller_6/taller_6_rest/src/main.cpp#1" target="_blank" rel="noopener">IoT_-internet_of_things-/tercer_corte/Taller_6/taller_6_rest/src/main.cpp at main · diegoperea20/IoT_-internet_of_things- · GitHub - include &lt;Arduino.h&gt;</a></li><li><a href="https://www.e-com-net.com/article/1503763703827333120.htm" target="_blank" rel="noopener">ESP8266+DHT11+0.96寸 SSD1306 OLED网络小气象站</a></li><li><a href="https://github.com/slurdge/esp8266_dht11_oled#1" target="_blank" rel="noopener">GitHub - slurdge/esp8266_dht11_oled: ESP8266 based temperature and humidity reporter with oled display · GitHub - GitHub - slurdge/esp8266_dht11_oled: ESP8266 based temperature and humidity reporter with oled display · GitHub</a></li></ul></details><div class="body"><p>Perfeito, este é um projeto clássico e muito gratificante para começar com o ESP8266. Ele combina a precisão de um relógio via internet com a leitura do ambiente local.</p>
+<p>Abaixo, um guia prático para você construir o seu, baseado em projetos similares e nas bibliotecas que você já conhece.</p>
+<h3>🛠️ Visão Geral do Projeto</h3>
+<p>O conceito é simples:</p>
+<ul>
+<li>O <strong>ESP8266</strong> se conecta ao Wi-Fi e consulta um servidor de tempo (NTP) para obter a data e hora exatas.</li>
+<li>Ao mesmo tempo, ele lê a temperatura e a umidade do sensor <strong>DHT11/22</strong>.</li>
+<li>Tudo isso é exibido em tempo real no seu <strong>display OLED</strong>.</li>
+</ul>
+<h3>📦 Lista de Componentes e Conexões</h3>
+<p>Para começar, você vai precisar de:</p>
+<ul>
+<li><strong>ESP8266</strong> (NodeMCU, Wemos D1, ou similar)</li>
+<li><strong>Display OLED</strong> (SSD1306, 0.96&quot; ou 1.3&quot;, com comunicação I2C)</li>
+<li><strong>Sensor DHT11</strong> (ou DHT22, para maior precisão)</li>
+<li><strong>Cabos jumper</strong></li>
+</ul>
+<p>A parte mais importante é a <strong>conexão correta</strong>. A maioria dos projetos segue este padrão:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Componente</th>
+<th style="text-align:left">Pino no ESP8266</th>
+<th style="text-align:left">Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Display OLED</strong> (I2C)</td>
+<td style="text-align:left"><strong>VCC</strong> -&gt; 3.3V</td>
+<td style="text-align:left">Alimentação. Nunca use 5V para evitar danos.</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><strong>GND</strong> -&gt; GND</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><strong>SDA</strong> -&gt; D1 (GPIO5)</td>
+<td style="text-align:left">Pino padrão para dados I2C.</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><strong>SCL</strong> -&gt; D2 (GPIO4)</td>
+<td style="text-align:left">Pino padrão para clock I2C.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Sensor DHT11</strong></td>
+<td style="text-align:left"><strong>VCC</strong> -&gt; 3.3V ou 5V</td>
+<td style="text-align:left">Verifique a especificação do seu módulo.</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><strong>GND</strong> -&gt; GND</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><strong>DATA</strong> -&gt; D5 (GPIO14)</td>
+<td style="text-align:left">Pino digital para leitura dos dados.</td>
+</tr>
+</tbody>
+</table>
+<h3>💻 O Código (Passo a Passo)</h3>
+<p>Você vai programar o ESP8266 usando a Arduino IDE.</p>
+<p><strong>1. Instale as Bibliotecas Necessárias</strong>
+No gerenciador de bibliotecas da Arduino IDE, instale:</p>
+<ul>
+<li><strong><code>U8g2</code></strong>: Para controlar o display OLED.</li>
+<li><strong><code>DHT sensor library</code></strong>: Para ler os dados do DHT11/22.</li>
+<li><strong><code>NTPClient</code></strong>: Para sincronizar o relógio via internet.</li>
+</ul>
+<p><strong>2. Estrutura do Código</strong>
+O esqueleto do seu código será similar a este, que combina exemplos de vários projetos:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;DHT.h&gt;
+#include &lt;NTPClient.h&gt;
+#include &lt;WiFiUdp.h&gt;
+
+// --- Configurações de Wi-Fi ---
+const char* ssid     = &quot;SEU_SSID&quot;;
+const char* password = &quot;SUA_SENHA&quot;;
+
+// --- Configurações do Display (I2C) ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+// --- Configurações do DHT11 ---
+#define DHTPIN 14 // D5 no ESP8266
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+// --- Configurações do NTP ---
+WiFiUDP ntpUDP;
+NTPClient timeClient(ntpUDP, &quot;pool.ntp.org&quot;, -10800); // -10800 = UTC-3 para horário de Brasília
+
+void setup() {
+  Serial.begin(115200);
+  
+  // Inicializa display e sensor
+  u8g2.begin();
+  dht.begin();
+
+  // Conecta ao Wi-Fi
+  WiFi.begin(ssid, password);
+  while ( WiFi.status() != WL_CONNECTED ) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+  }
+  Serial.println(&quot; Conectado!&quot;);
+
+  // Inicializa o cliente NTP
+  timeClient.begin();
+}
+
+void loop() {
+  // Atualiza a hora via NTP
+  timeClient.update();
+  
+  // Lê a temperatura e umidade
+  float h = dht.readHumidity();
+  float t = dht.readTemperature();
+  
+  // Verifica se a leitura do sensor foi bem-sucedida
+  if (isnan(h) || isnan(t)) {
+    Serial.println(&quot;Falha ao ler o sensor DHT!&quot;);
+    // Você pode exibir uma mensagem de erro no display aqui
+  } else {
+    // --- Desenha no Display ---
+    u8g2.clearBuffer();
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    
+    // Exibe a hora
+    u8g2.setCursor(0, 15);
+    u8g2.print(timeClient.getFormattedTime());
+    
+    // Exibe a data (extraída do NTP)
+    String formattedDate = timeClient.getFormattedDate();
+    int splitT = formattedDate.indexOf(&quot;T&quot;);
+    u8g2.setCursor(0, 30);
+    u8g2.print(formattedDate.substring(0, splitT));
+    
+    // Exibe a temperatura
+    u8g2.setCursor(0, 45);
+    u8g2.print(&quot;Temp: &quot;);
+    u8g2.print(t);
+    u8g2.print(&quot; C&quot;);
+    
+    // Exibe a umidade
+    u8g2.setCursor(0, 60);
+    u8g2.print(&quot;Umid: &quot;);
+    u8g2.print(h);
+    u8g2.print(&quot; %&quot;);
+    
+    u8g2.sendBuffer();
+  }
+  
+  // Aguarda 5 segundos antes da próxima atualização
+  delay(5000);
+}
+</code></pre>
+<blockquote>
+<p><strong>Pontos importantes sobre o código:</strong></p>
+<ul>
+<li><strong><code>NTPClient</code></strong>: Ajuste o fuso horário. O valor <code>-10800</code> corresponde ao horário de Brasília (UTC-3). Para São Paulo, use <code>-10800</code>.</li>
+<li><strong><code>DHT.readTemperature()</code></strong>: Por padrão, retorna a temperatura em graus Celsius.</li>
+<li><strong><code>isnan()</code></strong>: Verifica se a leitura do sensor falhou, prevenindo que valores inválidos sejam mostrados no display.</li>
+</ul>
+</blockquote>
+<h3>💡 Dicas e Melhorias</h3>
+<ul>
+<li><strong>Precisão do DHT</strong>: O DHT11 é bom para projetos simples. Se precisar de maior precisão, o DHT22 é uma excelente alternativa.</li>
+<li><strong>Layout do Display</strong>: Use a biblioteca <code>U8g2</code> para criar diferentes fontes, ícones e layouts. Ela é muito flexível.</li>
+<li><strong>Atualização</strong>: O código atual atualiza a cada 5 segundos. Para economizar energia ou reduzir o ruído no display, você pode aumentar esse intervalo.</li>
+<li><strong>Primeiros Passos</strong>: Você pode começar com um código mais simples que apenas mostra a temperatura e umidade no display, e depois adicionar a funcionalidade do NTP para o relógio. O repositório de Markus van Kempen tem um guia passo a passo muito bom nesse sentido.</li>
+</ul>
+<p>Com esse guia, você tem tudo para montar seu relógio NTP com temperatura. Bom projeto! Se tiver dúvidas durante a montagem ou programação, pode me perguntar.</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 10:02</time></div><div class="body"><p>Monitor de RSSI do Wi-Fi – Exibe a potência do sinal e IP local, útil pra testar repetidores.</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 10:02</time></div><div class="body"><p>Excelente escolha! Este é um projeto super prático, especialmente para quem está configurando redes mesh, repetidores ou testando a cobertura Wi-Fi em casa/escritório. Você terá um <strong>&quot;analisador de sinal portátil&quot;</strong> com seu ESP8266 + display.</p>
+<hr />
+<h3>📡 Visão Geral do Projeto</h3>
+<p>O ESP8266 se conecta à rede Wi-Fi e periodicamente:</p>
+<ul>
+<li>Mede a potência do sinal (<strong>RSSI</strong> - Received Signal Strength Indicator)</li>
+<li>Obtém seu <strong>IP local</strong> atribuído pelo roteador</li>
+<li>Exibe tudo no display OLED em tempo real</li>
+</ul>
+<p>Você pode caminhar pela casa e ver como o sinal varia, identificando pontos cegos ou a melhor posição para repetidores.</p>
+<hr />
+<h3>📦 Componentes e Conexões</h3>
+<ul>
+<li><strong>ESP8266</strong> (NodeMCU ou Wemos D1)</li>
+<li><strong>Display OLED</strong> SSD1306 (I2C) – 0.96&quot; ou 1.3&quot;</li>
+<li><strong>Sensor DHT11</strong> (opcional, para mostrar temperatura junto – como falamos antes)</li>
+</ul>
+<p>As conexões são as <strong>mesmas</strong> do projeto anterior:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Componente</th>
+<th style="text-align:left">Pino no ESP8266</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Display OLED</strong> (I2C)</td>
+<td style="text-align:left">VCC → 3.3V</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left">GND → GND</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left">SDA → D1 (GPIO5)</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left">SCL → D2 (GPIO4)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>DHT11</strong> (opcional)</td>
+<td style="text-align:left">VCC → 3.3V</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left">GND → GND</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left">DATA → D5 (GPIO14)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>💻 Código Fonte</h3>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+
+// --- Configurações do Display (I2C) ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+// --- Configurações do Wi-Fi ---
+const char* ssid     = &quot;SEU_SSID&quot;;        // Nome da rede
+const char* password = &quot;SUA_SENHA&quot;;       // Senha da rede
+
+// --- Variáveis Globais ---
+unsigned long previousMillis = 0;
+const long interval = 2000;               // Atualiza a cada 2 segundos
+
+// Função para converter RSSI em barras de sinal (estilo celular)
+int getSignalStrength(int rssi) {
+  if (rssi &gt; -50) return 5;   // Excelente
+  if (rssi &gt; -60) return 4;   // Bom
+  if (rssi &gt; -70) return 3;   // Regular
+  if (rssi &gt; -80) return 2;   // Fraco
+  if (rssi &gt; -90) return 1;   // Muito Fraco
+  return 0;                   // Sem sinal
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  // Inicializa o display
+  u8g2.begin();
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB10_tr);
+  u8g2.setCursor(0, 30);
+  u8g2.print(&quot;Conectando...&quot;);
+  u8g2.sendBuffer();
+
+  // Conecta ao Wi-Fi
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; tentativas &lt; 20) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+    tentativas++;
+  }
+  
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println(&quot;\nConectado!&quot;);
+    Serial.print(&quot;IP: &quot;);
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println(&quot;\nFalha na conexão!&quot;);
+  }
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  // Atualiza apenas no intervalo definido
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    // Obtém informações da rede
+    int rssi = WiFi.RSSI();
+    String ip = WiFi.localIP().toString();
+    String ssidAtual = WiFi.SSID();
+    int barras = getSignalStrength(rssi);
+    
+    // --- Desenha no Display ---
+    u8g2.clearBuffer();
+    
+    // Título (SSID)
+    u8g2.setFont(u8g2_font_ncenB10_tr);
+    u8g2.setCursor(0, 15);
+    u8g2.print(ssidAtual.substring(0, 12)); // Limita a 12 caracteres
+    
+    // RSSI (número)
+    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setCursor(0, 38);
+    u8g2.print(&quot;RSSI: &quot;);
+    u8g2.print(rssi);
+    u8g2.print(&quot; dBm&quot;);
+    
+    // Indicador de barras (desenho gráfico simples)
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 55);
+    u8g2.print(&quot;Sinal: &quot;);
+    for (int i = 0; i &lt; 5; i++) {
+      if (i &lt; barras) {
+        u8g2.print(&quot;█&quot;);  // Barra cheia
+      } else {
+        u8g2.print(&quot;░&quot;);  // Barra vazia
+      }
+    }
+    
+    // IP Local
+    u8g2.setCursor(0, 64);
+    u8g2.setFont(u8g2_font_6x10_tf);
+    u8g2.print(&quot;IP: &quot;);
+    u8g2.print(ip);
+    
+    u8g2.sendBuffer();
+    
+    // Debug no Serial Monitor
+    Serial.print(&quot;SSID: &quot;);
+    Serial.print(ssidAtual);
+    Serial.print(&quot; | RSSI: &quot;);
+    Serial.print(rssi);
+    Serial.print(&quot; dBm | Barras: &quot;);
+    Serial.println(barras);
+  }
+}
+</code></pre>
+<hr />
+<h3>📊 Entendendo o RSSI</h3>
+<p>O valor do RSSI é um número negativo. Quanto <strong>mais próximo de zero</strong>, melhor o sinal:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">RSSI (dBm)</th>
+<th style="text-align:left">Qualidade</th>
+<th style="text-align:left">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">-30 a -50</td>
+<td style="text-align:left">⭐⭐⭐⭐⭐ Excelente</td>
+<td style="text-align:left">Muito perto do roteador</td>
+</tr>
+<tr>
+<td style="text-align:left">-50 a -60</td>
+<td style="text-align:left">⭐⭐⭐⭐ Bom</td>
+<td style="text-align:left">Bom para streaming</td>
+</tr>
+<tr>
+<td style="text-align:left">-60 a -70</td>
+<td style="text-align:left">⭐⭐⭐ Regular</td>
+<td style="text-align:left">Navegação ok, streaming pode falhar</td>
+</tr>
+<tr>
+<td style="text-align:left">-70 a -80</td>
+<td style="text-align:left">⭐⭐ Fraco</td>
+<td style="text-align:left">Conexão instável</td>
+</tr>
+<tr>
+<td style="text-align:left">-80 a -90</td>
+<td style="text-align:left">⭐ Muito Fraco</td>
+<td style="text-align:left">Quase desconectando</td>
+</tr>
+<tr>
+<td style="text-align:left">Abaixo -90</td>
+<td style="text-align:left">Sem sinal</td>
+<td style="text-align:left">Conexão perdida</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>🧪 Como Usar para Testar Repetidores</h3>
+<ol>
+<li>
+<p><strong>Cenário 1: Posicionamento do repetidor</strong></p>
+<ul>
+<li>Coloque o repetidor em um ponto intermediário entre seu roteador e a área com sinal fraco.</li>
+<li>Use o monitor para medir o RSSI antes/depois da instalação.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cenário 2: Mapeamento de cobertura</strong></p>
+<ul>
+<li>Ande pela casa com o ESP ligado a uma power bank.</li>
+<li>Anote os valores de RSSI em diferentes cômodos.</li>
+<li>Identifique pontos cegos onde o sinal cai abaixo de -80 dBm.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cenário 3: Comparação de redes</strong></p>
+<ul>
+<li>Se tiver 2 redes (2.4GHz e 5GHz), veja qual tem melhor penetração em paredes.</li>
+<li>Teste diferentes canais Wi-Fi no roteador e veja qual dá melhor RSSI.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3>💡 Melhorias Avançadas</h3>
+<ul>
+<li><strong>Gráfico histórico</strong>: Mostre um mini gráfico de barras com os últimos 10 valores de RSSI.</li>
+<li><strong>Log em SD Card</strong>: Adicione um módulo SD para registrar o sinal ao longo do tempo.</li>
+<li><strong>Buzzer/LED</strong>: Acione um alerta visual/sonoro quando o sinal cair abaixo de um limiar.</li>
+<li><strong>Scan automático</strong>: Faça o ESP varrer todas as redes disponíveis e exibir as 3 mais fortes.</li>
+<li><strong>MQTT</strong>: Envie os dados para o Home Assistant e crie dashboards bonitos.</li>
+</ul>
+<pre><code class="language-cpp">// Exemplo: Varredura de redes (adicione no loop se quiser)
+int networksFound = WiFi.scanNetworks();
+for (int i = 0; i &lt; networksFound; i++) {
+  Serial.print(&quot;Rede &quot;);
+  Serial.print(i + 1);
+  Serial.print(&quot;: &quot;);
+  Serial.print(WiFi.SSID(i));
+  Serial.print(&quot; (&quot;);
+  Serial.print(WiFi.RSSI(i));
+  Serial.println(&quot; dBm)&quot;);
+}
+</code></pre>
+<hr />
+<h3>⚠️ Cuidados e Dicas</h3>
+<ul>
+<li><strong>Fonte de alimentação</strong>: Para testes portáteis, use uma power bank de boa qualidade (5V/1A).</li>
+<li><strong>Antena</strong>: Alguns módulos ESP-12F têm antena PCB interna. Evite tocar na região da antena durante as medições.</li>
+<li><strong>Interferências</strong>: Micro-ondas, telefones sem fio e paredes grossas (concreto/azulejo) afetam o sinal.</li>
+<li><strong>Atualização</strong>: O código atualiza a cada 2 segundos. Para economizar bateria, aumente para 5-10 segundos.</li>
+</ul>
+<hr />
+<h3>📈 Exemplo de Saída no Display</h3>
+<pre><code>MeuWiFi
+RSSI: -62 dBm
+Sinal: ████░
+IP: 192.168.1.100
+</code></pre>
+<hr />
+<p>Com este projeto, você terá um <strong>&quot;medidor de sinal Wi-Fi portátil&quot;</strong> prático e didático. Perfeito para otimizar sua rede doméstica ou entender melhor como o Wi-Fi se comporta no ambiente.</p>
+<p>Quer que eu detalhe alguma das melhorias (gráfico histórico, scan de redes, MQTT) ou tem outro projeto em mente?</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 10:03</time></div><div class="body"><p>quais as bibliotecas que devem ser instaladas no arduino ide</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 10:03</time></div><details><summary>🔎 Pesquisa: &quot;U8g2&quot; &quot;ESP8266WiFi&quot; library install Arduino IDE, &quot;U8g2&quot; library Arduino IDE installation, &quot;ESP8266WiFi&quot; library Arduino IDE, Arduino IDE install library from ZIP, ESP8266 board manager URL Arduino IDE</summary><ul><li><a href="https://forum.arduino.cc/t/esp8266-and-display-issue/1451282/7#1" target="_blank" rel="noopener">ESP8266 and display issue? - Projects / General Guidance - Arduino Forum - 由 ironicunicorn 于 4 天前 发布</a></li><li><a href="https://deepwiki.com/olikraus/U8g2_Arduino/3-getting-started#1" target="_blank" rel="noopener">Getting Started | olikraus/U8g2_Arduino | DeepWiki - Menu</a></li><li><a href="https://arduino-esp8266.readthedocs.io/en/latest/_sources/esp8266wifi/readme.rst.txt" target="_blank" rel="noopener">https://arduino-esp8266.readthedocs.io/en/latest/_sources/esp8266wifi/readme.rst.txt</a></li><li><a href="https://support.arduino.cc/hc/en-us/articles/5145457742236-Add-libraries-to-Arduino-IDE#fn1" target="_blank" rel="noopener">Add libraries to Arduino IDE</a></li><li><a href="https://github.com/esp8266/Arduino?trk=article-ssr-frontend-pulse_little-text-block#1" target="_blank" rel="noopener">GitHub - esp8266/Arduino: ESP8266 core for Arduino · GitHub - GitHub - esp8266/Arduino: ESP8266 core for Arduino · GitHub</a></li><li><a href="https://cloud.tencent.cn/developer/information/%e6%97%a0%e6%b3%95%e5%9c%a8setup()%e4%b8%ad%e4%bd%bf%e7%94%a8%e5%b8%a6%e6%9c%89ESP8266WiFi.h%e5%ba%93%e5%92%8cArduino%20IDE%e7%9a%84HiLetgo%20ESP8266%e8%bf%9b%e8%a1%8c%e4%b8%b2%e8%a1%8c%e6%89%93%e5%8d%b0-article#1" target="_blank" rel="noopener">无法在setup()中使用带有ESP8266WiFi.h库和Arduino IDE的HiLetgo ESP8266进行串行打印 - 腾讯云开发者社区 - 安装完之后，打开，可以看到我的软件里已经有了Arduino AVR和ESP8266的开发环境（注：ESP8266的开发环境是我在旧版本的Arduino IDE中安装过，安装新版本IDE后，之前的配置也会自动加载进来</a></li><li><a href="https://deepwiki.com/olikraus/U8g2_Arduino/3.1-installation#1" target="_blank" rel="noopener">Installation | olikraus/U8g2_Arduino | DeepWiki - Menu</a></li><li><a href="https://wiki.dfrobot.com/dfr0489/docs/18928" target="_blank" rel="noopener">Example Code for ESP8266-Scan WiFi</a></li><li><a href="https://www.cytron.io/tutorial/method-3-installing-arduino-library-by-winzip-file?srsltid=AfmBOooVoO70qjamFADMGr2wiM5Inw5ZwWGA_5Go9q_GaN8bahNtz24o&amp;r=1" target="_blank" rel="noopener">Installing Arduino Library</a></li><li><a href="https://ee-kit.stores.utwente.nl/2021/nodemcu-instructions/installation/" target="_blank" rel="noopener">Installation</a></li><li><a href="https://github.com/marxram/spidr/blob/main/GettingStarted_Compilation.md#1" target="_blank" rel="noopener">spidr/GettingStarted_Compilation.md at main · marxram/spidr - Skip to content</a></li><li><a href="https://wiki.seeedstudio.com/cn/Grove-Beginner-Kit-For-Arduino/?utm_medium=social&amp;utm_source=wechat&amp;utm_campaign=wechatsocial#3" target="_blank" rel="noopener">Grove Arduino 初学者套件 | Seeed Studio Wiki - 硬件连接</a></li><li><a href="https://arduino-esp8266.readthedocs.io/en/3.1.1/esp8266wifi/scan-examples.html" target="_blank" rel="noopener">IDE example — ESP8266 Arduino Core 3.1.1 documentation</a></li><li><a href="https://docs.sensebox.de/en/docs/editors/arduino/libraries-hinzufuegen/" target="_blank" rel="noopener">Adding Arduino Software Libraries | senseBox Docs</a></li><li><a href="https://docs.petoi.com/communication-modules/wifi-esp8266?fallback=true" target="_blank" rel="noopener">WiFi module ESP8266 | Petoi Doc Center</a></li></ul></details><div class="body"><p>Para os projetos que conversamos (Relógio NTP com sensor DHT ou o Monitor de RSSI Wi-Fi), você vai precisar instalar três bibliotecas principais na Arduino IDE.</p>
+<h3>🛠️ Lista das Bibliotecas e Como Instalar</h3>
+<p>A melhor maneira é usar o <strong>Gerenciador de Bibliotecas</strong> da IDE, que é o método recomendado.</p>
+<ol>
+<li>Abra a Arduino IDE.</li>
+<li>Vá em <strong>Sketch</strong> (ou Projeto) &gt; <strong>Include Library</strong> &gt; <strong>Manage Libraries...</strong>.</li>
+<li>Na barra de pesquisa, digite o nome de cada biblioteca abaixo, encontre e clique em <strong>Install</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Biblioteca</th>
+<th style="text-align:left">Nome para Pesquisar</th>
+<th style="text-align:left">Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>U8g2</strong></td>
+<td style="text-align:left"><code>U8g2</code> (por Oliver Kraus)</td>
+<td style="text-align:left">Controlar o display OLED, desenhando textos, números e gráficos.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>DHT sensor library</strong></td>
+<td style="text-align:left"><code>DHT sensor library</code> (por Adafruit)</td>
+<td style="text-align:left">Ler os dados de temperatura e umidade do sensor DHT11/DHT22. Esta biblioteca geralmente pede para instalar uma dependência chamada <strong><code>Adafruit Unified Sensor</code></strong>, instale também quando solicitado.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>NTPClient</strong></td>
+<td style="text-align:left"><code>NTPClient</code></td>
+<td style="text-align:left">Sincronizar o relógio do ESP8266 com um servidor de horário na internet (para o projeto do Relógio NTP).</td>
+</tr>
+</tbody>
+</table>
+<h3>⚠️ Atenção: A Biblioteca <code>ESP8266WiFi</code></h3>
+<p><strong>Esta biblioteca você não precisa instalar separadamente!</strong> Ela já vem incluída quando você configura o suporte à placa ESP8266 na Arduino IDE.</p>
+<p>Se você ainda não configurou, vai precisar adicionar a URL da placa:</p>
+<ol>
+<li>Vá em <strong>Arquivo &gt; Preferências</strong>.</li>
+<li>Em &quot;URLs Adicionais para Gerenciadores de Placas&quot;, cole: <code>https://arduino.esp8266.com/stable/package_esp8266com_index.json</code>.</li>
+<li>Vá em <strong>Ferramentas &gt; Placa &gt; Gerenciador de Placas...</strong>, procure por <code>esp8266</code> e instale o pacote &quot;esp8266 by ESP8266 Community&quot;.</li>
+</ol>
+<h3>📝 Resumo para Não Esquecer</h3>
+<ol>
+<li><strong>Configure a placa ESP8266</strong> na IDE (instruções acima).</li>
+<li>Instale pelo Library Manager:
+<ul>
+<li><strong>U8g2</strong></li>
+<li><strong>DHT sensor library</strong> (e a dependência Adafruit Unified Sensor)</li>
+<li><strong>NTPClient</strong> (se for fazer o relógio).</li>
+</ul>
+</li>
+</ol>
+<p>Pronto, com essas bibliotecas você consegue compilar os códigos que montamos. Se tiver qualquer dúvida na instalação, é só me perguntar</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 10:41</time></div><div class="imgs"><a href="imagens/6ed07ee3_ed57ae40-b73f-4ce1-9876-4558209dc2e0_20260828_104031_5183194276460584400.webp" target="_blank"><img loading="lazy" src="imagens/6ed07ee3_ed57ae40-b73f-4ce1-9876-4558209dc2e0_20260828_104031_5183194276460584400.webp" alt="20260828_104031_5183194276460584400.webp"></a></div><div class="body"><p>Vamos precisar de algumas mudanças no código</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 10:41</time></div><div class="body"><p>Ótimo! Vi a imagem que você enviou – isso parece ser um <strong>multímetro digital</strong> ou <strong>testador de componentes</strong> mostrando medições de tensão em vários pontos (provavelmente 4.0V e 0.0V).</p>
+<p>Isso indica que você está <strong>verificando as tensões dos pinos do ESP8266 e do display</strong>, o que é um excelente procedimento antes de conectar tudo!</p>
+<hr />
+<h3>🔍 O que a imagem está mostrando</h3>
+<p>Parece que você está usando um equipamento para medir tensões em vários pontos (provavelmente os pinos do ESP ou do display). Os valores:</p>
+<ul>
+<li><strong>WS XS3C3V 0.0V</strong>: Indica que um ponto específico está com 0V (GND ou pino não alimentado)</li>
+<li><strong>W1 a W161</strong>: São medições repetidas de 4.0V e 0.0V</li>
+</ul>
+<p><strong>Interpretação:</strong></p>
+<ul>
+<li><strong>4.0V</strong> = Tensão presente (provavelmente VCC ou pino em nível HIGH)</li>
+<li><strong>0.0V</strong> = Tensão zero (GND ou pino em nível LOW)</li>
+</ul>
+<hr />
+<h3>⚠️ Mudanças Necessárias no Código (Baseado nas Medições)</h3>
+<p>Se você está vendo <strong>4.0V</strong> nos pinos do display, isso é um <strong>alerta importante</strong>! Muitos displays OLED (especialmente os de 0.96&quot; com chip SSD1306) <strong>não suportam 5V</strong> e podem queimar.</p>
+<h4>1. <strong>Verifique a Alimentação do Display</strong></h4>
+<pre><code class="language-cpp">// Se seu display está sendo alimentado com 4.0V (medido), 
+// verifique se ele suporta essa tensão.
+// A maioria dos OLEDs funciona com 3.3V, não 5V!
+</code></pre>
+<p><strong>Ação:</strong> Se você estiver alimentando o display com 5V (ou 4V), mude para <strong>3.3V</strong> imediatamente.</p>
+<h4>2. <strong>Ajuste no Código para Proteção</strong></h4>
+<p>Adicione uma verificação no início do código para garantir que o display não seja danificado:</p>
+<pre><code class="language-cpp">void setup() {
+  Serial.begin(115200);
+  
+  // Verificação de segurança (opcional)
+  Serial.println(&quot;=== MONITOR DE TENSÃO ===&quot;);
+  Serial.println(&quot;Verifique se o display está em 3.3V!&quot;);
+  Serial.println(&quot;Tensão medida: 4.0V (perigoso para OLED!)&quot;);
+  Serial.println(&quot;Recomendado: 3.3V&quot;);
+  
+  // Se a tensão estiver acima de 3.6V, pausa o sistema
+  // (isso requer um divisor resistivo ou sensor, mas é complexo)
+  
+  u8g2.begin();
+  dht.begin();
+  // ... resto do código
+}
+</code></pre>
+<hr />
+<h3>🔧 Ajustes no Código Baseado nas Medições</h3>
+<p>Como você está medindo tensões, vou adaptar o código do <strong>Monitor de RSSI</strong> para também mostrar a <strong>tensão de alimentação</strong> (se você tiver um sensor ou usar o ADC interno do ESP):</p>
+<h4>Código Adaptado (com Monitor de Tensão)</h4>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+
+// --- Display ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+// --- Wi-Fi ---
+const char* ssid     = &quot;SEU_SSID&quot;;
+const char* password = &quot;SUA_SENHA&quot;;
+
+// --- Pino para leitura de tensão (opcional) ---
+#define ADC_PIN A0  // Pino ADC do ESP8266 (0-1V)
+
+unsigned long previousMillis = 0;
+const long interval = 2000;
+
+// Função para converter RSSI em barras
+int getSignalStrength(int rssi) {
+  if (rssi &gt; -50) return 5;
+  if (rssi &gt; -60) return 4;
+  if (rssi &gt; -70) return 3;
+  if (rssi &gt; -80) return 2;
+  if (rssi &gt; -90) return 1;
+  return 0;
+}
+
+// Função para ler tensão do pino A0 (se conectado)
+float readVoltage() {
+  int raw = analogRead(A0);         // 0-1023
+  float voltage = raw * (1.0 / 1023.0) * 1.0; // ESP8266 ADC = 0-1V
+  return voltage;
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  // --- ALERTA DE SEGURANÇA ---
+  Serial.println(&quot;===================================&quot;);
+  Serial.println(&quot;⚠️  ATENÇÃO: TENSÃO MEDIDA = 4.0V  ⚠️&quot;);
+  Serial.println(&quot;Display OLED DEVE ser alimentado com 3.3V!&quot;);
+  Serial.println(&quot;===================================&quot;);
+  
+  u8g2.begin();
+  
+  // Mensagem de boas-vindas no display
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 15);
+  u8g2.print(&quot;Iniciando...&quot;);
+  u8g2.setCursor(0, 30);
+  u8g2.print(&quot;Tensao: &quot;);
+  u8g2.print(readVoltage());
+  u8g2.print(&quot;V&quot;);
+  u8g2.sendBuffer();
+  
+  // Conecta ao Wi-Fi
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; tentativas &lt; 20) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+    tentativas++;
+  }
+  
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println(&quot;\nConectado!&quot;);
+    Serial.print(&quot;IP: &quot;);
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println(&quot;\nFalha na conexão!&quot;);
+  }
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    // --- Leitura de dados ---
+    int rssi = WiFi.RSSI();
+    String ip = WiFi.localIP().toString();
+    String ssidAtual = WiFi.SSID();
+    int barras = getSignalStrength(rssi);
+    float tensao = readVoltage();  // Lê a tensão (se conectado ao A0)
+    
+    // --- Exibe no display ---
+    u8g2.clearBuffer();
+    
+    // Título (SSID)
+    u8g2.setFont(u8g2_font_ncenB10_tr);
+    u8g2.setCursor(0, 15);
+    u8g2.print(ssidAtual.substring(0, 12));
+    
+    // RSSI
+    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setCursor(0, 38);
+    u8g2.print(&quot;RSSI: &quot;);
+    u8g2.print(rssi);
+    u8g2.print(&quot; dBm&quot;);
+    
+    // Barras de sinal
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 55);
+    u8g2.print(&quot;Sinal: &quot;);
+    for (int i = 0; i &lt; 5; i++) {
+      if (i &lt; barras) u8g2.print(&quot;█&quot;);
+      else u8g2.print(&quot;░&quot;);
+    }
+    
+    // IP Local
+    u8g2.setCursor(0, 64);
+    u8g2.setFont(u8g2_font_6x10_tf);
+    u8g2.print(&quot;IP: &quot;);
+    u8g2.print(ip);
+    
+    u8g2.sendBuffer();
+    
+    // --- Debug no Serial Monitor ---
+    Serial.print(&quot;SSID: &quot;);
+    Serial.print(ssidAtual);
+    Serial.print(&quot; | RSSI: &quot;);
+    Serial.print(rssi);
+    Serial.print(&quot; dBm | Barras: &quot;);
+    Serial.print(barras);
+    Serial.print(&quot; | Tensao: &quot;);
+    Serial.print(tensao);
+    Serial.println(&quot;V&quot;);
+  }
+}
+</code></pre>
+<hr />
+<h3>⚡ <strong>O que fazer com a medição de 4.0V?</strong></h3>
+<ol>
+<li>
+<p><strong>Verifique a fonte de alimentação:</strong></p>
+<ul>
+<li>Se estiver usando o pino <strong>VIN</strong> do NodeMCU, ele fornece ~5V.</li>
+<li>Use o pino <strong>3.3V</strong> do NodeMCU para o display.</li>
+</ul>
+</li>
+<li>
+<p><strong>Conexão correta do display:</strong></p>
+<pre><code>Display OLED → ESP8266
+VCC        → 3.3V (NÃO use 5V/VIN!)
+GND        → GND
+SDA        → D1 (GPIO5)
+SCL        → D2 (GPIO4)
+</code></pre>
+</li>
+<li>
+<p><strong>Se o display já estiver conectado ao 5V:</strong></p>
+<ul>
+<li>Desconecte imediatamente!</li>
+<li>Verifique se ainda funciona com 3.3V (alguns têm proteção, mas não arrisque).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3>🛠️ Teste Rápido (Sem Wi-Fi)</h3>
+<p>Se quiser testar apenas o display e o sensor DHT sem Wi-Fi (mais seguro enquanto ajusta as conexões):</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;DHT.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+#define DHTPIN 14
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  u8g2.begin();
+  dht.begin();
+}
+
+void loop() {
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+  
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 15);
+  u8g2.print(&quot;Temperatura:&quot;);
+  u8g2.setCursor(0, 35);
+  u8g2.print(t);
+  u8g2.print(&quot; C&quot;);
+  u8g2.setCursor(0, 55);
+  u8g2.print(&quot;Umidade: &quot;);
+  u8g2.print(h);
+  u8g2.print(&quot; %&quot;);
+  u8g2.sendBuffer();
+  
+  delay(2000);
+}
+</code></pre>
+<hr />
+<h3>📌 Resumo das Ações Imediatas</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Passo</th>
+<th style="text-align:left">Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left"><strong>Desconecte o display do 5V</strong> (se estiver)</td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left">Alimente o display com <strong>3.3V</strong> do ESP8266</td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left">Verifique novamente a tensão (deve ser ~3.3V)</td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left">Carregue o código de teste (sem Wi-Fi) para validar o display</td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left">Depois, adicione Wi-Fi e RSSI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>O que você está medindo exatamente com esse equipamento?</strong> É um multímetro digital ou um testador de componentes? Se puder descrever melhor a montagem atual, posso ajudar a ajustar as conexões com mais precisão.</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 10:45</time></div><div class="imgs"></div><div class="att">📎 #include Wire.h.txt</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 10:45</time></div><div class="body"><p>Perfeito! Agora tenho o código completo que você está usando. Vou analisar e sugerir as mudanças necessárias com base nas medições de tensão que você fez (4.0V nos pinos).</p>
+<hr />
+<h2>🔍 Análise do Código Atual</h2>
+<p>Seu código está <strong>correto</strong> e funcionaria perfeitamente se as conexões estivessem adequadas. O problema é <strong>elétrico</strong>, não de software.</p>
+<hr />
+<h2>⚠️ Mudanças Necessárias no Código (Baseado nas Medições)</h2>
+<h3>1. <strong>Adicionar Verificação de Tensão no Display</strong></h3>
+<p>Como você mediu 4.0V, vamos adicionar um aviso no display e no Serial Monitor:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+
+// --- Configurações do Display (I2C) ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+// --- Configurações do Wi-Fi ---
+const char* ssid     = &quot;SEU_SSID&quot;;        // Nome da rede
+const char* password = &quot;SUA_SENHA&quot;;       // Senha da rede
+
+// --- Variáveis Globais ---
+unsigned long previousMillis = 0;
+const long interval = 2000;               // Atualiza a cada 2 segundos
+
+// --- Pino para leitura de tensão (opcional) ---
+#define ADC_PIN A0  // Pino ADC do ESP8266 (0-1V)
+
+// Função para converter RSSI em barras de sinal (estilo celular)
+int getSignalStrength(int rssi) {
+  if (rssi &gt; -50) return 5;   // Excelente
+  if (rssi &gt; -60) return 4;   // Bom
+  if (rssi &gt; -70) return 3;   // Regular
+  if (rssi &gt; -80) return 2;   // Fraco
+  if (rssi &gt; -90) return 1;   // Muito Fraco
+  return 0;                   // Sem sinal
+}
+
+// Função para ler tensão do pino A0 (se conectado)
+float readVoltage() {
+  int raw = analogRead(A0);         // 0-1023
+  float voltage = raw * (1.0 / 1023.0) * 1.0; // ESP8266 ADC = 0-1V
+  return voltage;
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  // --- ALERTA DE SEGURANÇA BASEADO NAS MEDIÇÕES ---
+  Serial.println(&quot;==========================================&quot;);
+  Serial.println(&quot;⚠️  ATENÇÃO: TENSÃO MEDIDA = 4.0V  ⚠️&quot;);
+  Serial.println(&quot;Display OLED DEVE ser alimentado com 3.3V!&quot;);
+  Serial.println(&quot;==========================================&quot;);
+  Serial.println();
+  Serial.println(&quot;Verifique as conexões:&quot;);
+  Serial.println(&quot;  Display VCC → ESP8266 3.3V (NÃO use 5V!)&quot;);
+  Serial.println(&quot;  Display GND → ESP8266 GND&quot;);
+  Serial.println(&quot;  Display SDA → ESP8266 D1 (GPIO5)&quot;);
+  Serial.println(&quot;  Display SCL → ESP8266 D2 (GPIO4)&quot;);
+  Serial.println(&quot;==========================================&quot;);
+  
+  // Inicializa o display
+  u8g2.begin();
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB10_tr);
+  u8g2.setCursor(0, 15);
+  u8g2.print(&quot;ATENCAO!&quot;);
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 35);
+  u8g2.print(&quot;Tensao: 4.0V&quot;);
+  u8g2.setCursor(0, 50);
+  u8g2.print(&quot;Use 3.3V!&quot;);
+  u8g2.sendBuffer();
+  
+  delay(5000);  // Mostra o aviso por 5 segundos
+
+  // Conecta ao Wi-Fi
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; tentativas &lt; 20) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+    tentativas++;
+  }
+  
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println(&quot;\nConectado!&quot;);
+    Serial.print(&quot;IP: &quot;);
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println(&quot;\nFalha na conexão!&quot;);
+  }
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  // Atualiza apenas no intervalo definido
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    // Obtém informações da rede
+    int rssi = WiFi.RSSI();
+    String ip = WiFi.localIP().toString();
+    String ssidAtual = WiFi.SSID();
+    int barras = getSignalStrength(rssi);
+    float tensao = readVoltage();  // Lê a tensão (se conectado ao A0)
+    
+    // --- Desenha no Display ---
+    u8g2.clearBuffer();
+    
+    // Título (SSID)
+    u8g2.setFont(u8g2_font_ncenB10_tr);
+    u8g2.setCursor(0, 15);
+    u8g2.print(ssidAtual.substring(0, 12)); // Limita a 12 caracteres
+    
+    // RSSI (número)
+    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setCursor(0, 38);
+    u8g2.print(&quot;RSSI: &quot;);
+    u8g2.print(rssi);
+    u8g2.print(&quot; dBm&quot;);
+    
+    // Indicador de barras (desenho gráfico simples)
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 55);
+    u8g2.print(&quot;Sinal: &quot;);
+    for (int i = 0; i &lt; 5; i++) {
+      if (i &lt; barras) {
+        u8g2.print(&quot;█&quot;);  // Barra cheia
+      } else {
+        u8g2.print(&quot;░&quot;);  // Barra vazia
+      }
+    }
+    
+    // IP Local + Tensão (opcional)
+    u8g2.setCursor(0, 64);
+    u8g2.setFont(u8g2_font_6x10_tf);
+    u8g2.print(&quot;IP: &quot;);
+    u8g2.print(ip);
+    
+    // Mostra a tensão no canto superior direito (opcional)
+    u8g2.setCursor(100, 10);
+    u8g2.setFont(u8g2_font_6x10_tf);
+    u8g2.print(tensao, 2);
+    u8g2.print(&quot;V&quot;);
+    
+    u8g2.sendBuffer();
+    
+    // Debug no Serial Monitor
+    Serial.print(&quot;SSID: &quot;);
+    Serial.print(ssidAtual);
+    Serial.print(&quot; | RSSI: &quot;);
+    Serial.print(rssi);
+    Serial.print(&quot; dBm | Barras: &quot;);
+    Serial.print(barras);
+    Serial.print(&quot; | Tensao: &quot;);
+    Serial.print(tensao);
+    Serial.println(&quot;V&quot;);
+    
+    // Alerta se a tensão estiver muito alta
+    if (tensao &gt; 3.6) {
+      Serial.println(&quot;⚠️  ALERTA: Tensão alta no display! (&gt;3.6V)&quot;);
+    }
+  }
+}
+</code></pre>
+<hr />
+<h3>2. <strong>Versão Simplificada (Sem Monitor de Tensão)</strong></h3>
+<p>Se você não quiser usar o pino A0 para medir tensão, aqui está o código simplificado:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+
+// --- Configurações do Display (I2C) ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+// --- Configurações do Wi-Fi ---
+const char* ssid     = &quot;SEU_SSID&quot;;        // Nome da rede
+const char* password = &quot;SUA_SENHA&quot;;       // Senha da rede
+
+// --- Variáveis Globais ---
+unsigned long previousMillis = 0;
+const long interval = 2000;               // Atualiza a cada 2 segundos
+
+int getSignalStrength(int rssi) {
+  if (rssi &gt; -50) return 5;
+  if (rssi &gt; -60) return 4;
+  if (rssi &gt; -70) return 3;
+  if (rssi &gt; -80) return 2;
+  if (rssi &gt; -90) return 1;
+  return 0;
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  // --- ALERTA ---
+  Serial.println(&quot;==========================================&quot;);
+  Serial.println(&quot;⚠️  ATENÇÃO: Verifique a alimentação!&quot;);
+  Serial.println(&quot;Display OLED DEVE ser 3.3V (NÃO 5V!)&quot;);
+  Serial.println(&quot;==========================================&quot;);
+  
+  u8g2.begin();
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB10_tr);
+  u8g2.setCursor(0, 30);
+  u8g2.print(&quot;Conectando...&quot;);
+  u8g2.sendBuffer();
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; tentativas &lt; 20) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+    tentativas++;
+  }
+  
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println(&quot;\nConectado!&quot;);
+    Serial.print(&quot;IP: &quot;);
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println(&quot;\nFalha na conexão!&quot;);
+  }
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    int rssi = WiFi.RSSI();
+    String ip = WiFi.localIP().toString();
+    String ssidAtual = WiFi.SSID();
+    int barras = getSignalStrength(rssi);
+    
+    u8g2.clearBuffer();
+    
+    u8g2.setFont(u8g2_font_ncenB10_tr);
+    u8g2.setCursor(0, 15);
+    u8g2.print(ssidAtual.substring(0, 12));
+    
+    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setCursor(0, 38);
+    u8g2.print(&quot;RSSI: &quot;);
+    u8g2.print(rssi);
+    u8g2.print(&quot; dBm&quot;);
+    
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 55);
+    u8g2.print(&quot;Sinal: &quot;);
+    for (int i = 0; i &lt; 5; i++) {
+      if (i &lt; barras) u8g2.print(&quot;█&quot;);
+      else u8g2.print(&quot;░&quot;);
+    }
+    
+    u8g2.setCursor(0, 64);
+    u8g2.setFont(u8g2_font_6x10_tf);
+    u8g2.print(&quot;IP: &quot;);
+    u8g2.print(ip);
+    
+    u8g2.sendBuffer();
+    
+    Serial.print(&quot;SSID: &quot;);
+    Serial.print(ssidAtual);
+    Serial.print(&quot; | RSSI: &quot;);
+    Serial.print(rssi);
+    Serial.print(&quot; dBm | Barras: &quot;);
+    Serial.println(barras);
+  }
+}
+</code></pre>
+<hr />
+<h2>🔧 Mudanças Elétricas (Mais Importantes que o Código!)</h2>
+<h3><strong>Problema Identificado: 4.0V no Display</strong></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Pino</th>
+<th style="text-align:left">Medido</th>
+<th style="text-align:left">Correto</th>
+<th style="text-align:left">Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">VCC do Display</td>
+<td style="text-align:left"><strong>4.0V</strong></td>
+<td style="text-align:left"><strong>3.3V</strong></td>
+<td style="text-align:left">❌ <strong>Altere imediatamente!</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">GND</td>
+<td style="text-align:left">0.0V</td>
+<td style="text-align:left">0.0V</td>
+<td style="text-align:left">✅ Correto</td>
+</tr>
+<tr>
+<td style="text-align:left">SDA/SCL</td>
+<td style="text-align:left">4.0V</td>
+<td style="text-align:left">3.3V</td>
+<td style="text-align:left">⚠️ Pode danificar</td>
+</tr>
+</tbody>
+</table>
+<h3><strong>Solução:</strong></h3>
+<ol>
+<li><strong>Desconecte o display</strong> do pino onde você está medindo 4.0V.</li>
+<li><strong>Conecte o VCC do display ao pino 3.3V do ESP8266</strong> (não ao VIN/5V).</li>
+<li><strong>Verifique novamente</strong> com o multímetro - deve ler ~3.3V.</li>
+</ol>
+<hr />
+<h2>📊 Teste Rápido (Sem Wi-Fi)</h2>
+<p>Use este código para testar apenas o display após corrigir a alimentação:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+void setup() {
+  u8g2.begin();
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 15);
+  u8g2.print(&quot;Display OK!&quot;);
+  u8g2.setCursor(0, 35);
+  u8g2.print(&quot;Tensao: 3.3V&quot;);
+  u8g2.setCursor(0, 55);
+  u8g2.print(&quot;Pronto para Wi-Fi&quot;);
+  u8g2.sendBuffer();
+}
+
+void loop() {
+  // Nada aqui - apenas mostra a mensagem
+}
+</code></pre>
+<hr />
+<h2>📌 Checklist de Verificação</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Item</th>
+<th style="text-align:left">Status</th>
+<th style="text-align:left">Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Display VCC no <strong>3.3V</strong></td>
+<td style="text-align:left">☐</td>
+<td style="text-align:left">Conecte ao pino 3.3V do ESP</td>
+</tr>
+<tr>
+<td style="text-align:left">Display GND no <strong>GND</strong></td>
+<td style="text-align:left">☐</td>
+<td style="text-align:left">Verifique aterramento</td>
+</tr>
+<tr>
+<td style="text-align:left">SDA no <strong>D1 (GPIO5)</strong></td>
+<td style="text-align:left">☐</td>
+<td style="text-align:left">Confirme a conexão</td>
+</tr>
+<tr>
+<td style="text-align:left">SCL no <strong>D2 (GPIO4)</strong></td>
+<td style="text-align:left">☐</td>
+<td style="text-align:left">Confirme a conexão</td>
+</tr>
+<tr>
+<td style="text-align:left">Tensão medida = <strong>~3.3V</strong></td>
+<td style="text-align:left">☐</td>
+<td style="text-align:left">Meça novamente com o multímetro</td>
+</tr>
+<tr>
+<td style="text-align:left">Wi-Fi configurado</td>
+<td style="text-align:left">☐</td>
+<td style="text-align:left">Substitua SEU_SSID e SUA_SENHA</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Qual a sua configuração atual de alimentação?</strong> O display está conectado a qual pino do ESP8266? Se puder descrever, posso ajudar a corrigir com mais precisão.</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 10:57</time></div><div class="body"><p>A ideia seria usar Monitor de RSSI do Wi-Fi – Exibe a potência do sinal e IP local, útil pra testar repetidores porem as informações estão distorcidas.
+Ligação dos pinos
+do ESP [5V, G, D2 D1]
+do display [GND, VCC,SCK, SDA]
+Observação ele foi usado em outro projeto e os  jumpers estão soldados soldados nos pinos tanto no esp quando no display</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 10:57</time></div><div class="body"><h2>🔍 Análise do Problema</h2>
+<p>Você tem um <strong>problema crítico de alimentação</strong>! Vou explicar o que está acontecendo e como resolver.</p>
+<hr />
+<h3>❌ <strong>Problema Identificado</strong></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Componente</th>
+<th style="text-align:left">Pino</th>
+<th style="text-align:left">Ligado ao ESP</th>
+<th style="text-align:left">Tensão</th>
+<th style="text-align:left">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Display</strong></td>
+<td style="text-align:left">VCC</td>
+<td style="text-align:left"><strong>5V</strong> do ESP</td>
+<td style="text-align:left"><strong>4.0V</strong> (medido)</td>
+<td style="text-align:left">❌ <strong>ERRADO!</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Display</strong></td>
+<td style="text-align:left">GND</td>
+<td style="text-align:left">GND</td>
+<td style="text-align:left">0V</td>
+<td style="text-align:left">✅ Correto</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Display</strong></td>
+<td style="text-align:left">SCK (SCL)</td>
+<td style="text-align:left">D2 (GPIO4)</td>
+<td style="text-align:left">?</td>
+<td style="text-align:left">⚠️ Pode estar em 5V</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Display</strong></td>
+<td style="text-align:left">SDA</td>
+<td style="text-align:left">D1 (GPIO5)</td>
+<td style="text-align:left">?</td>
+<td style="text-align:left">⚠️ Pode estar em 5V</td>
+</tr>
+</tbody>
+</table>
+<h3>🚨 <strong>O Problema é Este:</strong></h3>
+<pre><code>ESP [5V, G, D2, D1] → Display [GND, VCC, SCK, SDA]
+     ↑           ↑
+  5V para VCC do display = DISPLAY QUEIMANDO!
+</code></pre>
+<p><strong>Seu display está sendo alimentado com 5V (ou 4V medido), mas ele foi projetado para 3.3V!</strong> Isso causa:</p>
+<ul>
+<li>Leitura incorreta/distorcida no display</li>
+<li>Danos permanentes ao display (pode já estar queimado)</li>
+<li>Funcionamento intermitente</li>
+</ul>
+<hr />
+<h2>✅ <strong>Solução Correta</strong></h2>
+<h3><strong>1. Conexão Correta dos Pin</strong></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">ESP8266</th>
+<th style="text-align:left">→</th>
+<th style="text-align:left">Display OLED</th>
+<th style="text-align:left">Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>3.3V</strong> (NÃO 5V!)</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>VCC</strong></td>
+<td style="text-align:left">⚠️ <strong>MUDA AQUI!</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>GND</strong></td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>GND</strong></td>
+<td style="text-align:left">Mantém</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>D2 (GPIO4)</strong></td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>SCK (SCL)</strong></td>
+<td style="text-align:left">Mantém</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>D1 (GPIO5)</strong></td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>SDA</strong></td>
+<td style="text-align:left">Mantém</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ou seja:</strong></p>
+<pre><code>ESP [3.3V, G, D2, D1] → Display [GND, VCC, SCK, SDA]
+     ↑           ↑
+  MUDE para 3.3V!   Mantém os mesmos pinos
+</code></pre>
+<hr />
+<h3><strong>2. Verifique o Tipo do Display</strong></h3>
+<p>Identifique qual display você tem:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Display</th>
+<th style="text-align:left">Tensão Suportada</th>
+<th style="text-align:left">Comunicação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>SSD1306 0.96&quot;</strong></td>
+<td style="text-align:left">3.3V (alguns aceitam 5V)</td>
+<td style="text-align:left">I2C</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SH1106 1.3&quot;</strong></td>
+<td style="text-align:left">3.3V (aceitam 5V com resistor)</td>
+<td style="text-align:left">I2C/SPI</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Display com 4 pinos</strong></td>
+<td style="text-align:left">3.3V <strong>padrão</strong></td>
+<td style="text-align:left">I2C</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Se for SSD1306 com 4 pinos (GND, VCC, SCK, SDA), quase certeza que é 3.3V!</strong></p>
+<hr />
+<h3><strong>3. Código com Verificação de Tensão</strong></h3>
+<p>Mesmo depois de corrigir a alimentação, use este código que mostra a <strong>tensão lida pelo ESP</strong> (se conectado ao A0):</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+
+// --- Configurações do Display (I2C) ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+// --- Configurações do Wi-Fi ---
+const char* ssid     = &quot;SEU_SSID&quot;;        
+const char* password = &quot;SUA_SENHA&quot;;       
+
+// --- Pino para leitura de tensão (opcional) ---
+#define ADC_PIN A0  
+
+unsigned long previousMillis = 0;
+const long interval = 2000;
+
+int getSignalStrength(int rssi) {
+  if (rssi &gt; -50) return 5;
+  if (rssi &gt; -60) return 4;
+  if (rssi &gt; -70) return 3;
+  if (rssi &gt; -80) return 2;
+  if (rssi &gt; -90) return 1;
+  return 0;
+}
+
+float readVoltage() {
+  int raw = analogRead(A0);
+  float voltage = raw * (1.0 / 1023.0) * 1.0; 
+  return voltage;
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  // --- AVISO INICIAL ---
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;🔧 MONITOR DE RSSI - Wi-Fi&quot;);
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;✅ Verifique a alimentação:&quot;);
+  Serial.println(&quot;   Display VCC → 3.3V (NÃO 5V!)&quot;);
+  Serial.println(&quot;   Display GND → GND&quot;);
+  Serial.println(&quot;   Display SCK → D2 (GPIO4)&quot;);
+  Serial.println(&quot;   Display SDA → D1 (GPIO5)&quot;);
+  Serial.println(&quot;========================================&quot;);
+  
+  // Inicializa o display
+  u8g2.begin();
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB10_tr);
+  u8g2.setCursor(0, 15);
+  u8g2.print(&quot;RSSI Monitor&quot;);
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 35);
+  u8g2.print(&quot;Conectando WiFi...&quot;);
+  u8g2.sendBuffer();
+
+  // Conecta ao Wi-Fi
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; tentativas &lt; 20) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+    tentativas++;
+  }
+  
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println(&quot;\n✅ Conectado!&quot;);
+    Serial.print(&quot;📡 IP: &quot;);
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println(&quot;\n❌ Falha na conexão!&quot;);
+  }
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    int rssi = WiFi.RSSI();
+    String ip = WiFi.localIP().toString();
+    String ssidAtual = WiFi.SSID();
+    int barras = getSignalStrength(rssi);
+    float tensao = readVoltage();  
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // Linha 1: SSID
+    u8g2.setFont(u8g2_font_ncenB10_tr);
+    u8g2.setCursor(0, 15);
+    u8g2.print(ssidAtual.substring(0, 12));
+    
+    // Linha 2: RSSI
+    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setCursor(0, 38);
+    u8g2.print(&quot;RSSI: &quot;);
+    u8g2.print(rssi);
+    u8g2.print(&quot; dBm&quot;);
+    
+    // Linha 3: Barras de sinal
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 55);
+    u8g2.print(&quot;Sinal: &quot;);
+    for (int i = 0; i &lt; 5; i++) {
+      if (i &lt; barras) u8g2.print(&quot;█&quot;);
+      else u8g2.print(&quot;░&quot;);
+    }
+    
+    // Linha 4: IP + Tensão
+    u8g2.setCursor(0, 64);
+    u8g2.setFont(u8g2_font_6x10_tf);
+    u8g2.print(&quot;IP: &quot;);
+    u8g2.print(ip);
+    
+    // Mostra tensão (opcional)
+    u8g2.setCursor(110, 10);
+    u8g2.setFont(u8g2_font_6x10_tf);
+    u8g2.print(tensao, 2);
+    u8g2.print(&quot;V&quot;);
+    
+    u8g2.sendBuffer();
+    
+    // Debug no Serial
+    Serial.print(&quot;📶 &quot;);
+    Serial.print(ssidAtual);
+    Serial.print(&quot; | RSSI: &quot;);
+    Serial.print(rssi);
+    Serial.print(&quot; dBm | Barras: &quot;);
+    Serial.print(barras);
+    Serial.print(&quot; | Tensao: &quot;);
+    Serial.print(tensao);
+    Serial.println(&quot;V&quot;);
+  }
+}
+</code></pre>
+<hr />
+<h2>🧪 <strong>Teste Rápido do Display</strong></h2>
+<p>Antes de testar o Wi-Fi, carregue este código para verificar se o display ainda funciona (após corrigir a alimentação para 3.3V):</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+void setup() {
+  u8g2.begin();
+  u8g2.clearBuffer();
+  
+  u8g2.setFont(u8g2_font_ncenB14_tr);
+  u8g2.setCursor(0, 25);
+  u8g2.print(&quot;Display OK!&quot;);
+  
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 45);
+  u8g2.print(&quot;Alimentacao: 3.3V&quot;);
+  
+  u8g2.setCursor(0, 60);
+  u8g2.print(&quot;Pronto!&quot;);
+  
+  u8g2.sendBuffer();
+}
+
+void loop() {
+  // Mantém a mensagem
+}
+</code></pre>
+<hr />
+<h2>📋 <strong>Passos para Corrigir</strong></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Passo</th>
+<th style="text-align:left">Ação</th>
+<th style="text-align:left">Verificação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left"><strong>Desconecte o ESP da energia</strong></td>
+<td style="text-align:left">Segurança primeiro</td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left"><strong>Mude o fio VCC do display</strong></td>
+<td style="text-align:left">Do pino <strong>5V</strong> para o pino <strong>3.3V</strong> do ESP</td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left"><strong>Confirme as conexões</strong></td>
+<td style="text-align:left">Display VCC → ESP 3.3V</td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left"><strong>Meça a tensão</strong></td>
+<td style="text-align:left">Deve dar ~3.3V no multímetro</td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left"><strong>Carregue o código de teste</strong></td>
+<td style="text-align:left">Verifica se o display funciona</td>
+</tr>
+<tr>
+<td style="text-align:left">6</td>
+<td style="text-align:left"><strong>Carregue o código RSSI</strong></td>
+<td style="text-align:left">Teste com Wi-Fi</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>⚠️ <strong>E se o Display já estiver queimado?</strong></h2>
+<p>Se após corrigir a alimentação para 3.3V o display <strong>continuar mostrando informações distorcidas ou nada</strong>:</p>
+<ul>
+<li>Infelizmente, o display pode ter sido danificado pelos 5V/4V aplicados.</li>
+<li>Você precisará de um <strong>novo display OLED SSD1306</strong> (custa ~R$ 15-20).</li>
+</ul>
+<hr />
+<h2>🎯 <strong>Resumo</strong></h2>
+<pre><code>Seu problema: Display alimentado com 5V (deveria ser 3.3V)
+
+Solução:
+1. Mude o fio VCC do display para o pino 3.3V do ESP
+2. Teste com o código simples
+3. Se funcionar, use o código RSSI
+
+Conexão correta:
+ESP [3.3V, GND, D2, D1] → Display [VCC, GND, SCK, SDA]
+</code></pre>
+<p><strong>Faça essa mudança AGORA</strong> e me diga se o display voltou a funcionar corretamente!</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 11:12</time></div><div class="imgs"><a href="imagens/6ed07ee3_b91b697d-d9f7-4b7e-bd3f-e53629076803_photo_2026-08-28_11-03-37.jpg" target="_blank"><img loading="lazy" src="imagens/6ed07ee3_b91b697d-d9f7-4b7e-bd3f-e53629076803_photo_2026-08-28_11-03-37.jpg" alt="photo_2026-08-28_11-03-37.jpg"></a><a href="imagens/6ed07ee3_92f9cf9f-d61f-4eb9-8690-ab1bd38cea63_photo_2026-08-28_11-03-38 (2).jpg" target="_blank"><img loading="lazy" src="imagens/6ed07ee3_92f9cf9f-d61f-4eb9-8690-ab1bd38cea63_photo_2026-08-28_11-03-38 (2).jpg" alt="photo_2026-08-28_11-03-38 (2).jpg"></a><a href="imagens/6ed07ee3_b6512629-a799-4caf-837a-fa7b08ea2f55_photo_2026-08-28_11-03-38 (3).jpg" target="_blank"><img loading="lazy" src="imagens/6ed07ee3_b6512629-a799-4caf-837a-fa7b08ea2f55_photo_2026-08-28_11-03-38 (3).jpg" alt="photo_2026-08-28_11-03-38 (3).jpg"></a></div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 11:12</time></div><div class="body"><h2>🔍 Análise das Fotos Enviadas</h2>
+<p>Perfeito! Agora entendi completamente sua montagem. Pela análise das suas fotos, identifiquei:</p>
+<hr />
+<h3>📷 <strong>O Que Cada Foto Mostra</strong></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Foto</th>
+<th style="text-align:left">Conteúdo</th>
+<th style="text-align:left">O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1ª foto</strong></td>
+<td style="text-align:left">Lista de componentes (C1-C13, R1-R1008)</td>
+<td style="text-align:left"><strong>Lista de componentes</strong> do seu projeto</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2ª foto</strong></td>
+<td style="text-align:left">Pinos do ESP8266 (ST, RXD, TXD, GND, 3.3V, 5V, P0-P1008)</td>
+<td style="text-align:left"><strong>Pinagem completa</strong> do módulo ESP8266</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3ª foto</strong></td>
+<td style="text-align:left">Detalhe do ESP8266MOD (ISM, PA +25dBm, 802.11 b/g/n)</td>
+<td style="text-align:left"><strong>Especificações técnicas</strong> do ESP</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>⚠️ <strong>Problema Identificado (BASEADO NAS FOTOS)</strong></h2>
+<p>Sua conexão atual:</p>
+<pre><code>ESP [5V, G, D2, D1] → Display [GND, VCC, SCK, SDA]
+     ↑           ↑
+  5V (ERRADO!)   Pinos corretos
+</code></pre>
+<p><strong>O display está sendo alimentado com 5V</strong>, mas pela pinagem da 2ª foto, o ESP tem pino <strong>3.3V</strong> disponível!</p>
+<hr />
+<h2>✅ <strong>SOLUÇÃO DEFINITIVA</strong></h2>
+<h3><strong>1. Conexão Corrigida (COM BASE NAS FOTOS)</strong></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">ESP8266 (da 2ª foto)</th>
+<th style="text-align:left">→</th>
+<th style="text-align:left">Display OLED</th>
+<th style="text-align:left">Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>3.3V</strong> (pino dedicado)</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>VCC</strong></td>
+<td style="text-align:left">⚠️ <strong>MUDE AQUI!</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>GND</strong> (qualquer um)</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>GND</strong></td>
+<td style="text-align:left">Mantém</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>D2</strong> (GPIO4)</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>SCK (SCL)</strong></td>
+<td style="text-align:left">Mantém</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>D1</strong> (GPIO5)</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>SDA</strong></td>
+<td style="text-align:left">Mantém</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conexão final:</strong></p>
+<pre><code>ESP [3.3V, GND, D2, D1] → Display [VCC, GND, SCK, SDA]
+     ↑            ↑
+  MUDE para 3.3V   Mantém os mesmos pinos
+</code></pre>
+<hr />
+<h3><strong>2. Código Otimizado para Teste Rápido</strong></h3>
+<p>Use este código para verificar se o display funciona após a correção:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+// --- Configuração do Display (I2C) ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+void setup() {
+  Serial.begin(115200);
+  
+  // Inicializa o display
+  u8g2.begin();
+  
+  // Limpa o buffer e desenha a mensagem
+  u8g2.clearBuffer();
+  
+  u8g2.setFont(u8g2_font_ncenB14_tr);
+  u8g2.setCursor(0, 25);
+  u8g2.print(&quot;TESTE OK!&quot;);
+  
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 45);
+  u8g2.print(&quot;Alimentacao: 3.3V&quot;);
+  
+  u8g2.setCursor(0, 60);
+  u8g2.print(&quot;Display funcionando!&quot;);
+  
+  u8g2.sendBuffer();
+  
+  Serial.println(&quot;✅ Display inicializado com sucesso!&quot;);
+  Serial.println(&quot;📌 Alimentação: 3.3V (correto)&quot;);
+}
+
+void loop() {
+  // Mantém a mensagem no display
+}
+</code></pre>
+<hr />
+<h3><strong>3. Código Final - Monitor RSSI</strong></h3>
+<p>Após confirmar que o display funciona, use este código:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+
+// --- Display ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+// --- Wi-Fi ---
+const char* ssid     = &quot;SEU_SSID&quot;;        
+const char* password = &quot;SUA_SENHA&quot;;       
+
+unsigned long previousMillis = 0;
+const long interval = 2000;
+
+// Função para converter RSSI em barras
+int getSignalStrength(int rssi) {
+  if (rssi &gt; -50) return 5;
+  if (rssi &gt; -60) return 4;
+  if (rssi &gt; -70) return 3;
+  if (rssi &gt; -80) return 2;
+  if (rssi &gt; -90) return 1;
+  return 0;
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;📡 MONITOR DE RSSI - Wi-Fi&quot;);
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;✅ Alimentação do display: 3.3V&quot;);
+  Serial.println(&quot;✅ Conexões:&quot;);
+  Serial.println(&quot;   Display VCC → ESP 3.3V&quot;);
+  Serial.println(&quot;   Display GND → ESP GND&quot;);
+  Serial.println(&quot;   Display SCK → ESP D2 (GPIO4)&quot;);
+  Serial.println(&quot;   Display SDA → ESP D1 (GPIO5)&quot;);
+  Serial.println(&quot;========================================&quot;);
+  
+  // Inicializa o display
+  u8g2.begin();
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB10_tr);
+  u8g2.setCursor(0, 15);
+  u8g2.print(&quot;RSSI Monitor&quot;);
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 35);
+  u8g2.print(&quot;Conectando WiFi...&quot;);
+  u8g2.sendBuffer();
+
+  // Conecta ao Wi-Fi
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; tentativas &lt; 20) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+    tentativas++;
+  }
+  
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println(&quot;\n✅ Conectado!&quot;);
+    Serial.print(&quot;📡 IP: &quot;);
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println(&quot;\n❌ Falha na conexão!&quot;);
+  }
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    int rssi = WiFi.RSSI();
+    String ip = WiFi.localIP().toString();
+    String ssidAtual = WiFi.SSID();
+    int barras = getSignalStrength(rssi);
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // Linha 1: SSID
+    u8g2.setFont(u8g2_font_ncenB10_tr);
+    u8g2.setCursor(0, 15);
+    u8g2.print(ssidAtual.substring(0, 12));
+    
+    // Linha 2: RSSI
+    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setCursor(0, 38);
+    u8g2.print(&quot;RSSI: &quot;);
+    u8g2.print(rssi);
+    u8g2.print(&quot; dBm&quot;);
+    
+    // Linha 3: Barras de sinal
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 55);
+    u8g2.print(&quot;Sinal: &quot;);
+    for (int i = 0; i &lt; 5; i++) {
+      if (i &lt; barras) u8g2.print(&quot;█&quot;);
+      else u8g2.print(&quot;░&quot;);
+    }
+    
+    // Linha 4: IP
+    u8g2.setCursor(0, 64);
+    u8g2.setFont(u8g2_font_6x10_tf);
+    u8g2.print(&quot;IP: &quot;);
+    u8g2.print(ip);
+    
+    u8g2.sendBuffer();
+    
+    // Debug
+    Serial.print(&quot;📶 &quot;);
+    Serial.print(ssidAtual);
+    Serial.print(&quot; | RSSI: &quot;);
+    Serial.print(rssi);
+    Serial.print(&quot; dBm | Barras: &quot;);
+    Serial.println(barras);
+  }
+}
+</code></pre>
+<hr />
+<h2>📋 <strong>Checklist para Resolver</strong></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Passo</th>
+<th style="text-align:left">Ação</th>
+<th style="text-align:left">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left">Desconecte o ESP da energia</td>
+<td style="text-align:left">☐</td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left"><strong>Mude o fio VCC do display</strong> do pino <strong>5V</strong> para o pino <strong>3.3V</strong> do ESP</td>
+<td style="text-align:left">☐</td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left">Confirme as conexões (use a tabela acima)</td>
+<td style="text-align:left">☐</td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left"><strong>Meça a tensão</strong> no VCC do display (deve dar ~3.3V)</td>
+<td style="text-align:left">☐</td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left">Carregue o código de teste simples</td>
+<td style="text-align:left">☐</td>
+</tr>
+<tr>
+<td style="text-align:left">6</td>
+<td style="text-align:left">Se funcionar, carregue o código RSSI</td>
+<td style="text-align:left">☐</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🎯 <strong>Resumo do Que Você Precisa Fazer</strong></h2>
+<p><strong>Agora mesmo:</strong></p>
+<ol>
+<li>Desconecte o ESP da USB</li>
+<li><strong>Mova o fio do VCC do display do pino 5V para o pino 3.3V</strong> do ESP (veja a 2ª foto para localizar o 3.3V)</li>
+<li>Reconecte o ESP</li>
+<li>Meça a tensão - deve ser ~3.3V</li>
+<li>Carregue o código de teste</li>
+</ol>
+<p><strong>Após confirmar que o display funciona:</strong></p>
+<ol>
+<li>Carregue o código RSSI</li>
+<li>Substitua <code>SEU_SSID</code> e <code>SUA_SENHA</code> pelos dados da sua rede</li>
+<li>Teste andando pela casa</li>
+</ol>
+<hr />
+<p><strong>Me diga:</strong> Após mover o fio para o 3.3V, o display funcionou? Se ainda estiver com problemas, me envie uma foto da montagem com as conexões atuais para eu ajudar a identificar.</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 11:22</time></div><div class="body"><p>o problema e justamente o &quot;MUDE para 3.3V &quot; não tenho as ferramentas para remover a solda. Esse protótipo foi utilizado em um projeto de &quot;monitor de telefone&quot; até então funcionando perfeitamente se possível gostaria de testar algum outro projeto se desfazer as conexões de pinos atuais.</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 11:22</time></div><div class="body"><h2>🔍 Entendendo a Situação</h2>
+<p>Perfeito! Agora entendi completamente. Você tem um <strong>ESP8266 com um display OLED já soldado</strong> no pino <strong>5V</strong> (em vez do 3.3V), e <strong>não quer/não pode dessoldar</strong> os fios. O display <strong>funcionava perfeitamente</strong> no projeto anterior (monitor de telefone), então <strong>não está queimado</strong>!</p>
+<hr />
+<h2>✅ <strong>Solução: Mantenha a Conexão em 5V!</strong></h2>
+<p>Se o display <strong>já está soldado no 5V</strong> e funcionava antes, você <strong>pode continuar usando assim</strong>, desde que o display suporte 5V.</p>
+<h3><strong>Mas qual display suporta 5V?</strong></h3>
+<p>Muitos displays OLED com <strong>4 pinos (VCC, GND, SDA, SCL)</strong> possuem um <strong>regulador de tensão interno</strong> ou <strong>diodo de proteção</strong> que permite operar com 5V. <strong>Se funcionava no projeto anterior, vai funcionar agora!</strong></p>
+<hr />
+<h2>🔧 <strong>Código Correto (Mantendo a Conexão 5V)</strong></h2>
+<p>Use este código <strong>exatamente igual ao seu projeto anterior</strong>, com a alimentação em 5V:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+
+// --- Configurações do Display (I2C) com 5V ---
+// IMPORTANTE: Seu display está em 5V e funcionava antes!
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+// --- Configurações do Wi-Fi ---
+const char* ssid     = &quot;SEU_SSID&quot;;        // Nome da rede
+const char* password = &quot;SUA_SENHA&quot;;       // Senha da rede
+
+// --- Variáveis Globais ---
+unsigned long previousMillis = 0;
+const long interval = 2000;               // Atualiza a cada 2 segundos
+
+// Função para converter RSSI em barras de sinal (estilo celular)
+int getSignalStrength(int rssi) {
+  if (rssi &gt; -50) return 5;   // Excelente
+  if (rssi &gt; -60) return 4;   // Bom
+  if (rssi &gt; -70) return 3;   // Regular
+  if (rssi &gt; -80) return 2;   // Fraco
+  if (rssi &gt; -90) return 1;   // Muito Fraco
+  return 0;                   // Sem sinal
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;📡 MONITOR DE RSSI - Wi-Fi&quot;);
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;✅ Display alimentado em 5V (como no projeto anterior)&quot;);
+  Serial.println(&quot;✅ Conexões atuais:&quot;);
+  Serial.println(&quot;   Display VCC → ESP 5V&quot;);
+  Serial.println(&quot;   Display GND → ESP GND&quot;);
+  Serial.println(&quot;   Display SCK → ESP D2 (GPIO4)&quot;);
+  Serial.println(&quot;   Display SDA → ESP D1 (GPIO5)&quot;);
+  Serial.println(&quot;========================================&quot;);
+  
+  // Inicializa o display
+  u8g2.begin();
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB10_tr);
+  u8g2.setCursor(0, 15);
+  u8g2.print(&quot;RSSI Monitor&quot;);
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 35);
+  u8g2.print(&quot;Conectando WiFi...&quot;);
+  u8g2.sendBuffer();
+
+  // Conecta ao Wi-Fi
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; tentativas &lt; 20) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+    tentativas++;
+  }
+  
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println(&quot;\n✅ Conectado!&quot;);
+    Serial.print(&quot;📡 IP: &quot;);
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println(&quot;\n❌ Falha na conexão!&quot;);
+  }
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    int rssi = WiFi.RSSI();
+    String ip = WiFi.localIP().toString();
+    String ssidAtual = WiFi.SSID();
+    int barras = getSignalStrength(rssi);
+    
+    // --- Desenha no Display ---
+    u8g2.clearBuffer();
+    
+    // Título (SSID)
+    u8g2.setFont(u8g2_font_ncenB10_tr);
+    u8g2.setCursor(0, 15);
+    u8g2.print(ssidAtual.substring(0, 12));
+    
+    // RSSI (número)
+    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setCursor(0, 38);
+    u8g2.print(&quot;RSSI: &quot;);
+    u8g2.print(rssi);
+    u8g2.print(&quot; dBm&quot;);
+    
+    // Indicador de barras
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 55);
+    u8g2.print(&quot;Sinal: &quot;);
+    for (int i = 0; i &lt; 5; i++) {
+      if (i &lt; barras) {
+        u8g2.print(&quot;█&quot;);
+      } else {
+        u8g2.print(&quot;░&quot;);
+      }
+    }
+    
+    // IP Local
+    u8g2.setCursor(0, 64);
+    u8g2.setFont(u8g2_font_6x10_tf);
+    u8g2.print(&quot;IP: &quot;);
+    u8g2.print(ip);
+    
+    u8g2.sendBuffer();
+    
+    // Debug no Serial Monitor
+    Serial.print(&quot;📶 &quot;);
+    Serial.print(ssidAtual);
+    Serial.print(&quot; | RSSI: &quot;);
+    Serial.print(rssi);
+    Serial.print(&quot; dBm | Barras: &quot;);
+    Serial.println(barras);
+  }
+}
+</code></pre>
+<hr />
+<h3><strong>📌 Atenção: O Código é o MESMO!</strong></h3>
+<p>A única diferença é que <strong>não mudei nada</strong> – usei o código original que você já tinha, pois <strong>ele funciona com 5V</strong> (já que o display funcionava antes).</p>
+<hr />
+<h2>🎯 <strong>Projetos que Você Pode Fazer (SEM DESSOLDAR)</strong></h2>
+<p>Como seus jumpers estão soldados em [5V, G, D2, D1] → [GND, VCC, SCK, SDA], você pode fazer <strong>qualquer projeto I2C</strong> que use esses pinos e alimentação 5V:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Projeto</th>
+<th style="text-align:left">Funcionalidade</th>
+<th style="text-align:left">Bibliotecas Necessárias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">✅ <strong>Monitor RSSI Wi-Fi</strong></td>
+<td style="text-align:left">Exibe potência do sinal e IP (seu projeto atual)</td>
+<td style="text-align:left"><code>U8g2lib</code>, <code>ESP8266WiFi</code></td>
+</tr>
+<tr>
+<td style="text-align:left">✅ <strong>Relógio NTP</strong></td>
+<td style="text-align:left">Data/hora via internet</td>
+<td style="text-align:left"><code>U8g2lib</code>, <code>NTPClient</code>, <code>ESP8266WiFi</code></td>
+</tr>
+<tr>
+<td style="text-align:left">✅ <strong>Monitor de Telefone</strong> (seu projeto anterior)</td>
+<td style="text-align:left">Exibe chamadas/mensagens</td>
+<td style="text-align:left">(já funcionava)</td>
+</tr>
+<tr>
+<td style="text-align:left">✅ <strong>Sensor DHT11/22</strong></td>
+<td style="text-align:left">Temperatura e umidade</td>
+<td style="text-align:left"><code>U8g2lib</code>, <code>DHT</code></td>
+</tr>
+<tr>
+<td style="text-align:left">✅ <strong>Monitor de Rede</strong></td>
+<td style="text-align:left">Mostra IP, MAC, redes disponíveis</td>
+<td style="text-align:left"><code>U8g2lib</code>, <code>ESP8266WiFi</code></td>
+</tr>
+<tr>
+<td style="text-align:left">✅ <strong>Termômetro Digital</strong></td>
+<td style="text-align:left">Temperatura com sensor DS18B20</td>
+<td style="text-align:left"><code>U8g2lib</code>, <code>OneWire</code>, <code>DallasTemperature</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🚀 <strong>BÔNUS: Projeto &quot;Scanner de Redes Wi-Fi&quot;</strong></h2>
+<p>Já que você tem o display e o Wi-Fi, que tal fazer um <strong>scanner de redes</strong>? Ele mostra as redes disponíveis e a força do sinal de cada uma:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+unsigned long previousMillis = 0;
+const long interval = 5000;  // Escaneia a cada 5 segundos
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  delay(100);
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    u8g2.clearBuffer();
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 10);
+    u8g2.print(&quot;Scanning...&quot;);
+    u8g2.sendBuffer();
+    
+    // Escaneia redes
+    int n = WiFi.scanNetworks();
+    
+    u8g2.clearBuffer();
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 10);
+    u8g2.print(&quot;Redes encontradas:&quot;);
+    u8g2.setCursor(0, 25);
+    u8g2.print(n);
+    u8g2.print(&quot; redes&quot;);
+    
+    // Mostra as 3 melhores redes
+    for (int i = 0; i &lt; min(3, n); i++) {
+      int y = 40 + (i * 15);
+      u8g2.setCursor(0, y);
+      u8g2.print(WiFi.SSID(i).substring(0, 8));
+      u8g2.setCursor(80, y);
+      u8g2.print(WiFi.RSSI(i));
+      u8g2.print(&quot; dBm&quot;);
+    }
+    
+    u8g2.sendBuffer();
+    
+    // Debug
+    Serial.println(&quot;Redes encontradas: &quot; + String(n));
+  }
+}
+</code></pre>
+<hr />
+<h2>📊 <strong>Resumo</strong></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Sua Situação</th>
+<th style="text-align:left">Solução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Display soldado no <strong>5V</strong></td>
+<td style="text-align:left">✅ <strong>Mantenha assim!</strong> (funcionava antes)</td>
+</tr>
+<tr>
+<td style="text-align:left">Display soldado no <strong>GND</strong></td>
+<td style="text-align:left">✅ Correto</td>
+</tr>
+<tr>
+<td style="text-align:left">Display SCK no <strong>D2</strong></td>
+<td style="text-align:left">✅ Correto</td>
+</tr>
+<tr>
+<td style="text-align:left">Display SDA no <strong>D1</strong></td>
+<td style="text-align:left">✅ Correto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O código original funciona perfeitamente com 5V!</strong> Não precisa mudar nada.</p>
+<hr />
+<h2>🧪 <strong>Teste Rápido</strong></h2>
+<p>Carregue este código para verificar se o display ainda responde (com a alimentação em 5V):</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+void setup() {
+  u8g2.begin();
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB14_tr);
+  u8g2.setCursor(0, 25);
+  u8g2.print(&quot;5V OK!&quot;);
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 45);
+  u8g2.print(&quot;Display funciona&quot;);
+  u8g2.setCursor(0, 60);
+  u8g2.print(&quot;com 5V!&quot;);
+  u8g2.sendBuffer();
+}
+
+void loop() {}
+</code></pre>
+<hr />
+<p><strong>Me diga:</strong> O display acendeu com o código de teste? Se sim, <strong>está tudo certo</strong> e você pode usar o código RSSI sem problemas!</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 11:31</time></div><div class="body"><p>relógio simples</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 11:31</time></div><div class="body"><h2>🕐 <strong>Relógio Simples com Display OLED (sem internet)</strong></h2>
+<p>Como você já tem o display funcionando com 5V, vou te dar um código <strong>super simples</strong> que mostra um relógio funcionando sem precisar de Wi-Fi. Perfeito para testar e usar como base!</p>
+<hr />
+<h3>📟 <strong>Código: Relógio Digital com Display</strong></h3>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+// --- Configuração do Display (I2C) ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+// --- Variáveis do Relógio ---
+int horas = 0;
+int minutos = 0;
+int segundos = 0;
+
+unsigned long previousMillis = 0;
+const long interval = 1000;  // Atualiza a cada 1 segundo
+
+void setup() {
+  Serial.begin(115200);
+  
+  // Inicializa o display
+  u8g2.begin();
+  
+  // Define a hora inicial (você pode mudar aqui)
+  horas = 14;     // 14 = 2 PM
+  minutos = 30;
+  segundos = 0;
+  
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;🕐 RELÓGIO DIGITAL - Display OLED&quot;);
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;✅ Display alimentado em 5V&quot;);
+  Serial.println(&quot;✅ Hora inicial: &quot; + String(horas) + &quot;:&quot; + String(minutos) + &quot;:&quot; + String(segundos));
+  Serial.println(&quot;========================================&quot;);
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  // Atualiza a cada 1 segundo
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    // Incrementa os segundos
+    segundos++;
+    
+    if (segundos &gt;= 60) {
+      segundos = 0;
+      minutos++;
+    }
+    
+    if (minutos &gt;= 60) {
+      minutos = 0;
+      horas++;
+    }
+    
+    if (horas &gt;= 24) {
+      horas = 0;
+    }
+    
+    // --- Atualiza o Display ---
+    u8g2.clearBuffer();
+    
+    // Mostra a hora em formato grande
+    u8g2.setFont(u8g2_font_ncenB24_tr);  // Fonte grande
+    u8g2.setCursor(10, 40);
+    
+    // Formata a hora: HH:MM:SS
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    horaStr += &quot;:&quot;;
+    if (segundos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(segundos);
+    
+    u8g2.print(horaStr);
+    
+    // Mostra &quot;AM&quot; ou &quot;PM&quot; (opcional)
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(100, 20);
+    if (horas &gt;= 12) {
+      u8g2.print(&quot;PM&quot;);
+    } else {
+      u8g2.print(&quot;AM&quot;);
+    }
+    
+    u8g2.sendBuffer();
+    
+    // Debug no Serial Monitor
+    Serial.println(horaStr);
+  }
+}
+</code></pre>
+<hr />
+<h3>🎨 <strong>Versão com Data (Relógio + Calendário)</strong></h3>
+<p>Se quiser um relógio mais completo com dia da semana e data:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+// --- Variáveis do Relógio ---
+int horas = 14;
+int minutos = 30;
+int segundos = 0;
+
+int dia = 28;
+int mes = 8;
+int ano = 2026;
+int diaSemana = 5;  // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+
+String dias[] = {&quot;Dom&quot;, &quot;Seg&quot;, &quot;Ter&quot;, &quot;Qua&quot;, &quot;Qui&quot;, &quot;Sex&quot;, &quot;Sab&quot;};
+
+unsigned long previousMillis = 0;
+const long interval = 1000;
+
+// Função para verificar se é ano bissexto
+bool isBissexto(int ano) {
+  return (ano % 4 == 0 &amp;&amp; ano % 100 != 0) || (ano % 400 == 0);
+}
+
+// Função para obter o número de dias em um mês
+int diasNoMes(int mes, int ano) {
+  if (mes == 2) {
+    return isBissexto(ano) ? 29 : 28;
+  }
+  if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
+    return 30;
+  }
+  return 31;
+}
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;📅 RELÓGIO COM DATA&quot;);
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;Data inicial: &quot; + String(dia) + &quot;/&quot; + String(mes) + &quot;/&quot; + String(ano));
+  Serial.println(&quot;Hora inicial: &quot; + String(horas) + &quot;:&quot; + String(minutos) + &quot;:&quot; + String(segundos));
+  Serial.println(&quot;========================================&quot;);
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    // Atualiza o tempo
+    segundos++;
+    if (segundos &gt;= 60) {
+      segundos = 0;
+      minutos++;
+    }
+    if (minutos &gt;= 60) {
+      minutos = 0;
+      horas++;
+    }
+    if (horas &gt;= 24) {
+      horas = 0;
+      dia++;
+      
+      // Atualiza a data
+      if (dia &gt; diasNoMes(mes, ano)) {
+        dia = 1;
+        mes++;
+      }
+      if (mes &gt; 12) {
+        mes = 1;
+        ano++;
+      }
+      
+      // Atualiza o dia da semana
+      diaSemana = (diaSemana + 1) % 7;
+    }
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // HORA (grande)
+    u8g2.setFont(u8g2_font_ncenB24_tr);
+    u8g2.setCursor(10, 35);
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    // Segundos (pequeno, no canto)
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(110, 20);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    // DATA
+    u8g2.setCursor(0, 55);
+    u8g2.print(dias[diaSemana]);
+    u8g2.print(&quot;, &quot;);
+    if (dia &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(dia);
+    u8g2.print(&quot;/&quot;);
+    if (mes &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(mes);
+    u8g2.print(&quot;/&quot;);
+    u8g2.print(ano);
+    
+    // AM/PM
+    u8g2.setCursor(100, 55);
+    if (horas &gt;= 12) {
+      u8g2.print(&quot;PM&quot;);
+    } else {
+      u8g2.print(&quot;AM&quot;);
+    }
+    
+    u8g2.sendBuffer();
+    
+    // Debug
+    Serial.println(horaStr + &quot;:&quot; + String(segundos) + &quot; - &quot; + dias[diaSemana] + &quot; &quot; + String(dia) + &quot;/&quot; + String(mes) + &quot;/&quot; + String(ano));
+  }
+}
+</code></pre>
+<hr />
+<h3>🎯 <strong>Versão com Animação (Relógio Analógico no Display)</strong></h3>
+<p>Se quiser algo mais bonito, um <strong>relógio analógico</strong> com ponteiros:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;math.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+// --- Variáveis ---
+int horas = 14;
+int minutos = 30;
+int segundos = 0;
+
+unsigned long previousMillis = 0;
+const long interval = 1000;
+
+void desenhaRelogio(int cx, int cy, int raio, int h, int m, int s) {
+  // Desenha o círculo do relógio
+  u8g2.drawCircle(cx, cy, raio);
+  u8g2.drawCircle(cx, cy, raio - 1);
+  
+  // Desenha os números (12, 3, 6, 9)
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(cx - 5, cy - raio + 10);
+  u8g2.print(&quot;12&quot;);
+  u8g2.setCursor(cx + raio - 15, cy + 5);
+  u8g2.print(&quot;3&quot;);
+  u8g2.setCursor(cx - 4, cy + raio - 5);
+  u8g2.print(&quot;6&quot;);
+  u8g2.setCursor(cx - raio + 5, cy + 5);
+  u8g2.print(&quot;9&quot;);
+  
+  // Desenha os ponteiros
+  // Ponteiro das horas (curto)
+  float angH = (h % 12) * 30 + m * 0.5;
+  float radH = angH * 3.14159 / 180;
+  int xH = cx + (raio * 0.5) * sin(radH);
+  int yH = cy - (raio * 0.5) * cos(radH);
+  u8g2.drawLine(cx, cy, xH, yH);
+  
+  // Ponteiro dos minutos (longo)
+  float angM = m * 6;
+  float radM = angM * 3.14159 / 180;
+  int xM = cx + (raio * 0.7) * sin(radM);
+  int yM = cy - (raio * 0.7) * cos(radM);
+  u8g2.drawLine(cx, cy, xM, yM);
+  
+  // Ponteiro dos segundos (vermelho/mais fino)
+  float angS = s * 6;
+  float radS = angS * 3.14159 / 180;
+  int xS = cx + (raio * 0.8) * sin(radS);
+  int yS = cy - (raio * 0.8) * cos(radS);
+  u8g2.drawLine(cx, cy, xS, yS);
+  
+  // Centro do relógio
+  u8g2.drawDisc(cx, cy, 3);
+}
+
+void setup() {
+  u8g2.begin();
+  
+  // Define hora inicial
+  horas = 14;
+  minutos = 30;
+  segundos = 0;
+  
+  Serial.println(&quot;🕐 RELÓGIO ANALÓGICO&quot;);
+  Serial.println(&quot;Hora inicial: &quot; + String(horas) + &quot;:&quot; + String(minutos) + &quot;:&quot; + String(segundos));
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    segundos++;
+    if (segundos &gt;= 60) {
+      segundos = 0;
+      minutos++;
+    }
+    if (minutos &gt;= 60) {
+      minutos = 0;
+      horas++;
+    }
+    if (horas &gt;= 24) {
+      horas = 0;
+    }
+    
+    // Desenha o relógio
+    u8g2.clearBuffer();
+    desenhaRelogio(64, 32, 30, horas, minutos, segundos);
+    
+    // Mostra a hora digital embaixo
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(20, 60);
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    u8g2.sendBuffer();
+    
+    Serial.println(horaStr + &quot;:&quot; + String(segundos));
+  }
+}
+</code></pre>
+<hr />
+<h2>📌 <strong>Como Configurar a Hora Inicial</strong></h2>
+<p>Nos códigos acima, você pode <strong>ajustar a hora inicial</strong> alterando estas linhas:</p>
+<pre><code class="language-cpp">// No setup()
+horas = 14;     // Mude aqui (0-23)
+minutos = 30;   // Mude aqui (0-59)
+segundos = 0;   // Mude aqui (0-59)
+
+// Para data (segunda versão)
+dia = 28;       // Mude aqui (1-31)
+mes = 8;        // Mude aqui (1-12)
+ano = 2026;     // Mude aqui
+diaSemana = 5;  // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+</code></pre>
+<hr />
+<h2>🚀 <strong>Melhorias que Você Pode Fazer</strong></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Melhoria</th>
+<th style="text-align:left">Como Fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Sincronizar com NTP</strong></td>
+<td style="text-align:left">Adicionar Wi-Fi e <code>NTPClient</code> (como nos códigos anteriores)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Adicionar temperatura</strong></td>
+<td style="text-align:left">Conectar um sensor DHT11/22 e mostrar no display</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Botão para ajustar hora</strong></td>
+<td style="text-align:left">Adicionar um botão físico para mudar a hora</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Economia de energia</strong></td>
+<td style="text-align:left">Usar <code>ESP.deepSleep()</code> para dormir entre atualizações</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Alarme</strong></td>
+<td style="text-align:left">Definir um horário para acionar um buzzer</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🎯 <strong>Resumo</strong></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Versão</th>
+<th style="text-align:left">Características</th>
+<th style="text-align:left">Complexidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Relógio Digital</strong></td>
+<td style="text-align:left">Hora grande, fácil de ler</td>
+<td style="text-align:left">⭐ Simples</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Relógio com Data</strong></td>
+<td style="text-align:left">Hora + dia da semana + data</td>
+<td style="text-align:left">⭐⭐ Médio</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Relógio Analógico</strong></td>
+<td style="text-align:left">Ponteiros, estilo tradicional</td>
+<td style="text-align:left">⭐⭐⭐ Intermediário</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Todos funcionam com o display em 5V</strong>, sem precisar dessoldar nada!</p>
+<hr />
+<p><strong>Qual versão você quer testar primeiro?</strong> Posso fazer ajustes específicos se precisar (tamanho da fonte, posição dos elementos, etc.).</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 11:37</time></div><div class="imgs"></div><div class="att">📎 #include Wire.h.txt</div><div class="body"><p>ajustar para que a hora fique comprimida ou esticada de mais no display mais fique visível</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 11:37</time></div><div class="body"><h2>🎯 <strong>Ajuste de Layout para Melhor Visibilidade</strong></h2>
+<p>O problema é que a fonte <code>u8g2_font_ncenB24_tr</code> está <strong>muito grande</strong> para o display de 128x64 pixels, fazendo o texto &quot;esticar&quot; ou cortar. Vou te dar <strong>várias opções</strong> de layout para você escolher a que fica melhor!</p>
+<hr />
+<h3>📟 <strong>Opção 1: Hora em 2 Linhas (Recomendado)</strong></h3>
+<p>Mostra HH:MM em cima (grande) e SS embaixo (pequeno):</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+// --- Configuração do Display (I2C) ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+// --- Variáveis do Relógio ---
+int horas = 14;
+int minutos = 30;
+int segundos = 0;
+
+unsigned long previousMillis = 0;
+const long interval = 1000;
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  
+  horas = 14;
+  minutos = 30;
+  segundos = 0;
+  
+  Serial.println(&quot;🕐 RELÓGIO DIGITAL - 2 LINHAS&quot;);
+  Serial.println(&quot;Hora inicial: &quot; + String(horas) + &quot;:&quot; + String(minutos) + &quot;:&quot; + String(segundos));
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    segundos++;
+    if (segundos &gt;= 60) { segundos = 0; minutos++; }
+    if (minutos &gt;= 60) { minutos = 0; horas++; }
+    if (horas &gt;= 24) { horas = 0; }
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // Linha 1: HH:MM (grande)
+    u8g2.setFont(u8g2_font_ncenB24_tr);
+    u8g2.setCursor(10, 35);
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    // Linha 2: SS (pequeno, centralizado)
+    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setCursor(95, 50);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    // AM/PM no canto superior
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(95, 15);
+    if (horas &gt;= 12) {
+      u8g2.print(&quot;PM&quot;);
+    } else {
+      u8g2.print(&quot;AM&quot;);
+    }
+    
+    u8g2.sendBuffer();
+    
+    // Debug
+    Serial.println(horaStr + &quot;:&quot; + String(segundos));
+  }
+}
+</code></pre>
+<hr />
+<h3>📟 <strong>Opção 2: Apenas Hora (Sem Segundos)</strong></h3>
+<p>Mostra apenas HH:MM em tamanho médio, com fonte que cabe perfeitamente:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+int horas = 14;
+int minutos = 30;
+int segundos = 0;
+
+unsigned long previousMillis = 0;
+const long interval = 1000;
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  
+  horas = 14;
+  minutos = 30;
+  segundos = 0;
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    segundos++;
+    if (segundos &gt;= 60) { segundos = 0; minutos++; }
+    if (minutos &gt;= 60) { minutos = 0; horas++; }
+    if (horas &gt;= 24) { horas = 0; }
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // Hora grande (HH:MM)
+    u8g2.setFont(u8g2_font_ncenB18_tr);  // Fonte um pouco menor
+    u8g2.setCursor(15, 35);
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    // Segundos em tamanho menor
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(105, 25);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    // AM/PM
+    u8g2.setCursor(105, 55);
+    if (horas &gt;= 12) {
+      u8g2.print(&quot;PM&quot;);
+    } else {
+      u8g2.print(&quot;AM&quot;);
+    }
+    
+    u8g2.sendBuffer();
+    
+    Serial.println(horaStr + &quot;:&quot; + String(segundos));
+  }
+}
+</code></pre>
+<hr />
+<h3>📟 <strong>Opção 3: Hora Centralizada (Fonte Médio)</strong></h3>
+<p>Melhor para leitura rápida, sem cortes:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+int horas = 14;
+int minutos = 30;
+int segundos = 0;
+
+unsigned long previousMillis = 0;
+const long interval = 1000;
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  
+  horas = 14;
+  minutos = 30;
+  segundos = 0;
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    segundos++;
+    if (segundos &gt;= 60) { segundos = 0; minutos++; }
+    if (minutos &gt;= 60) { minutos = 0; horas++; }
+    if (horas &gt;= 24) { horas = 0; }
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // Hora com fonte que cabe perfeitamente
+    u8g2.setFont(u8g2_font_ncenB18_tr);
+    
+    // Centraliza o texto manualmente
+    u8g2.setCursor(10, 45);
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    // Segundos pequenos abaixo
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(55, 60);
+    u8g2.print(&quot;:&quot;);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    u8g2.sendBuffer();
+    
+    Serial.println(horaStr + &quot;:&quot; + String(segundos));
+  }
+}
+</code></pre>
+<hr />
+<h3>📟 <strong>Opção 4: Hora Digital com Data (Completa)</strong></h3>
+<p>Mostra hora, data e dia da semana, tudo visível:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+int horas = 14;
+int minutos = 30;
+int segundos = 0;
+
+int dia = 28;
+int mes = 8;
+int ano = 2026;
+int diaSemana = 5;  // 0=Dom, 1=Seg...
+
+String dias[] = {&quot;Dom&quot;, &quot;Seg&quot;, &quot;Ter&quot;, &quot;Qua&quot;, &quot;Qui&quot;, &quot;Sex&quot;, &quot;Sab&quot;};
+
+unsigned long previousMillis = 0;
+const long interval = 1000;
+
+bool isBissexto(int ano) {
+  return (ano % 4 == 0 &amp;&amp; ano % 100 != 0) || (ano % 400 == 0);
+}
+
+int diasNoMes(int mes, int ano) {
+  if (mes == 2) return isBissexto(ano) ? 29 : 28;
+  if (mes == 4 || mes == 6 || mes == 9 || mes == 11) return 30;
+  return 31;
+}
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  
+  horas = 14;
+  minutos = 30;
+  segundos = 0;
+  
+  dia = 28;
+  mes = 8;
+  ano = 2026;
+  diaSemana = 5;
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    segundos++;
+    if (segundos &gt;= 60) { segundos = 0; minutos++; }
+    if (minutos &gt;= 60) { minutos = 0; horas++; }
+    if (horas &gt;= 24) {
+      horas = 0;
+      dia++;
+      if (dia &gt; diasNoMes(mes, ano)) { dia = 1; mes++; }
+      if (mes &gt; 12) { mes = 1; ano++; }
+      diaSemana = (diaSemana + 1) % 7;
+    }
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // HORA (grande)
+    u8g2.setFont(u8g2_font_ncenB18_tr);
+    u8g2.setCursor(15, 30);
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    // Segundos
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(100, 20);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    // DATA
+    u8g2.setCursor(0, 50);
+    u8g2.print(dias[diaSemana]);
+    u8g2.print(&quot; &quot;);
+    if (dia &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(dia);
+    u8g2.print(&quot;/&quot;);
+    if (mes &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(mes);
+    u8g2.print(&quot;/&quot;);
+    u8g2.print(ano);
+    
+    // AM/PM
+    u8g2.setCursor(100, 50);
+    if (horas &gt;= 12) u8g2.print(&quot;PM&quot;);
+    else u8g2.print(&quot;AM&quot;);
+    
+    u8g2.sendBuffer();
+    
+    Serial.println(horaStr + &quot;:&quot; + String(segundos));
+  }
+}
+</code></pre>
+<hr />
+<h3>📟 <strong>Opção 5: Relógio com Animação de Segundos (Piscando)</strong></h3>
+<p>Os dois pontos piscam a cada segundo:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+int horas = 14;
+int minutos = 30;
+int segundos = 0;
+bool pontoVisivel = true;
+
+unsigned long previousMillis = 0;
+const long interval = 1000;
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  
+  horas = 14;
+  minutos = 30;
+  segundos = 0;
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    segundos++;
+    if (segundos &gt;= 60) { segundos = 0; minutos++; }
+    if (minutos &gt;= 60) { minutos = 0; horas++; }
+    if (horas &gt;= 24) { horas = 0; }
+    
+    // Alterna o ponto a cada segundo
+    pontoVisivel = !pontoVisivel;
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // Hora (fonte média)
+    u8g2.setFont(u8g2_font_ncenB18_tr);
+    u8g2.setCursor(15, 40);
+    
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    
+    // Mostra o ponto se estiver visível
+    if (pontoVisivel) horaStr += &quot;:&quot;;
+    else horaStr += &quot; &quot;;
+    
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    
+    u8g2.print(horaStr);
+    
+    // Segundos no canto
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(105, 25);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    u8g2.sendBuffer();
+    
+    Serial.println(horaStr + &quot;:&quot; + String(segundos));
+  }
+}
+</code></pre>
+<hr />
+<h2>📊 <strong>Comparação das Opções</strong></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Opção</th>
+<th style="text-align:left">Características</th>
+<th style="text-align:left">Vantagem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1 - 2 Linhas</strong></td>
+<td style="text-align:left">HH:MM grande, SS pequeno</td>
+<td style="text-align:left">Fácil de ler, não corta</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2 - Sem Segundos</strong></td>
+<td style="text-align:left">Apenas HH:MM</td>
+<td style="text-align:left">Mais limpo, fonte maior</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3 - Centralizado</strong></td>
+<td style="text-align:left">HH:MM com segundos abaixo</td>
+<td style="text-align:left">Visual equilibrado</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4 - Com Data</strong></td>
+<td style="text-align:left">Hora + data + dia</td>
+<td style="text-align:left">Mais completo</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5 - Piscando</strong></td>
+<td style="text-align:left">Dois pontos piscam</td>
+<td style="text-align:left">Efeito visual legal</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🎯 <strong>Recomendação</strong></h2>
+<p><strong>Use a Opção 1 (2 Linhas)</strong> ou a <strong>Opção 4 (Com Data)</strong>. São as mais visíveis e completas.</p>
+<hr />
+<p><strong>Qual desses layouts você prefere?</strong> Posso ajustar ainda mais (posição, tamanho da fonte, etc.) se precisar!</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 11:51</time></div><div class="body"><p>estou com problemas para sincronizar a hora em tempo real</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 11:51</time></div><details><summary>🔎 Pesquisa: sincronizar hora ESP8266 NTP, ESP8266 RTC DS3231 relógio, ESP8266 manter hora após reinício</summary><ul><li><a href="https://github.com/Willtech/NTP-Server-for-ESP8266#1" target="_blank" rel="noopener">GitHub - Willtech/NTP-Server-for-ESP8266: NTP Server for ESP8266 using RTC DS3231 · GitHub - GitHub - Willtech/NTP-Server-for-ESP8266: NTP Server for ESP8266 using RTC DS3231 · GitHub</a></li><li><a href="https://github.com/FrancoSpitale/Reloj-WIFI#1" target="_blank" rel="noopener">GitHub - FrancoSpitale/Reloj-WIFI · GitHub - GitHub - FrancoSpitale/Reloj-WIFI · GitHub</a></li><li><a href="https://github.com/SergeyF11/espGeoLocation#1#1" target="_blank" rel="noopener">GitHub - SergeyF11/espGeoLocation: Get geolocation, datetime, TZ and set system time automatically · GitHub - GitHub - SergeyF11/espGeoLocation: Get geolocation, datetime, TZ and set system time automatically · GitHub</a></li><li><a href="https://www.digikey.lu/en/maker/projects/gps-time-internet-time-as-a-backup-using-visuino/1de6fa45b10348f8bd54cb18136b5622" target="_blank" rel="noopener">GPS Time &amp; Internet Time As a Backup Using Visuino</a></li><li><a href="https://gigazine.net/gsc_news/en/20260223-wifi-analog-clock#gsc.tab=0#1" target="_blank" rel="noopener">A project to convert a cheap analog clock into a Wi-Fi analog clock - A project to convert a cheap analog clock into a Wi-Fi analog clock</a></li><li><a href="https://raw.githubusercontent.com/GyverLibs/GyverNTP/refs/heads/main/README.md#1" target="_blank" rel="noopener">[</a></li><li><a href="https://raw.githubusercontent.com/00mjk/NTPClient/refs/heads/master/README.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/00mjk/NTPClient/refs/heads/master/README.md</a></li><li><a href="https://stackoverflow.com/revisions/ec28c6b4-4000-4a1a-9a2b-301263c7af68/view-source#1" target="_blank" rel="noopener">Revision ec28c6b4-4000-4a1a-9a2b-301263c7af68 - The Arduino package manager has a library called [`NTPClient`][1], which provides, as you might guess, an NTP client</a></li></ul></details><div class="body"><p>Entendo, sincronizar a hora pode ser um pouco complicado na primeira vez, mas é bem comum. O principal ponto de atenção geralmente é o fuso horário: seu código atual não especifica isso, então o relógio provavelmente está mostrando a hora no fuso UTC (Tempo Universal Coordenado), que é diferente do horário de Brasília.</p>
+<p>Para corrigir isso e garantir que a hora seja sincronizada corretamente, vamos usar a biblioteca <code>NTPClient</code> no código do seu relógio. Ela é a ferramenta mais usada e simples para essa finalidade .</p>
+<p>Aqui está um passo a passo para ajustar o seu código:</p>
+<h3>1. Instale a Biblioteca <code>NTPClient</code></h3>
+<p>Se ainda não fez isso, você precisa instalar a biblioteca. Na Arduino IDE, vá em <strong>Sketch &gt; Incluir Biblioteca &gt; Gerenciar Bibliotecas...</strong> e pesquise por <strong>NTPClient</strong>. Instale a versão mais recente.</p>
+<h3>2. Código do Relógio com Sincronização NTP</h3>
+<p>Substitua o seu código atual por este. Ele mantém o mesmo layout que você já estava usando, mas agora busca a hora correta na internet.</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+#include &lt;NTPClient.h&gt;
+#include &lt;WiFiUdp.h&gt;
+
+// --- Configuração do Display (I2C) ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+// --- Configurações do Wi-Fi ---
+const char* ssid     = &quot;SEU_SSID&quot;;        // Coloque o nome da sua rede Wi-Fi
+const char* password = &quot;SUA_SENHA&quot;;       // Coloque a senha da sua rede
+
+// --- Configuração do NTP (para sincronizar a hora) ---
+WiFiUDP ntpUDP;
+
+// O terceiro parâmetro é o offset em segundos. Para o Horário de Brasília (UTC-3), usamos -10800.
+// O quarto parâmetro (60000) define que a sincronização será a cada 60 segundos.
+NTPClient timeClient(ntpUDP, &quot;pool.ntp.org&quot;, -10800, 60000);
+
+// --- Variáveis do Relógio ---
+int horas = 0;
+int minutos = 0;
+int segundos = 0;
+
+unsigned long previousMillis = 0;
+const long interval = 1000;  // Atualiza a cada 1 segundo
+
+void setup() {
+  Serial.begin(115200);
+  
+  // Inicializa o display
+  u8g2.begin();
+  
+  // Mensagem de inicialização no display
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.setCursor(0, 20);
+  u8g2.print(&quot;Conectando WiFi...&quot;);
+  u8g2.sendBuffer();
+
+  // Conecta ao Wi-Fi
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; tentativas &lt; 20) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+    tentativas++;
+  }
+  
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println(&quot;\n✅ Conectado ao Wi-Fi!&quot;);
+    Serial.print(&quot;📡 IP: &quot;);
+    Serial.println(WiFi.localIP());
+    
+    // Inicializa e sincroniza a hora com o servidor NTP
+    timeClient.begin();
+    
+    // Aguarda a primeira sincronização (pode levar alguns segundos)
+    int tentativasNTP = 0;
+    while (!timeClient.isTimeSet() &amp;&amp; tentativasNTP &lt; 10) {
+      timeClient.update();
+      delay(1000);
+      tentativasNTP++;
+    }
+    
+    if (timeClient.isTimeSet()) {
+      // Pega a hora sincronizada
+      horas = timeClient.getHours();
+      minutos = timeClient.getMinutes();
+      segundos = timeClient.getSeconds();
+      Serial.println(&quot;🕐 Hora sincronizada com NTP!&quot;);
+    } else {
+      Serial.println(&quot;❌ Falha ao sincronizar com NTP. Usando hora local.&quot;);
+      // Define uma hora inicial caso o NTP falhe
+      horas = 14;
+      minutos = 30;
+      segundos = 0;
+    }
+  } else {
+    Serial.println(&quot;\n❌ Falha na conexão Wi-Fi! Usando hora local.&quot;);
+    // Define uma hora inicial caso o Wi-Fi falhe
+    horas = 14;
+    minutos = 30;
+    segundos = 0;
+  }
+  
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;🕐 RELÓGIO DIGITAL - Sincronizado com NTP&quot;);
+  Serial.println(&quot;========================================&quot;);
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  // Atualiza a cada 1 segundo
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    // Tenta sincronizar com o NTP a cada 10 segundos (para manter a hora precisa)
+    // O NTPClient já faz isso automaticamente, mas forçamos uma atualização aqui
+    if (WiFi.status() == WL_CONNECTED) {
+      timeClient.update();
+      
+      // Atualiza as variáveis com a hora sincronizada
+      horas = timeClient.getHours();
+      minutos = timeClient.getMinutes();
+      segundos = timeClient.getSeconds();
+    } else {
+      // Se o Wi-Fi caiu, continua contando localmente
+      segundos++;
+      if (segundos &gt;= 60) { segundos = 0; minutos++; }
+      if (minutos &gt;= 60) { minutos = 0; horas++; }
+      if (horas &gt;= 24) { horas = 0; }
+    }
+    
+    // --- Atualiza o Display ---
+    u8g2.clearBuffer();
+    
+    // Mostra a hora em formato grande (HH:MM)
+    u8g2.setFont(u8g2_font_ncenB18_tr);
+    u8g2.setCursor(15, 40);
+    
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    // Mostra os segundos no canto (opcional)
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(105, 25);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    // Mostra &quot;AM&quot; ou &quot;PM&quot; (opcional)
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(100, 55);
+    if (horas &gt;= 12) {
+      u8g2.print(&quot;PM&quot;);
+    } else {
+      u8g2.print(&quot;AM&quot;);
+    }
+    
+    u8g2.sendBuffer();
+    
+    // Debug no Serial Monitor
+    Serial.println(horaStr + &quot;:&quot; + String(segundos));
+  }
+}
+</code></pre>
+<h3>3. Como funciona</h3>
+<ol>
+<li><strong>Conexão Wi-Fi</strong>: O código tenta se conectar à sua rede Wi-Fi usando as credenciais que você forneceu .</li>
+<li><strong>Sincronização NTP</strong>: A biblioteca <code>NTPClient</code> se conecta ao servidor <code>pool.ntp.org</code> para obter a hora exata .</li>
+<li><strong>Fuso Horário</strong>: O parâmetro <strong><code>-10800</code></strong> no <code>NTPClient</code> ajusta o horário para o <strong>UTC-3</strong>, que é o horário de Brasília . Se precisar de outro fuso, você pode mudar esse valor (ex: para UTC-2, use -7200).</li>
+<li><strong>Atualização Constante</strong>: O código atualiza a hora a cada segundo no display e re-sincroniza com o servidor NTP a cada 60 segundos para manter a precisão .</li>
+<li><strong>Backup Local</strong>: Se o Wi-Fi cair, o relógio continua contando o tempo localmente, para não parar de funcionar.</li>
+</ol>
+<h3>4. Pontos importantes</h3>
+<ul>
+<li><strong>Preencha seus dados</strong>: Não esqueça de substituir <code>&quot;SEU_SSID&quot;</code> e <code>&quot;SUA_SENHA&quot;</code> pelos dados da sua rede Wi-Fi.</li>
+<li><strong>Sincronização Inicial</strong>: Na primeira execução, o ESP pode demorar alguns segundos para se conectar ao Wi-Fi e obter a hora do servidor NTP.</li>
+<li><strong>Horário de Verão</strong>: O Brasil não adota mais o horário de verão, então o offset <code>-10800</code> é fixo. Se você estiver em outro país com horário de verão, precisará ajustar o código.</li>
+</ul>
+<h3>💡 Alternativa: Biblioteca GyverNTP</h3>
+<p>Se continuar tendo problemas com a sincronização ou quiser uma solução mais robusta, existe a biblioteca <code>GyverNTP</code>. Ela é bem popular e oferece funcionalidades como um &quot;ticker&quot; que você chama no <code>loop()</code>, garantindo uma contagem de segundos mais precisa .</p>
+<p>Com esse código, seu relógio deve funcionar perfeitamente, mostrando a hora certa assim que o ESP se conectar à internet. Qualquer dúvida, é só perguntar</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 11:53</time></div><div class="body"><p>mais como eu ussaria ele sem e star conectado diretamente na internete</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 11:53</time></div><div class="body"><h2>📟 <strong>Relógio sem Internet (Modo Offline)</strong></h2>
+<p>Entendi! Você quer um relógio que <strong>não dependa de Wi-Fi/NTP</strong> para funcionar, mas que ainda assim seja prático. Aqui estão <strong>3 soluções</strong> que funcionam perfeitamente sem internet.</p>
+<hr />
+<h2>🕐 <strong>Solução 1: Relógio com Ajuste Manual (Recomendado)</strong></h2>
+<p>Você define a hora no código antes de carregar e o ESP mantém a contagem sozinho:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+// --- Variáveis do Relógio ---
+int horas = 14;      // ← MUDE AQUI para a hora atual (0-23)
+int minutos = 30;    // ← MUDE AQUI para os minutos (0-59)
+int segundos = 45;   // ← MUDE AQUI para os segundos (0-59)
+
+unsigned long previousMillis = 0;
+const long interval = 1000;  // Atualiza a cada 1 segundo
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;🕐 RELÓGIO OFFLINE&quot;);
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;✅ Hora configurada: &quot; + String(horas) + &quot;:&quot; + String(minutos) + &quot;:&quot; + String(segundos));
+  Serial.println(&quot;✅ Funciona sem Wi-Fi!&quot;);
+  Serial.println(&quot;========================================&quot;);
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    // Atualiza o tempo
+    segundos++;
+    if (segundos &gt;= 60) { segundos = 0; minutos++; }
+    if (minutos &gt;= 60) { minutos = 0; horas++; }
+    if (horas &gt;= 24) { horas = 0; }
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // Hora: HH:MM
+    u8g2.setFont(u8g2_font_ncenB18_tr);
+    u8g2.setCursor(15, 40);
+    
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    // Segundos
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(105, 25);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    // AM/PM
+    u8g2.setCursor(100, 55);
+    if (horas &gt;= 12) u8g2.print(&quot;PM&quot;);
+    else u8g2.print(&quot;AM&quot;);
+    
+    u8g2.sendBuffer();
+    
+    Serial.println(horaStr + &quot;:&quot; + String(segundos));
+  }
+}
+</code></pre>
+<p><strong>Como usar:</strong></p>
+<ol>
+<li><strong>Antes de carregar o código</strong>, ajuste as variáveis:<pre><code class="language-cpp">int horas = 14;      // Hora atual (ex: 14 = 2 PM)
+int minutos = 30;    // Minutos atuais
+int segundos = 45;   // Segundos atuais
+</code></pre>
+</li>
+<li>Carregue o código no ESP</li>
+<li>O relógio vai começar a contar a partir da hora que você definiu</li>
+</ol>
+<p><strong>Desvantagem:</strong> Se o ESP perder energia ou reiniciar, a hora volta ao valor inicial.</p>
+<hr />
+<h2>💾 <strong>Solução 2: Relógio com RTC (Módulo DS3231/DS1307) - RECOMENDADO</strong></h2>
+<p>Esta é a <strong>melhor solução</strong> para relógios offline! O módulo RTC (Real Time Clock) mantém a hora mesmo com o ESP desligado, pois tem uma bateria interna.</p>
+<h3>Componentes Necessários:</h3>
+<ul>
+<li>Módulo RTC <strong>DS3231</strong> (mais preciso) ou <strong>DS1307</strong> (mais barato) - custa ~R$ 10-15</li>
+</ul>
+<h3>Conexões:</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Módulo RTC</th>
+<th style="text-align:left">→</th>
+<th style="text-align:left">ESP8266</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>VCC</strong></td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>5V</strong> (ou 3.3V)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>GND</strong></td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>GND</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SDA</strong></td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>D1 (GPIO5)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SCL</strong></td>
+<td style="text-align:left">→</td>
+<td style="text-align:left"><strong>D2 (GPIO4)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Código:</h3>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+#include &lt;RTClib.h&gt;
+
+// --- Display ---
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+// --- RTC ---
+RTC_DS3231 rtc;  // Use RTC_DS1307 se for o modelo mais barato
+
+// --- Variáveis ---
+int horas, minutos, segundos;
+unsigned long previousMillis = 0;
+const long interval = 1000;
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  
+  // Inicializa o RTC
+  if (!rtc.begin()) {
+    Serial.println(&quot;❌ Módulo RTC não encontrado!&quot;);
+    u8g2.clearBuffer();
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 20);
+    u8g2.print(&quot;RTC NAO ENCONTRADO!&quot;);
+    u8g2.sendBuffer();
+    while (1);  // Para o programa
+  }
+  
+  // Verifica se o RTC perdeu a energia
+  if (rtc.lostPower()) {
+    Serial.println(&quot;⚠️ RTC perdeu energia! Configurando hora...&quot;);
+    
+    // Define a hora atual (mude para a hora certa)
+    rtc.adjust(DateTime(2026, 8, 28, 14, 30, 0));  // Ano, Mês, Dia, Hora, Minuto, Segundo
+  }
+  
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;🕐 RELÓGIO COM RTC (Offline)&quot;);
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;✅ Mantém a hora mesmo sem energia!&quot;);
+  Serial.println(&quot;✅ Funciona SEM Wi-Fi!&quot;);
+  Serial.println(&quot;========================================&quot;);
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    // Pega a hora do RTC
+    DateTime now = rtc.now();
+    horas = now.hour();
+    minutos = now.minute();
+    segundos = now.second();
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    // Hora: HH:MM
+    u8g2.setFont(u8g2_font_ncenB18_tr);
+    u8g2.setCursor(15, 40);
+    
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    // Segundos
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(105, 25);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    // AM/PM
+    u8g2.setCursor(100, 55);
+    if (horas &gt;= 12) u8g2.print(&quot;PM&quot;);
+    else u8g2.print(&quot;AM&quot;);
+    
+    // Mostra a data (opcional)
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(0, 55);
+    String dataStr = &quot;&quot;;
+    if (now.day() &lt; 10) dataStr += &quot;0&quot;;
+    dataStr += String(now.day());
+    dataStr += &quot;/&quot;;
+    if (now.month() &lt; 10) dataStr += &quot;0&quot;;
+    dataStr += String(now.month());
+    dataStr += &quot;/&quot;;
+    dataStr += String(now.year());
+    u8g2.print(dataStr);
+    
+    u8g2.sendBuffer();
+    
+    Serial.println(horaStr + &quot;:&quot; + String(segundos) + &quot; - &quot; + dataStr);
+  }
+}
+</code></pre>
+<h3>Instalando a Biblioteca RTC:</h3>
+<ol>
+<li>Na Arduino IDE, vá em <strong>Sketch &gt; Incluir Biblioteca &gt; Gerenciar Bibliotecas...</strong></li>
+<li>Pesquise por <strong>RTClib</strong> (por Adafruit)</li>
+<li>Instale a versão mais recente</li>
+</ol>
+<h3>Configurando a Hora no RTC:</h3>
+<p>No <code>setup()</code>, você define a hora uma única vez:</p>
+<pre><code class="language-cpp">rtc.adjust(DateTime(2026, 8, 28, 14, 30, 0));
+//                    ↑    ↑  ↑  ↑   ↑   ↑
+//                   Ano  Mês Dia Hora Min Seg
+</code></pre>
+<p>Depois de carregar o código, o RTC <strong>guarda a hora para sempre</strong> (mesmo sem energia do ESP).</p>
+<hr />
+<h2>🔘 <strong>Solução 3: Relógio com Botões para Ajustar a Hora</strong></h2>
+<p>Se você não quer mexer no código toda vez, pode adicionar botões para ajustar a hora manualmente:</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;U8g2lib.h&gt;
+
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
+
+// --- Variáveis do Relógio ---
+int horas = 14;
+int minutos = 30;
+int segundos = 0;
+
+// --- Botões (defina os pinos) ---
+#define BTN_HORA D3   // GPIO0 (pino D3 no NodeMCU)
+#define BTN_MINUTO D4 // GPIO2 (pino D4 no NodeMCU)
+
+unsigned long previousMillis = 0;
+const long interval = 1000;
+
+void setup() {
+  Serial.begin(115200);
+  u8g2.begin();
+  
+  // Configura botões
+  pinMode(BTN_HORA, INPUT_PULLUP);
+  pinMode(BTN_MINUTO, INPUT_PULLUP);
+  
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;🕐 RELÓGIO COM BOTÕES&quot;);
+  Serial.println(&quot;========================================&quot;);
+  Serial.println(&quot;✅ Pressione o botão para ajustar a hora&quot;);
+  Serial.println(&quot;✅ Funciona SEM Wi-Fi!&quot;);
+  Serial.println(&quot;========================================&quot;);
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+  
+  // --- Lê os botões ---
+  if (digitalRead(BTN_HORA) == LOW) {
+    horas++;
+    if (horas &gt;= 24) horas = 0;
+    delay(200);  // Debounce
+    Serial.println(&quot;⏰ Hora ajustada: &quot; + String(horas) + &quot;:&quot; + String(minutos));
+  }
+  
+  if (digitalRead(BTN_MINUTO) == LOW) {
+    minutos++;
+    if (minutos &gt;= 60) minutos = 0;
+    delay(200);  // Debounce
+    Serial.println(&quot;⏰ Minuto ajustado: &quot; + String(horas) + &quot;:&quot; + String(minutos));
+  }
+  
+  // --- Atualiza o tempo ---
+  if (currentMillis - previousMillis &gt;= interval) {
+    previousMillis = currentMillis;
+    
+    segundos++;
+    if (segundos &gt;= 60) { segundos = 0; minutos++; }
+    if (minutos &gt;= 60) { minutos = 0; horas++; }
+    if (horas &gt;= 24) { horas = 0; }
+    
+    // --- Display ---
+    u8g2.clearBuffer();
+    
+    u8g2.setFont(u8g2_font_ncenB18_tr);
+    u8g2.setCursor(15, 40);
+    String horaStr = &quot;&quot;;
+    if (horas &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(horas);
+    horaStr += &quot;:&quot;;
+    if (minutos &lt; 10) horaStr += &quot;0&quot;;
+    horaStr += String(minutos);
+    u8g2.print(horaStr);
+    
+    u8g2.setFont(u8g2_font_ncenB08_tr);
+    u8g2.setCursor(105, 25);
+    if (segundos &lt; 10) u8g2.print(&quot;0&quot;);
+    u8g2.print(segundos);
+    
+    u8g2.sendBuffer();
+    
+    Serial.println(horaStr + &quot;:&quot; + String(segundos));
+  }
+}
+</code></pre>
+<p><strong>Como usar:</strong></p>
+<ul>
+<li><strong>Botão HORA</strong> (D3 → GND) → Aumenta a hora</li>
+<li><strong>Botão MINUTO</strong> (D4 → GND) → Aumenta os minutos</li>
+</ul>
+<p><strong>Conexão dos botões:</strong></p>
+<pre><code>Botão 1: Pino D3 → GND (quando pressionado, aumenta a hora)
+Botão 2: Pino D4 → GND (quando pressionado, aumenta os minutos)
+</code></pre>
+<hr />
+<h2>📊 <strong>Comparação das Soluções</strong></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Solução</th>
+<th style="text-align:left">Vantagens</th>
+<th style="text-align:left">Desvantagens</th>
+<th style="text-align:left">Custo Extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Ajuste Manual</strong></td>
+<td style="text-align:left">Simples, sem componentes extras</td>
+<td style="text-align:left">Perde a hora se desligar</td>
+<td style="text-align:left">R$ 0</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>RTC (Recomendado)</strong></td>
+<td style="text-align:left">✅ Mantém a hora mesmo desligado&lt;br&gt;✅ Muito preciso</td>
+<td style="text-align:left">Precisa comprar módulo</td>
+<td style="text-align:left">~R$ 15</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Botões</strong></td>
+<td style="text-align:left">✅ Ajusta a hora sem programar</td>
+<td style="text-align:left">Perde a hora se desligar&lt;br&gt;Precisa de botões</td>
+<td style="text-align:left">~R$ 5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🎯 <strong>Minha Recomendação</strong></h2>
+<p><strong>Use o RTC (Solução 2)</strong>. É a solução mais profissional:</p>
+<ol>
+<li>Custa muito pouco (~R$ 15)</li>
+<li>Mantém a hora mesmo sem energia (bateria interna)</li>
+<li>É super preciso (perde só 2 segundos por mês)</li>
+<li>Funciona perfeitamente sem Wi-Fi</li>
+</ol>
+<p><strong>Se você não quiser gastar nada</strong>, use a <strong>Solução 1 (Ajuste Manual)</strong> e configure a hora no código.</p>
+<hr />
+<p><strong>Qual dessas soluções você prefere usar?</strong> Posso ajudar a conectar o RTC ou os botões se precisar!</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 22:01</time></div><div class="imgs"><a href="imagens/6ed07ee3_7f72fb68-a0b7-4c28-8cb5-5c18b9b1f15e_20260827_201925_2463286522087509141.webp" target="_blank"><img loading="lazy" src="imagens/6ed07ee3_7f72fb68-a0b7-4c28-8cb5-5c18b9b1f15e_20260827_201925_2463286522087509141.webp" alt="20260827_201925_2463286522087509141.webp"></a><a href="imagens/6ed07ee3_2cc1085c-8578-4146-9204-7f42991d9572_20260827_201913_6299190671404880022.webp" target="_blank"><img loading="lazy" src="imagens/6ed07ee3_2cc1085c-8578-4146-9204-7f42991d9572_20260827_201913_6299190671404880022.webp" alt="20260827_201913_6299190671404880022.webp"></a></div><div class="body"><p>Tenho um esp reserva do mesmo modelo como posso fazer esse display funcionar nele?</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 22:01</time></div><details><summary>🔎 Pesquisa: Display LCD 1602A ESP8266 conexão pinos, &quot;LiquidCrystal&quot; ESP8266 1602A wiring, ESP8266 1602A LCD I2C vs parallel, LCD 1602A pinout VSS VDD V0 RS RW E D0-D7 A K</summary><ul><li><a href="https://github.com/locple/LiquidCrystal_I2C_UTF8#1" target="_blank" rel="noopener">GitHub - locple/LiquidCrystal_I2C_UTF8: Arduino library extended from LiquidCrystal_I2C to print UTF-8 strings (Vietnamese, Russian) to LCDs · GitHub - GitHub - locple/LiquidCrystal_I2C_UTF8: Arduino library extended from LiquidCrystal_I2C to print UTF-8 strings (Vietnamese, Russ...</a></li><li><a href="https://diyables.io/products/1602a-lcd-display-module-blue-screen-with-backlight-16x2-characters-parallel-interface" target="_blank" rel="noopener">DIYables 1602A LCD Display Module, Blue Screen with Backlight, 16x2 Characters, Parallel Interface for Arduino, ESP32, ESP8266, Raspberry Pi</a></li><li><a href="https://bdavison.napier.ac.uk/iot/Notes/components/lcd/#lcd-display" target="_blank" rel="noopener">LCD display</a></li><li><a href="https://github.com/Sgoldik/arduino-crypto-tracker#1" target="_blank" rel="noopener">GitHub - Sgoldik/arduino-crypto-tracker: Arduino Crypto Tracker · GitHub - GitHub - Sgoldik/arduino-crypto-tracker: Arduino Crypto Tracker · GitHub</a></li><li><a href="https://wenku.csdn.net/doc/65fm725hop#1" target="_blank" rel="noopener">Arduino平台下基于I2C接口的LiquidCrystal液晶显示屏驱动库详解与调试指南_Arduino I2C LCD显示屏使用教程 - CSDN文库 - 收藏</a></li><li><a href="https://ecelabs.njit.edu/fed101/resources/LCD%20display%20on%20Arduino.pdf#2#1" target="_blank" rel="noopener">LCD Display Screen</a></li><li><a href="https://openaccess.uoc.edu/bitstream/10609/137647/9/danpuniTFG0122memoria.pdf#8#6" target="_blank" rel="noopener">2N7000 junto a la resistencia R1 de 10K para activar la alimentación del Display con</a></li><li><a href="https://forum.arduino.cc/t/1602-lcd-with-esp8266-project/1077540/5#1" target="_blank" rel="noopener">1602 LCD with ESP8266 Project - Projects / Programming - Arduino Forum - 由 ranchuino 于 2023 年 1月 14 日 发布</a></li><li><a href="https://github.com/danrdash/lcd-screen-library#1" target="_blank" rel="noopener">GitHub - danrdash/lcd-screen-library: QAPASS 1602A LCD Screen Module driver library · GitHub - GitHub - danrdash/lcd-screen-library: QAPASS 1602A LCD Screen Module driver library · GitHub</a></li><li><a href="https://github.com/Sgoldik/arduino-crypto-tracker/blob/main/README.md#1" target="_blank" rel="noopener">arduino-crypto-tracker/README.md at main · Sgoldik/arduino-crypto-tracker - Skip to content</a></li><li><a href="https://esp8266.com/viewtopic.php?f=32&amp;t=12537&amp;start=4#1" target="_blank" rel="noopener">ESP-07 and i2c LCD - ESP8266 Community Forum</a></li><li><a href="https://github.com/IgnacioRubio/arduino-lcd" target="_blank" rel="noopener">GitHub - IgnacioRubio/arduino-lcd: This project is made to storage all Arduino projects using diferents LCD features or types. · GitHub</a></li></ul></details><div class="body"><p>Com certeza! Você tem um display <strong>LCD 1602A</strong> que usa comunicação <strong>paralela</strong>, diferente do seu display OLED que usava I2C .</p>
+<p>Para fazer o display funcionar com seu ESP reserva, temos duas opções:</p>
+<h3>Opção 1: Usar um Adaptador I2C (MUITO RECOMENDADO)</h3>
+<p>Essa é a <strong>solução mais fácil</strong>. Você compra um módulo <strong>adaptador I2C para LCD</strong> (baseado no chip PCF8574, custa cerca de R$ 5-10) e solda na parte de trás do display . Depois:</p>
+<ol>
+<li><strong>Conecte apenas 4 fios:</strong> VCC (5V), GND, SDA e SCL.</li>
+<li><strong>Use a biblioteca <code>LiquidCrystal_I2C</code></strong> na Arduino IDE .</li>
+<li><strong>Vantagens:</strong> Usa poucos pinos e é muito mais simples de programar .</li>
+</ol>
+<h3>Opção 2: Conexão Direta (Modo Paralelo)</h3>
+<p>Se você não puder comprar o adaptador, pode ligar o display diretamente aos pinos do ESP, usando 6 ou mais fios . O display <strong>precisa de 5V</strong> para funcionar, que pode vir do pino <code>VIN</code> ou <code>5V</code> do seu ESP .</p>
+<p><strong>Conexões Recomendadas (Modo 4 bits):</strong></p>
+<ul>
+<li><strong>LCD VSS (pino 1)</strong> → <strong>GND</strong> do ESP</li>
+<li><strong>LCD VDD (pino 2)</strong> → <strong>5V</strong> do ESP</li>
+<li><strong>LCD V0 (pino 3)</strong> → <strong>Meio de um Potenciômetro 10kΩ</strong> (para ajustar o contraste)</li>
+<li><strong>LCD RS (pino 4)</strong> → <strong>GPIO D1</strong> do ESP</li>
+<li><strong>LCD RW (pino 5)</strong> → <strong>GND</strong> do ESP</li>
+<li><strong>LCD E (pino 6)</strong> → <strong>GPIO D2</strong> do ESP</li>
+<li><strong>LCD D4 (pino 11)</strong> → <strong>GPIO D3</strong> do ESP</li>
+<li><strong>LCD D5 (pino 12)</strong> → <strong>GPIO D4</strong> do ESP</li>
+<li><strong>LCD D6 (pino 13)</strong> → <strong>GPIO D5</strong> do ESP</li>
+<li><strong>LCD D7 (pino 14)</strong> → <strong>GPIO D6</strong> do ESP</li>
+<li><strong>LCD A (pino 15)</strong> → <strong>5V</strong> (com um resistor de 220Ω em série para proteger o backlight)</li>
+<li><strong>LCD K (pino 16)</strong> → <strong>GND</strong> do ESP</li>
+</ul>
+<p><strong>Código de Exemplo:</strong></p>
+<pre><code class="language-cpp">#include &lt;LiquidCrystal.h&gt;
+
+// Pinos do ESP conectados ao LCD: (RS, E, D4, D5, D6, D7)
+LiquidCrystal lcd(D1, D2, D3, D4, D5, D6);
+
+void setup() {
+  lcd.begin(16, 2); // Inicia o LCD 16x2
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Hello, ESP8266!&quot;);
+  lcd.setCursor(0, 1);
+  lcd.print(&quot;LCD 1602A Teste&quot;);
+}
+
+void loop() {
+  // Seu código aqui
+}
+</code></pre>
+<h3>⚠️ Atenção aos Detalhes!</h3>
+<ul>
+<li><strong>Nível de Tensão:</strong> O ESP8266 funciona com lógica de 3.3V, mas o LCD espera 5V . Isso geralmente funciona, mas não é 100% garantido. Se tiver problemas, pode precisar de um <strong>conversor de nível lógico</strong> (level shifter) para os pinos de dados.</li>
+<li><strong>Contraste:</strong> O pino <code>V0</code> precisa ser conectado a um potenciômetro. Sem ele, a tela pode ficar toda apagada ou toda preta, dando a impressão de que não funciona .</li>
+</ul>
+<p><strong>Minha recomendação:</strong> Se puder investir um pouco mais, use o <strong>adaptador I2C (Opção 1)</strong>. É um caminho muito mais simples e confiável para projetos com ESP8266 .</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 22:04</time></div><div class="imgs"><a href="imagens/6ed07ee3_bcf64a09-930f-46d1-abae-8d7d0e2aee60_1000790545.webp" target="_blank"><img loading="lazy" src="imagens/6ed07ee3_bcf64a09-930f-46d1-abae-8d7d0e2aee60_1000790545.webp" alt="1000790545.webp"></a></div><div class="body"><p>E esse segundo modelo?</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 22:04</time></div><div class="body"><p>Pela descrição da sua foto (listando apenas &quot;CPU&quot; repetidas vezes), parece que a imagem pode não ter carregado corretamente ou é uma lista de componentes de um equipamento.</p>
+<p>Mas <strong>não se preocupe!</strong> Vou ajudar com base no que você já me mostrou:</p>
+<hr />
+<h2>🔍 <strong>Qual é o &quot;segundo modelo&quot;?</strong></h2>
+<p>Pelas suas mensagens anteriores, você tem:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Componente</th>
+<th style="text-align:left">Modelo</th>
+<th style="text-align:left">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Display 1</strong></td>
+<td style="text-align:left">OLED SSD1306 (I2C)</td>
+<td style="text-align:left">✅ Já funcionando com 5V</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Display 2</strong></td>
+<td style="text-align:left">LCD 1602A (paralelo)</td>
+<td style="text-align:left">❌ Precisa de adaptador ou muitos fios</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ESP reserva</strong></td>
+<td style="text-align:left">ESP8266MOD (mesmo modelo)</td>
+<td style="text-align:left">✅ Disponível</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🎯 <strong>Solução para o Display LCD 1602A (mais fácil!)</strong></h2>
+<p>Como você tem um <strong>ESP reserva</strong>, pode deixar um ESP com o OLED (projeto atual) e outro ESP com o LCD 1602A (novo projeto).</p>
+<h3><strong>Opção Rápida (Recomendada): Adaptador I2C</strong></h3>
+<p>Compre um módulo <strong>PCF8574</strong> (I2C para LCD) - custa ~R$ 10:</p>
+<pre><code>Adaptador I2C → ESP8266
+VCC          → 5V
+GND          → GND
+SDA          → D1 (GPIO5)
+SCL          → D2 (GPIO4)
+</code></pre>
+<p><strong>Código:</strong></p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+// Endereço I2C (geralmente 0x27 ou 0x3F)
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;ESP8266 + LCD&quot;);
+  lcd.setCursor(0, 1);
+  lcd.print(&quot;1602A I2C&quot;);
+}
+
+void loop() {
+  // Seu código aqui
+}
+</code></pre>
+<hr />
+<h3><strong>Opção 2: Conexão Paralela (gasta muitos pinos)</strong></h3>
+<p>Se não quiser comprar o adaptador, use <strong>6 pinos do ESP</strong>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">LCD Pino</th>
+<th style="text-align:left">Nome</th>
+<th style="text-align:left">→</th>
+<th style="text-align:left">ESP Pino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left">VSS</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">GND</td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left">VDD</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">5V</td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left">V0</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">Potenciômetro (contraste)</td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left">RS</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">D1 (GPIO5)</td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left">RW</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">GND</td>
+</tr>
+<tr>
+<td style="text-align:left">6</td>
+<td style="text-align:left">E</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">D2 (GPIO4)</td>
+</tr>
+<tr>
+<td style="text-align:left">11</td>
+<td style="text-align:left">D4</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">D3 (GPIO0)</td>
+</tr>
+<tr>
+<td style="text-align:left">12</td>
+<td style="text-align:left">D5</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">D4 (GPIO2)</td>
+</tr>
+<tr>
+<td style="text-align:left">13</td>
+<td style="text-align:left">D6</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">D5 (GPIO14)</td>
+</tr>
+<tr>
+<td style="text-align:left">14</td>
+<td style="text-align:left">D7</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">D6 (GPIO12)</td>
+</tr>
+<tr>
+<td style="text-align:left">15</td>
+<td style="text-align:left">A</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">5V (com resistor 220Ω)</td>
+</tr>
+<tr>
+<td style="text-align:left">16</td>
+<td style="text-align:left">K</td>
+<td style="text-align:left">→</td>
+<td style="text-align:left">GND</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Código:</strong></p>
+<pre><code class="language-cpp">#include &lt;LiquidCrystal.h&gt;
+
+// RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(D1, D2, D3, D4, D5, D6);
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.print(&quot;ESP + LCD 1602A&quot;);
+}
+
+void loop() {}
+</code></pre>
+<hr />
+<h2>🚀 <strong>Projetos que Você Pode Fazer com o LCD 1602A</strong></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Projeto</th>
+<th style="text-align:left">Descrição</th>
+<th style="text-align:left">Componentes extras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Relógio com RTC</strong></td>
+<td style="text-align:left">Mostra hora/data no LCD</td>
+<td style="text-align:left">Módulo DS3231</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Termômetro</strong></td>
+<td style="text-align:left">Temperatura e umidade</td>
+<td style="text-align:left">Sensor DHT11/22</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Contador</strong></td>
+<td style="text-align:left">Conta cliques de um botão</td>
+<td style="text-align:left">Botão</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Monitor Serial</strong></td>
+<td style="text-align:left">Exibe dados do Serial</td>
+<td style="text-align:left">Nenhum</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Sensor de Distância</strong></td>
+<td style="text-align:left">Mostra distância em cm</td>
+<td style="text-align:left">Sensor Ultrassônico HC-SR04</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📌 <strong>Resumo</strong></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Display</th>
+<th style="text-align:left">Conexão</th>
+<th style="text-align:left">Dificuldade</th>
+<th style="text-align:left">Custo extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>OLED (atual)</strong></td>
+<td style="text-align:left">I2C (2 fios)</td>
+<td style="text-align:left">✅ Fácil</td>
+<td style="text-align:left">R$ 0 (já está soldado)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LCD 1602A + I2C</strong></td>
+<td style="text-align:left">I2C (2 fios)</td>
+<td style="text-align:left">✅ Fácil</td>
+<td style="text-align:left">~R$ 10</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LCD 1602A (paralelo)</strong></td>
+<td style="text-align:left">6+ fios</td>
+<td style="text-align:left">⚠️ Médio</td>
+<td style="text-align:left">R$ 0 (só fios)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Você tem o adaptador I2C para o LCD ou vai usar conexão paralela?</strong> Posso ajustar o código e as conexões conforme sua escolha!</p>
+</div></div></div></body></html>

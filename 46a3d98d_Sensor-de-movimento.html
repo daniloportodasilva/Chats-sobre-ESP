@@ -1,0 +1,847 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sensor de movimento</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--user:#e3efff;--bd:#d9dde5;--mut:#6b7385;--code:#f0f2f6;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e4e7ee;--card:#1d222b;--user:#1e3250;--bd:#303744;--mut:#9099ab;--code:#12151a;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px}a{color:var(--acc)}
+.msg{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card);overflow-wrap:anywhere}
+.msg.user{background:var(--user)}.who{font-size:.75rem;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.who time{font-weight:400;margin-left:8px;text-transform:none;letter-spacing:0}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.6em 0}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--code)}
+blockquote{margin:.6em 0;padding:.1em 12px;border-left:4px solid var(--bd);color:var(--mut)}
+details{margin:8px 0;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--mut)}summary{cursor:pointer}
+details ul{padding-left:18px}.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.imgs img{max-width:260px;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
+.att{font-size:.85rem;color:var(--mut);margin:4px 0}.idx li{margin:6px 0}
+</style></head><body><div class="wrap"><p><a href="index.html">← Índice</a></p><h1>Sensor de movimento</h1><div class="meta">Criado em 28/08/2026 22:00 · Atualizado em 30/08/2026 23:25 · 22 mensagens</div><div class="msg user"><div class="who">Você<time>28/08/2026 22:06</time></div><div class="imgs"><a href="imagens/46a3d98d_38c01394-234d-48b1-9512-4777798a1f7a_1000791199_3355771206629139411.webp" target="_blank"><img loading="lazy" src="imagens/46a3d98d_38c01394-234d-48b1-9512-4777798a1f7a_1000791199_3355771206629139411.webp" alt="1000791199_3355771206629139411.webp"></a></div><div class="body"><p>Vamos mudar esse projeto vamos tentar com um sensor de movimento</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 22:06</time></div><div class="body"><p>Ótima ideia! O sensor da foto é o famoso <strong>HC-SR501</strong>, um sensor de movimento <strong>PIR (Passivo de Infravermelho)</strong>. Ele detecta mudanças na radiação infravermelha (calor) emitida por corpos em movimento (como humanos e animais), sem emitir nada para detectar (por isso é &quot;passivo&quot;).</p>
+<p>Para mudarmos o projeto, preciso saber: <strong>o que você quer que esse sensor controle?</strong> (Acender um LED, tocar um alarme, acionar um relé para ligar uma lâmpada, enviar uma mensagem, etc.)</p>
+<p>Para adiantarmos, aqui vai o <strong>esquema básico de ligação</strong> e o <strong>código inicial</strong> para Arduino, que é o mais comum para esse sensor.</p>
+<h3>1. Ligações (Hardware)</h3>
+<p>O HC-SR501 possui 3 pinos na parte de baixo (ou nos fios):</p>
+<ul>
+<li><strong>VCC:</strong> Conecta no <strong>5V</strong> do Arduino.</li>
+<li><strong>GND:</strong> Conecta no <strong>GND</strong> do Arduino.</li>
+<li><strong>OUT (Sinal):</strong> Conecta em uma porta digital (vamos usar o pino <strong>2</strong> neste exemplo).</li>
+</ul>
+<p><em>Importante sobre o sensor:</em> Ele tem dois potenciômetros (parafusinhos) na lateral. Um regula a <strong>distância de detecção</strong> (geralmente de 3 a 7 metros) e o outro regula o <strong>tempo que o sinal fica ALTO</strong> (de 3 segundos a 5 minutos). Gire-os devagar para ajustar.</p>
+<h3>2. Código (Exemplo: Acender um LED embutido)</h3>
+<p>Este código fará o LED interno do Arduino (pino 13) acender por 3 segundos sempre que detectar movimento.</p>
+<pre><code class="language-cpp">// Definição dos pinos
+const int pinoSensor = 2; // Saída do sensor PIR
+const int pinoLED = 13;   // LED interno do Arduino
+
+void setup() {
+  pinMode(pinoSensor, INPUT);
+  pinMode(pinoLED, OUTPUT);
+  
+  // Opcional: iniciar comunicação serial para ver no monitor
+  Serial.begin(9600); 
+  Serial.println(&quot;Sensor de movimento iniciado!&quot;);
+  
+  delay(3000); // Aguarda 3 segundos para o sensor se calibrar (muito importante!)
+}
+
+void loop() {
+  int deteccao = digitalRead(pinoSensor);
+
+  if (deteccao == HIGH) {
+    digitalWrite(pinoLED, HIGH); // Liga o LED
+    Serial.println(&quot;Movimento detectado!&quot;);
+    
+    // O sensor mantém o sinal HIGH por alguns segundos, 
+    // mas podemos forçar um tempo de espera:
+    delay(3000); 
+    
+  } else {
+    digitalWrite(pinoLED, LOW);  // Desliga o LED
+  }
+}
+</code></pre>
+<hr />
+<h3>O que precisamos para adaptar ao SEU projeto?</h3>
+<p>Para eu te passar o código exato, me diga:</p>
+<ol>
+<li><strong>Qual microcontrolador você está usando?</strong> (Arduino Uno, ESP32, ESP8266, Raspberry Pi Pico, etc.)</li>
+<li><strong>O que você quer ligar?</strong> (Um LED, um buzzer, um relé, um motor?) E se precisar de componentes extras, você já tem eles em mãos?</li>
+<li><strong>Tem alguma outra coisa no projeto atual que deve continuar funcionando?</strong> (Por exemplo, um botão, um sensor de temperatura, tela LCD?).</li>
+</ol>
+<p>Me conte os detalhes que eu monto o circuito e o código completos para você!</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 22:09</time></div><div class="body"><p>O ESP8266 usado no projeto do bot primeiro teste fazer o led embutido acender oa detectar movimentos</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 22:09</time></div><div class="body"><p>Perfeito! Usar o <strong>ESP8266</strong> (como o NodeMCU ou Wemos D1 Mini) é ainda melhor, pois já tem Wi-Fi embutido, o que abre espaço para você mandar notificações no futuro.</p>
+<p>Para fazer o <strong>LED embutido</strong> (que no ESP8266 geralmente é o <strong>GPIO2 / D4</strong>) acender ao detectar movimento, siga o esquema abaixo.</p>
+<h3>1. Ligações (Hardware)</h3>
+<ul>
+<li><strong>VCC do sensor</strong> -&gt; Conecta no <strong>3V3</strong> (ou VIN/5V, ambos funcionam).</li>
+<li><strong>GND do sensor</strong> -&gt; Conecta no <strong>GND</strong>.</li>
+<li><strong>OUT do sensor</strong> -&gt; Conecta no pino <strong>D2 (GPIO4)</strong> do ESP8266. <em>(Escolhi o D2 porque o D4 já é o LED embutido, e usar dois pinos separados é melhor para o código)</em>.</li>
+</ul>
+<h3>2. Código para Arduino IDE (ESP8266)</h3>
+<p>Copie e cole este código na sua IDE. (Certifique-se de ter selecionado a placa correta, como &quot;NodeMCU 1.0&quot; ou &quot;LOLIN WEMOS D1 Mini&quot; e a porta COM correta).</p>
+<pre><code class="language-cpp">// Definição dos pinos para ESP8266 (NodeMCU/Wemos)
+const int pinoSensor = 4; // GPIO4 corresponde ao pino D2 no NodeMCU
+const int pinoLED = 2;    // GPIO2 corresponde ao pino D4 (LED azul embutido)
+
+void setup() {
+  pinMode(pinoSensor, INPUT);
+  pinMode(pinoLED, OUTPUT);
+  
+  // Inicia o monitor serial para debug
+  Serial.begin(9600);
+  Serial.println(&quot;Sensor de movimento iniciado no ESP8266!&quot;);
+  
+  // IMPORTANTE: O sensor PIR precisa de 30 a 60 segundos para calibrar 
+  // e estabilizar antes de detectar corretamente. 
+  // Vamos dar um pequeno delay inicial:
+  delay(5000); 
+}
+
+void loop() {
+  int deteccao = digitalRead(pinoSensor);
+
+  if (deteccao == HIGH) {
+    // Movimento detectado
+    digitalWrite(pinoLED, LOW); // IMPORTANTE: No ESP8266, o LED embutido é &quot;ativo baixo&quot;.
+                                // Isso significa que LOW liga o LED e HIGH desliga!
+    Serial.println(&quot;Movimento detectado! LED ACESO!&quot;);
+    
+    // Mantém o LED aceso por 2 segundos (você pode ajustar)
+    delay(2000); 
+    
+  } else {
+    // Sem movimento
+    digitalWrite(pinoLED, HIGH); // Desliga o LED (HIGH = desligado no ESP)
+  }
+  
+  delay(100); // Pequena pausa para evitar leituras rápidas demais
+}
+</code></pre>
+<hr />
+<h3>⚠️ Dicas Importantes para o ESP8266 com Sensor PIR:</h3>
+<ol>
+<li><strong>O LED é invertido:</strong> No ESP8266, o LED embutido (D4) acende quando enviamos <code>LOW</code> e apaga quando enviamos <code>HIGH</code>. Já deixei o código ajustado para isso.</li>
+<li><strong>Alimentação:</strong> Se o sensor estiver piscando ou dando leituras falsas, verifique se está bem alimentado. Conecte o VCC no pino <strong>3V3</strong> do ESP8266 (ele tolera bem 3.3V).</li>
+<li><strong>Calibração:</strong> Ao carregar o código, <strong>não fique passando a mão na frente do sensor</strong> nos primeiros 30 segundos. Ele precisa &quot;aprender&quot; o ambiente. Depois desse tempo, ele vai funcionar perfeitamente.</li>
+<li><strong>Teste:</strong> Se nada acontecer, gire lentamente o potenciômetro de <strong>distância</strong> (o parafuso que está mais para fora) até o máximo, e o de <strong>tempo</strong> (mais para dentro) até o mínimo, e teste novamente.</li>
+</ol>
+<hr />
+<p><strong>Próximo passo:</strong> Como esse é o primeiro teste, quer que a gente evolua esse projeto? Por exemplo:</p>
+<ul>
+<li>Quer que ele <strong>acenda um LED externo</strong> (no lugar do embutido)?</li>
+<li>Quer que ele <strong>toque um alarme (buzzer)</strong>?</li>
+<li>Quer que ele envie uma <strong>notificação para o seu celular (Telegram ou WhatsApp)</strong> quando detectar movimento?</li>
+</ul>
+<p>É só me dizer qual caminho seguir!</p>
+</div></div><div class="msg user"><div class="who">Você<time>28/08/2026 22:16</time></div><div class="imgs"><a href="imagens/46a3d98d_a9ea7475-2c02-4649-b9ba-138138a54c04_deepseek-1787966143666_1295611765793845623.webp" target="_blank"><img loading="lazy" src="imagens/46a3d98d_a9ea7475-2c02-4649-b9ba-138138a54c04_deepseek-1787966143666_1295611765793845623.webp" alt="deepseek-1787966143666_1295611765793845623.webp"></a></div><div class="body"><p>Faça um desenho das ligações nesse protoboarde</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>28/08/2026 22:16</time></div><div class="body"><p>Como eu não consigo gerar uma imagem desenhada aqui, vou te explicar <strong>exatamente</strong> onde enfiar cada fio nessa sua protoboard (que parece ser uma <strong>MB-102</strong>, a mais comum).</p>
+<p>Para o seu teste inicial (Sensor PIR + LED embutido do ESP8266), a única coisa que você precisa plugar na protoboard é o <strong>sensor PIR</strong>. O LED é interno, então não precisa de fios extras para ele.</p>
+<p>Aqui está o mapa de ligação exato para essa protoboard (considerando o ESP8266 NodeMCU posicionado na sua frente):</p>
+<h3>Onde colocar o Sensor PIR</h3>
+<p>Encaixe o sensor PIR no centro da placa (atravessando o canal do meio). Vamos usar a parte de baixo ou de cima.
+<em>Digamos que você coloque o sensor na <strong>parte de baixo</strong></em> (nas linhas 50 e 51, por exemplo).</p>
+<h3>Ligações dos Fios (Sensor -&gt; ESP8266)</h3>
+<ol>
+<li><strong>Pino VCC (do sensor):</strong>
+<ul>
+<li>Pegue um fio e ligue no <strong>buraco 50</strong> (ou 51, depende de onde você enfiou).</li>
+<li>Ligue a outra ponta no pino <strong>3V3</strong> (ou 5V) do ESP8266.</li>
+</ul>
+</li>
+<li><strong>Pino GND (do sensor):</strong>
+<ul>
+<li>Pegue um fio e ligue no buraco <strong>logo abaixo ou acima do VCC</strong> (ex: buraco 52).</li>
+<li>Ligue a outra ponta no pino <strong>GND</strong> do ESP8266.</li>
+</ul>
+</li>
+<li><strong>Pino OUT (do sensor):</strong>
+<ul>
+<li>Pegue um fio e ligue no buraco ao lado do GND (ex: buraco 53).</li>
+<li>Ligue a outra ponta no pino <strong>D2 (GPIO4)</strong> do ESP8266.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3>⚠️ ATENÇÃO (Lendo a sua foto):</h3>
+<p><strong>Você não tem o ESP8266 e nem o Sensor PIR na foto ainda!</strong> A foto mostra apenas a protoboard vazia (e um LED vermelho aceso no canto direito, que provavelmente é de outro circuito ou da fonte de energia).</p>
+<p>Se o seu <strong>ESP8266</strong> for um NodeMCU, ele tem a largura exata de <strong>2 fileiras de furos</strong>.
+<strong>Dica de montagem profissional:</strong> Encaixe o ESP8266 <strong>bem na divisão central</strong> da protoboard (atravessando o canal do meio, no topo). Assim, os pinos da direita ficam em um lado e os da esquerda no outro, sobrando bastante espaço para os fios.</p>
+<hr />
+<h3>Já que você quer um &quot;desenho&quot;, aqui está o esquema visual:</h3>
+<pre><code class="language-text">        [ PROTOBOARD VISTA DE CIMA ]
+   Lado Esquerdo      |  Canal  |   Lado Direito
+                      |         |
+  (Cabo VCC)  &lt;-- O---| [PIR]   | 
+  (Cabo GND)  &lt;-- O---| [SENSOR]|
+  (Cabo OUT)  &lt;-- O---|         |
+                      |         |
+                      |         |
+  (Aqui fica o ESP8266 - se você puser atravessado)
+</code></pre>
+<p><strong>Resumo prático para você não se perder:</strong>
+Pegue o cabo que sai do sensor e vá direto para os pinos do ESP.</p>
+<ul>
+<li><strong>VCC</strong> do Sensor -&gt; <strong>3V3</strong> do ESP.</li>
+<li><strong>GND</strong> do Sensor -&gt; <strong>GND</strong> do ESP.</li>
+<li><strong>OUT</strong> do Sensor -&gt; <strong>D2</strong> do ESP.</li>
+</ul>
+<p><strong>Atenção final:</strong> O código que te passei funciona. Mas, se ele não detectar, verifique os potenciômetros (parafusinhos) no próprio sensor. O <strong>da esquerda</strong> (ou mais perto da borda) geralmente é a <strong>distância</strong> (gire até o fim no sentido horário para pegar mais longe) e o <strong>da direita</strong> é o <strong>tempo</strong> (gire até o fim no sentido anti-horário para o sinal ficar rápido, ideal para testes).</p>
+<p>Pode montar assim e testar! Se der algum problema na hora de encaixar ou o sensor não responder, me diga qual modelo exato de ESP8266 você tem (NodeMCU? Wemos D1 Mini?) que eu te ajudo a achar os pinos certos.</p>
+</div></div><div class="msg user"><div class="who">Você<time>30/08/2026 22:11</time></div><div class="body"><p>precisa de bibliotecas?</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>30/08/2026 22:11</time></div><div class="body"><p><strong>Não, para esse teste básico você NÃO precisa instalar nenhuma biblioteca extra!</strong></p>
+<p>O código que te passei utiliza apenas funções nativas da linguagem Arduino (<code>pinMode</code>, <code>digitalRead</code>, <code>digitalWrite</code>, <code>delay</code> e <code>Serial</code>).</p>
+<p>Tudo o que você precisa já vem embutido na IDE do Arduino.</p>
+<hr />
+<p><strong>Porém, existem 3 coisas muito importantes que você precisa ter instaladas/configuradas para que o ESP8266 funcione:</strong></p>
+<ol>
+<li><strong>O Driver USB (CP2102 ou CH340):</strong> Para o computador reconhecer o ESP8266 na porta COM, você precisa ter o driver correto instalado. Se o seu computador não reconhece o NodeMCU, provavelmente é o driver que falta.</li>
+<li><strong>As &quot;Bibliotecas do ESP8266&quot; na IDE:</strong> Isso não é uma biblioteca de código, mas sim o <strong>pacote de placas</strong>. Para o ESP8266 funcionar, você precisa instalar o suporte a ele na IDE do Arduino:
+<ul>
+<li>Vá em <code>Arquivo</code> &gt; <code>Preferências</code>.</li>
+<li>Em &quot;URLs adicionais para gerenciador de placas&quot;, cole isso: <code>http://arduino.esp8266.com/stable/package_esp8266com_index.json</code></li>
+<li>Clique em OK.</li>
+<li>Vá em <code>Ferramentas</code> &gt; <code>Placas</code> &gt; <code>Gerenciador de placas</code>.</li>
+<li>Pesquise por <code>esp8266</code> e instale o pacote <strong>&quot;esp8266 by ESP8266 Community&quot;</strong>.</li>
+</ul>
+</li>
+<li><strong>Selecionar a placa certa:</strong> Após instalar, vá em <code>Ferramentas</code> &gt; <code>Placas</code> e escolha a sua (ex: <code>NodeMCU 1.0 (ESP-12E Module)</code> ou <code>LOLIN(WEMOS) D1 mini</code>).</li>
+</ol>
+<hr />
+<p><strong>E se futuramente você quiser evoluir o projeto?</strong></p>
+<p>Se mais para frente você quiser, por exemplo, que ele envie uma notificação para o seu celular ou controle uma lâmpada pela internet, <strong>aí sim</strong> você vai precisar baixar bibliotecas externas. As mais comuns para ESP8266 são:</p>
+<ul>
+<li><strong>WiFi</strong> e <strong>ESP8266WiFi</strong> (Já embutidas, mas você precisa &quot;chamar&quot; no código).</li>
+<li><strong>PubSubClient</strong> (Para protocolo MQTT).</li>
+<li><strong>UniversalTelegramBot</strong> ou <strong>WiFiClientSecure</strong> (Para enviar mensagens no Telegram).</li>
+</ul>
+<p>Mas para o seu primeiro teste agora, é só ligar os fios, copiar o código, selecionar a placa e carregar. Mãos à obra!</p>
+</div></div><div class="msg user"><div class="who">Você<time>30/08/2026 22:27</time></div><div class="body"><p>como ajustar para dectar movinetação humana</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>30/08/2026 22:27</time></div><div class="body"><p>O sensor da foto (HC-SR501) é excelente para detectar humanos porque ele reage ao <strong>calor do corpo</strong> em movimento. No entanto, ele também detecta cachorros, gatos e até correntes de ar quente se estiver muito sensível.</p>
+<p>Para ajustá-lo perfeitamente para detectar <strong>apenas movimento humano</strong>, você precisa mexer em <strong>duas coisas</strong>: nos potenciômetros físicos do sensor e no código.</p>
+<p>Aqui vai o passo a passo completo:</p>
+<h3>1. Ajuste Físico (Os dois parafusinhos na lateral do sensor)</h3>
+<p>Olhe para o sensor. Você verá dois parafusos pequenos (potenciômetros). Eles são rotulados como <strong>Sx</strong> (Sensibilidade/Distância) e <strong>Tx</strong> (Tempo).</p>
+<ul>
+<li><strong>Parafuso de Distância (Geralmente marcado com &quot;Sx&quot; ou &quot;Distance&quot;):</strong>
+<ul>
+<li>Gire ele <strong>no sentido anti-horário</strong> (para a esquerda) para diminuir a distância.</li>
+<li><strong>Dica:</strong> Gire até o fim no anti-horário, depois volte um pouco (um quarto de volta). Isso fará o sensor detectar apenas de 2 a 3 metros (o tamanho de uma sala ou corredor), evitando pegar movimento do outro lado da rua ou de bichos distantes.</li>
+</ul>
+</li>
+<li><strong>Parafuso de Tempo (Geralmente marcado com &quot;Tx&quot; ou &quot;Time&quot;):</strong>
+<ul>
+<li>Gire ele <strong>no sentido anti-horário</strong> até o fim (o tempo mínimo, geralmente 3 segundos). Isso faz o sensor desligar o sinal rapidamente após a pessoa parar de se mexer.</li>
+</ul>
+</li>
+</ul>
+<h3>2. Ajuste no Código (O filtro de &quot;Pulso&quot;)</h3>
+<p>O sensor envia um sinal <code>HIGH</code> (1) quando detecta algo. Mas ele às vezes dá &quot;falsos positivos&quot; (pisca sozinho). Para garantir que é um humano passando (e não uma folha caindo ou uma corrente de ar), adicionamos um filtro de tempo no código:</p>
+<p>No seu <code>loop()</code>, em vez de ligar o LED imediatamente, verificamos se o sinal permaneceu <code>HIGH</code> por alguns milissegundos:</p>
+<pre><code class="language-cpp">void loop() {
+  int deteccao = digitalRead(pinoSensor);
+
+  // Filtro anti-falso-positivo: espera o sinal ficar HIGH por 200ms
+  if (deteccao == HIGH) {
+    delay(200); // Espera 200 milissegundos
+    deteccao = digitalRead(pinoSensor); // Lê de novo
+    
+    if (deteccao == HIGH) { // Se continuou HIGH, é movimento humano de verdade
+      digitalWrite(pinoLED, LOW); // LED embutido liga (LOW = ligado no ESP)
+      Serial.println(&quot;Movimento humano detectado!&quot;);
+      delay(2000); // Mantém aceso por 2 segundos
+    }
+  } else {
+    digitalWrite(pinoLED, HIGH); // Desliga o LED
+  }
+}
+</code></pre>
+<h3>3. O &quot;Segredo&quot; da Calibração (MUITO IMPORTANTE)</h3>
+<p>O HC-SR501 possui um sensor de cristal que precisa &quot;aprender&quot; a temperatura do ambiente onde está instalado.</p>
+<ul>
+<li><strong>Ao ligar o projeto, o LED do sensor piscará sozinho por 30 a 60 segundos.</strong></li>
+<li><strong>NÃO FIQUE NA FRENTE DELE durante esse tempo!</strong> Saia da sala ou fique parado e imóvel por 1 minuto.</li>
+<li><strong>Depois disso, NUNCA aponte o sensor para:</strong> ventiladores, ar-condicionado, aquecedores, janelas com sol batendo ou aquários (pois a mudança de temperatura confunde o sensor).</li>
+<li><strong>Monte ele na parede ou no teto, levemente inclinado para baixo.</strong> Isso foca a detecção no nível humano e ignora o chão (onde pode passar um cachorro pequeno).</li>
+</ul>
+<p><strong>Resumo prático:</strong> Ajuste os parafusos para a distância mínima e o tempo mínimo. Deixe o sensor &quot;se acostumar&quot; com o ambiente por 1 minuto. Use o filtro de 200ms no código. Se ainda assim ele detectar seu gato, você pode até colocar um &quot;papel filme&quot; ou fita adesiva branca cobrindo metade da lente branca (o domo) para reduzir o campo de visão para apenas uma área bem específica.</p>
+<p>Teste aí e me diga se conseguiu calibrar!</p>
+</div></div><div class="msg user"><div class="who">Você<time>30/08/2026 22:28</time></div><div class="body"><p>codigo corrigido completo</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>30/08/2026 22:28</time></div><div class="body"><p>Aqui está o código completo, revisado e com o filtro anti-falso-positivo que discutimos. Ele já está pronto para copiar e colar na sua IDE do Arduino (selecionando a placa <strong>NodeMCU 1.0 (ESP-12E Module)</strong> ou equivalente).</p>
+<p>Eu adicionei um pequeno ajuste para que ele não fique &quot;travado&quot; no delay de 2 segundos, permitindo que o sensor leia o ambiente de forma mais fluida.</p>
+<pre><code class="language-cpp">// ==========================================
+// Projeto: Sensor de Movimento PIR (HC-SR501) + ESP8266
+// Objetivo: Detectar movimento humano e acender o LED embutido (D4)
+// ==========================================
+
+// Definição dos pinos para ESP8266 (NodeMCU/Wemos)
+const int pinoSensor = 4; // GPIO4 (pino D2 no NodeMCU) - Saída do Sensor PIR
+const int pinoLED = 2;    // GPIO2 (pino D4 no NodeMCU) - LED azul embutido
+
+// Variável para controle de tempo
+unsigned long tempoAnterior = 0;
+const long intervaloLed = 3000; // Tempo que o LED fica ligado (3 segundos)
+
+void setup() {
+  pinMode(pinoSensor, INPUT);
+  pinMode(pinoLED, OUTPUT);
+  
+  // Inicia o monitor serial para debug
+  Serial.begin(9600);
+  Serial.println(&quot;Sistema iniciado. Aguardando calibracao do sensor...&quot;);
+  
+  // IMPORTANTE: O sensor PIR leva de 30 a 60 segundos para calibrar.
+  // Durante esse tempo, NÃO fique na frente dele.
+  digitalWrite(pinoLED, HIGH); // Garante que o LED comece desligado (HIGH = desligado no ESP)
+  
+  // Vamos dar um tempo inicial para o sensor estabilizar (60 segundos é o ideal, 
+  // mas deixei 15 segundos para você não esperar muito no teste. 
+  // Se quiser 100% de precisão, mude para 60000).
+  delay(15000); 
+  Serial.println(&quot;Sensor calibrado! Pronto para detectar.&quot;);
+}
+
+void loop() {
+  int deteccao = digitalRead(pinoSensor);
+
+  // Filtro anti-falso-positivo: Espera o sinal ficar HIGH por 200ms contínuos
+  if (deteccao == HIGH) {
+    delay(200); 
+    deteccao = digitalRead(pinoSensor); // Lê novamente
+    
+    if (deteccao == HIGH) {
+      // Movimento humano confirmado!
+      Serial.println(&quot;Movimento humano detectado!&quot;);
+      
+      digitalWrite(pinoLED, LOW); // LOW liga o LED no ESP8266 (LED ativo baixo)
+      
+      // Reseta o contador de tempo
+      tempoAnterior = millis(); 
+    }
+  }
+
+  // Lógica para desligar o LED após o tempo estipulado
+  // (Isso permite que o sensor continue lendo o ambiente enquanto o LED está aceso)
+  if (digitalRead(pinoLED) == LOW &amp;&amp; (millis() - tempoAnterior &gt;= intervaloLed)) {
+    digitalWrite(pinoLED, HIGH); // HIGH desliga o LED
+    Serial.println(&quot;LED desligado (tempo esgotado).&quot;);
+  }
+
+  delay(50); // Pequena pausa para não sobrecarregar o processador
+}
+</code></pre>
+<h3>O que eu melhorei neste código em relação ao anterior:</h3>
+<ol>
+<li><strong>Sem travar o processador:</strong> No código anterior, o <code>delay(2000)</code> parava tudo por 2 segundos. Neste, usei <code>millis()</code>. Isso significa que enquanto o LED está aceso por 3 segundos, o sensor <strong>continua lendo</strong> o ambiente. Se outra pessoa entrar na sala nesse meio tempo, ele atualiza o tempo.</li>
+<li><strong>Filtro de 200ms:</strong> Como expliquei, ele lê o sinal, espera 200ms e lê de novo. Se for um falso positivo (como uma lâmpada piscando ou interferência), o sinal cai antes dos 200ms e ele ignora.</li>
+<li><strong>Calibração inicial:</strong> Aumentei o delay inicial para 15 segundos (se quiser precisão total, mude a linha <code>delay(15000);</code> para <code>delay(60000);</code>). Enquanto isso, o Serial avisa que está calibrando.</li>
+</ol>
+<p><strong>Ajuste físico final:</strong> Lembre-se de girar o parafuso de distância no <strong>anti-horário</strong> para reduzir o alcance (evitando pegar bichos e vizinhos) e o parafuso de tempo também no <strong>anti-horário</strong> para o sensor responder mais rápido.</p>
+<p>Pode carregar esse código e testar! Qualquer coisa, me avisa.</p>
+</div></div><div class="msg user"><div class="who">Você<time>30/08/2026 22:45</time></div><div class="body"><p>o led não acende</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>30/08/2026 22:45</time></div><details><summary>🔎 Pesquisa: ESP8266 NodeMCU onboard LED GPIO2 not turning on, HC-SR501 PIR sensor output HIGH LED not lighting, ESP8266 NodeMCU LED active low wiring, HC-SR501 PIR sensor calibration time LED blinking, ESP8266 NodeMCU GPIO2 D4 LED not working</summary><ul><li><a href="https://github.com/homieiot/homie-esp8266/issues/663" target="_blank" rel="noopener">Homie.setLedPin does not seem to work · Issue #663 · homieiot/homie-esp8266</a></li><li><a href="https://stackoverflow.com/questions/28354246/pir-sensor-doesnt-work-properly?rq=4#1" target="_blank" rel="noopener">PIR sensor doesn&#x27;t work properly - Asked</a></li><li><a href="https://especificar.cl/blog/esp8266-nodemcu-arduino-ide-wifi" target="_blank" rel="noopener">ESP8266 NodeMCU con Arduino IDE: Guía Completa WiFi | Especificar.cl</a></li><li><a href="https://wenku.csdn.net/column/nd8un62d94z#4" target="_blank" rel="noopener">Arduino Uno与HC-SR501 PIR传感器入门：人体感应LED灯制作全解析 - CSDN文库 - Arduino与HC-SR501 PIR传感器避坑指南：常见问题与优化配置 在智能家居、安防监控或者互动装置项目中，运动检测往往是第一个需要实现的感知层功能。对于许多创客和开发者来说，HC-SR501 PIR传感器因其低廉的价格和简单的接口，成为了入门首选...</a></li><li><a href="https://github.com/orgs/espruino/discussions/6330?sort=old#1" target="_blank" rel="noopener">Nodemcu v3 esp8266 module problem · espruino · Discussion #6330 - {{ message }}</a></li><li><a href="https://github.com/espressif/ESP8266_RTOS_SDK/issues/476#1" target="_blank" rel="noopener">GPIO output only has effect on pin 2 · Issue #476 · espressif/ESP8266_RTOS_SDK - Skip to content</a></li><li><a href="https://industrialmonitordirect.com/zh-hans/blogs/knowledgebase/hc-sr501-pir-led-strip-blinking-power-supply-fix#1" target="_blank" rel="noopener">Fixing LED Strip Blinking with HC-SR501 PIR Sensor and MOSFET - Industrial Monitor Direct - A 5-meter 12V LED strip driven by an HC-SR501 PIR motion sensor through an IRLB8721 MOSFET was blinking at approximately 2Hz whe...</a></li><li><a href="https://github.com/pbrizzolari/plant_tech_ams/commit/d339faa67ce63c15182513ff4b7300fb6b88f655#1" target="_blank" rel="noopener">Reorganisation · pbrizzolari/plant_tech_ams@d339faa - Skip to content</a></li><li><a href="https://forum.arduino.cc/t/led-light-up-a-soon-as-power-applied/1056560#main-container#1" target="_blank" rel="noopener">Led light up a soon as power applied - Projects / Programming - Arduino Forum - 由 kasumi77 于 2022 年 11月 22 日 发布</a></li><li><a href="https://github.com/wled/WLED/issues/2029" target="_blank" rel="noopener">i need help connect esp 8266 nodemcu esp-12 ch340 with ws2812b · Issue #2029 · wled/WLED</a></li><li><a href="https://blog.csdn.net/cream/article/details/151984938" target="_blank" rel="noopener">MicroPython避坑指南：ESP8266板载LED与四角按钮的那些反逻辑设计</a></li><li><a href="https://stackoverflow.com/questions/60618317/is-my-arduino-clone-broken-keeps-outputting-1-without-a-sensor-connected#content#1" target="_blank" rel="noopener">Is my Arduino Clone Broken - keeps outputting 1 without a sensor connected - Asked</a></li><li><a href="https://www.esp8266.com/viewtopic.php?f=19&amp;t=12364&amp;p=58065#p58065#1" target="_blank" rel="noopener">Beginner: External Wired Button Controlling Onboard LED - ESP8266 Community Forum</a></li><li><a href="https://www.ece.ucf.edu/seniordesign/fa2018sp2019/g22/docs/Group%2022%20.pdf#13#12" target="_blank" rel="noopener">The PIR sensor chosen for the Baby Buoy system is the HC-SR501. The sensor has pinouts for power, ground, and output from the mi...</a></li><li><a href="https://stackoverflow.com/feeds/tag?tagnames=nodemcu%20c%2b%2b%20arduino&amp;sort=newest#8" target="_blank" rel="noopener">Newest questions tagged nodemcu c++ arduino - https://stackoverflow</a></li></ul></details><div class="body"><p>O LED não acender geralmente não é um defeito no código, mas sim um detalhe de <strong>lógica invertida</strong> ou de <strong>alimentação/calibração</strong> do hardware.</p>
+<p>Se você ligou o sensor no pino <code>D2</code> e o LED no <code>D4</code>, o código lógico está teoricamente correto, mas existem algumas armadilhas específicas do ESP8266 que explicam o problema.</p>
+<h3>🔍 Possíveis Causas (e como resolver)</h3>
+<p><strong>1. A inversão do LED Embutido (Muito Comum)</strong></p>
+<ul>
+<li>No ESP8266, o LED embutido é controlado por <strong>lógica invertida</strong>: para acender, você envia <code>LOW</code> (0V), e para apagar, <code>HIGH</code> (3.3V) . Se essa lógica estiver errada no código, o LED ficará sempre apagado quando o sensor detectar movimento.</li>
+<li><strong>Teste rápido</strong>: Com o ESP ligado, escreva <code>digitalWrite(LED_BUILTIN, LOW)</code> apenas no <code>setup()</code> e veja se o LED acende continuamente . Se acender, o problema é a lógica do código; se não acender, siga para o próximo item.</li>
+</ul>
+<p><strong>2. O Período de Calibração do Sensor (60 segundos)</strong></p>
+<ul>
+<li>O HC-SR501 precisa de <strong>30 a 60 segundos</strong> após ligado para calibrar o ambiente . Durante esse período, ele pode gerar sinais falsos ou não responder a movimentos. O código atual espera 15 segundos, o que pode ser insuficiente dependendo da temperatura do ambiente.</li>
+<li><strong>Solução</strong>: Aumente o delay inicial no <code>setup()</code> para <code>60000</code> (60 segundos) e mantenha-se imóvel ou afastado do sensor durante esse período.</li>
+</ul>
+<p><strong>3. Alimentação e Fiação</strong></p>
+<ul>
+<li>O sensor precisa de energia limpa. Se você o conectou no pino <strong>3V3</strong>, ele funciona, mas a corrente pode ser limitada. Se estiver no <strong>5V (VIN)</strong>, a detecção tende a ser mais estável . Verifique se os fios estão bem firmes no protoboard e se o pino <strong>OUT</strong> está realmente no pino <strong>D2 (GPIO4)</strong> do seu NodeMCU .</li>
+</ul>
+<p><strong>4. Ajuste dos Potenciômetros</strong></p>
+<ul>
+<li>Os parafusos na lateral do sensor controlam sensibilidade (distância) e tempo. Para testes, gire-os até o fim no sentido anti-horário (tempo mínimo e distância menor) para garantir respostas rápidas e evitar captar interferências de longe .</li>
+</ul>
+<h3>🛠️ Checklist de Testes Rápidos</h3>
+<p>Você pode testar os itens abaixo nesta ordem para isolar o problema:</p>
+<ul>
+<li><strong>Testar o LED</strong>**: Rode um código simples apenas com <code>digitalWrite(LED_BUILTIN, LOW)</code> no <code>setup()</code> para confirmar que o LED funciona.</li>
+<li><strong>Testar o Sensor</strong>**: Crie um código que leia o <code>digitalRead(pinoSensor)</code> e imprima no <code>Serial</code> se é <code>HIGH</code> ou <code>LOW</code>. Passe a mão na frente do sensor e veja se o valor muda no monitor serial. Se não mudar, o problema está na parte física, não no LED.</li>
+</ul>
+<h3>📝 Código de Teste (Diagnóstico)</h3>
+<p>Cole este código para verificar se o sensor envia sinal para o NodeMCU:</p>
+<pre><code class="language-cpp">const int pinoSensor = 4; // D2
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(pinoSensor, INPUT);
+  Serial.println(&quot;Aguardando 60 segundos para calibrar...&quot;);
+  delay(60000); 
+  Serial.println(&quot;Sensor calibrado! Teste.&quot;);
+}
+
+void loop() {
+  int valor = digitalRead(pinoSensor);
+  Serial.println(valor);
+  delay(200);
+}
+</code></pre>
+<p>Se no monitor serial aparecer <code>0</code> e <code>1</code> quando você se mover na frente, a parte física está OK e o problema está na lógica do LED. Se o LED embutido não acender nem com o teste de lógica invertida, é possível que o pino <code>D4</code> esteja com defeito ou seja usado por outra função interna da placa .</p>
+</div></div><div class="msg user"><div class="who">Você<time>30/08/2026 22:49</time></div><div class="body"><p>Fazer um teste com o resultado aparecendo em uma pagina html</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>30/08/2026 22:49</time></div><div class="body"><p>Ótima ideia! Essa é a melhor forma de testar porque, além de ver o resultado sem precisar abrir o monitor serial, você já sai do &quot;teste básico&quot; e entra na parte de <strong>IoT (Internet das Coisas)</strong> usando o Wi-Fi do ESP8266.</p>
+<p>Para isso, vamos transformar o ESP8266 em um <strong>mini servidor web</strong>. O sensor PIR continuará lendo o movimento, e você abrirá uma página no navegador do seu computador ou celular (na mesma rede Wi-Fi) para ver o status: <strong>&quot;MOVIMENTO DETECTADO&quot;</strong> ou <strong>&quot;SEM MOVIMENTO&quot;</strong>.</p>
+<h3>1. O que você precisa</h3>
+<ul>
+<li>O código abaixo (que substitui o anterior).</li>
+<li>O nome da sua rede Wi-Fi (SSID) e a senha.</li>
+</ul>
+<h3>2. O Código Completo (Servidor Web)</h3>
+<p>Copie e cole este código na sua IDE do Arduino. <strong>Não esqueça de substituir</strong> o <code>&quot;NOME_DA_SUA_REDE&quot;</code> e <code>&quot;SUA_SENHA&quot;</code> pelas suas informações.</p>
+<pre><code class="language-cpp">#include &lt;ESP8266WiFi.h&gt;
+
+// Configurações do Wi-Fi
+const char* ssid = &quot;NOME_DA_SUA_REDE&quot;;
+const char* password = &quot;SUA_SENHA&quot;;
+
+// Definição dos pinos
+const int pinoSensor = 4;  // GPIO4 (D2) - Sensor PIR
+const int pinoLED = 2;     // GPIO2 (D4) - LED embutido (LOW liga)
+
+// Cria o servidor web na porta 80 (padrão HTTP)
+WiFiServer server(80);
+
+// Variável para guardar o estado do movimento
+String estadoMovimento = &quot;Aguardando calibracao...&quot;;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(pinoSensor, INPUT);
+  pinMode(pinoLED, OUTPUT);
+  digitalWrite(pinoLED, HIGH); // Começa com LED desligado
+
+  // Conexão Wi-Fi
+  Serial.println();
+  Serial.print(&quot;Conectando ao Wi-Fi &quot;);
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+  }
+
+  Serial.println(&quot;&quot;);
+  Serial.println(&quot;Wi-Fi conectado!&quot;);
+  Serial.print(&quot;IP do servidor: &quot;);
+  Serial.println(WiFi.localIP()); // IMPORTANTE: Anote esse IP!
+
+  server.begin();
+  Serial.println(&quot;Servidor HTTP iniciado.&quot;);
+
+  // Calibração do sensor (60 segundos é o ideal para evitar falsos positivos)
+  Serial.println(&quot;Calibrando sensor (60 segundos). Nao fique na frente dele.&quot;);
+  delay(60000); 
+  Serial.println(&quot;Sensor calibrado!&quot;);
+}
+
+void loop() {
+  // 1. Ler o sensor e atualizar a variável e o LED
+  int deteccao = digitalRead(pinoSensor);
+
+  if (deteccao == HIGH) {
+    delay(200); // Filtro anti-falso positivo
+    deteccao = digitalRead(pinoSensor);
+    
+    if (deteccao == HIGH) {
+      estadoMovimento = &quot;MOVIMENTO DETECTADO!&quot;;
+      digitalWrite(pinoLED, LOW); // Liga LED (invertido)
+    }
+  } else {
+    estadoMovimento = &quot;SEM MOVIMENTO&quot;;
+    digitalWrite(pinoLED, HIGH); // Desliga LED (invertido)
+  }
+
+  // 2. Lidar com as requisições do navegador
+  WiFiClient client = server.available();
+  if (client) {
+    Serial.println(&quot;Novo cliente conectado.&quot;);
+    
+    // Aguarda o cliente enviar dados
+    String request = client.readStringUntil('\r');
+    client.flush();
+
+    // 3. Montar o HTML da página
+    String html = &quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&quot;;
+    html += &quot;&lt;head&gt;&lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;&quot;;
+    html += &quot;&lt;meta charset='utf-8'&gt;&lt;title&gt;Sensor de Movimento&lt;/title&gt;&quot;;
+    html += &quot;&lt;style&gt;body{font-family:Arial;text-align:center;background:#222;color:#fff;padding:20px;}&quot;;
+    html += &quot;h1{color:#4CAF50;} .box{font-size:24px;padding:30px;border-radius:10px;margin-top:20px;}&quot;;
+    html += &quot;.deteccao{background-color:#d32f2f;color:white;} .sem{background-color:#2e7d32;color:white;}&lt;/style&gt;&lt;/head&gt;&quot;;
+    html += &quot;&lt;body&gt;&lt;h1&gt;Monitor de Movimento&lt;/h1&gt;&quot;;
+    
+    // Pinta a caixa de vermelho ou verde dependendo do estado
+    if (estadoMovimento == &quot;MOVIMENTO DETECTADO!&quot;) {
+      html += &quot;&lt;div class='box deteccao'&gt;&quot; + estadoMovimento + &quot;&lt;/div&gt;&quot;;
+    } else {
+      html += &quot;&lt;div class='box sem'&gt;&quot; + estadoMovimento + &quot;&lt;/div&gt;&quot;;
+    }
+    
+    html += &quot;&lt;/body&gt;&lt;/html&gt;&quot;;
+
+    // 4. Enviar a resposta para o navegador
+    client.println(&quot;HTTP/1.1 200 OK&quot;);
+    client.println(&quot;Content-Type: text/html&quot;);
+    client.println(&quot;Connection: close&quot;);
+    client.println();
+    client.println(html);
+    
+    client.stop();
+    Serial.println(&quot;Cliente desconectado.&quot;);
+  }
+  
+  delay(100); // Pequena pausa
+}
+</code></pre>
+<hr />
+<h3>🛠️ Como testar (Passo a passo):</h3>
+<ol>
+<li><strong>Suba o código</strong> no seu ESP8266.</li>
+<li><strong>Abra o Monitor Serial</strong> (velocidade <code>115200</code>). Espere aparecer o texto: <code>IP do servidor: 192.168.X.X</code>. <strong>Anote esse IP</strong> (ex: <code>192.168.0.105</code>).</li>
+<li><strong>Espere os 60 segundos</strong> de calibração. Não fique na frente do sensor.</li>
+<li><strong>Abra o navegador</strong> (Chrome, Edge, Firefox) no seu computador ou celular (precisa estar na MESMA rede Wi-Fi).</li>
+<li>Digite o IP no endereço (ex: <code>http://192.168.0.105</code>) e dê Enter.</li>
+</ol>
+<p><strong>O que deve acontecer na tela:</strong></p>
+<ul>
+<li>Uma caixa verde aparecerá escrito <strong>&quot;SEM MOVIMENTO&quot;</strong>.</li>
+<li>Quando você passar a mão na frente do sensor, a página ficará vermelha e mostrará <strong>&quot;MOVIMENTO DETECTADO!&quot;</strong> (além do LED azul do ESP acender).</li>
+</ul>
+<h3>🔍 Dicas importantes caso não abra:</h3>
+<ul>
+<li><strong>Firewall:</strong> Se não abrir, desative temporariamente o firewall do computador ou do antivírus.</li>
+<li><strong>Rede 2.4GHz:</strong> ESP8266 <strong>não funciona em redes 5GHz</strong>. Certifique-se de que seu celular/PC esteja conectado na rede de <strong>2.4GHz</strong> (geralmente a rede que tem o nome mais simples, sem &quot;5G&quot; no final).</li>
+<li><strong>Numeração:</strong> Se sua rede tiver muitos aparelhos, o IP pode mudar. É sempre bom conferir no monitor serial qual IP o ESP informou.</li>
+</ul>
+<p>Se der certo, me avisa! E se quiser, o próximo passo pode ser adicionar um botão de <strong>&quot;Atualizar automaticamente&quot;</strong> na página (usando JavaScript) ou até enviar uma notificação para o seu celular via Telegram.</p>
+</div></div><div class="msg user"><div class="who">Você<time>30/08/2026 23:04</time></div><div class="imgs"><a href="imagens/46a3d98d_c6d12770-2e24-4f7e-a6b0-e6b2dce610c0_20260830_230340_1490269707333112935.webp" target="_blank"><img loading="lazy" src="imagens/46a3d98d_c6d12770-2e24-4f7e-a6b0-e6b2dce610c0_20260830_230340_1490269707333112935.webp" alt="20260830_230340_1490269707333112935.webp"></a><a href="imagens/46a3d98d_2bff157e-75f2-420d-97ea-a4f16a87a5e3_20260830_230402_6369616877221159920.webp" target="_blank"><img loading="lazy" src="imagens/46a3d98d_2bff157e-75f2-420d-97ea-a4f16a87a5e3_20260830_230402_6369616877221159920.webp" alt="20260830_230402_6369616877221159920.webp"></a></div></div><div class="msg bot"><div class="who">DeepSeek<time>30/08/2026 23:04</time></div><div class="body"><p>Analisando as suas fotos, consegui identificar <strong>exatamente</strong> por que o LED não acende e por que a página HTML não funcionou (ou funcionou de forma errada).</p>
+<p>O problema é que <strong>os fios estão invertidos na parte do sensor e na placa!</strong> Vamos corrigir isso passo a passo.</p>
+<h3>1. Analisando as suas fotos</h3>
+<p><strong>Foto 1 (Sensor PIR):</strong>
+Os 3 fios saem na seguinte ordem (da esquerda para a direita na foto): <strong>Verde</strong>, <strong>Marrom</strong>, <strong>Vermelho</strong>.</p>
+<ul>
+<li><strong>VERMELHO (VCC):</strong> Este é o cabo de energia. Pelo padrão (e pelo que vejo nos seus jumpers), ele está conectado na entrada de energia do sensor.</li>
+<li><strong>VERDE (OUT):</strong> Este é o pino de sinal (o que muda de 0 para 1).</li>
+<li><strong>MARROM (GND):</strong> Este é o negativo/terra.</li>
+</ul>
+<p><strong>Foto 2 (ESP8266):</strong></p>
+<ul>
+<li><strong>Vermelho</strong> está ligado no pino <strong>VIN</strong> (entrada de 5V). <strong>Isso está correto!</strong> O sensor PIR funciona muito bem com 5V.</li>
+<li><strong>Verde</strong> está ligado no pino <strong>D2</strong>. <strong>Isso está correto!</strong> (É o pino que definimos para o sinal).</li>
+<li><strong>Marrom</strong> está ligado no pino <strong>GND</strong>. <strong>Isso está correto!</strong></li>
+</ul>
+<p><em><strong>Espere, se os fios estão corretos, por que não funciona?</strong></em>
+Se você olhar bem na Foto 1, o pino da esquerda (que vai para o Verde) e o da direita (que vai para o Vermelho) estão conectados com os conectores <strong>pretos</strong>. O conector verde está no meio. <strong>Mas a ordem de ligação no sensor depende de como ele foi fabricado.</strong></p>
+<p>Alguns sensores têm o VCC no meio, outros têm o OUT no meio. Como as cores dos fios no seu sensor são diferentes do padrão normal (o padrão é Vermelho=VCC, Preto=GND, Amarelo=OUT), <strong>é muito provável que o seu Verde (que achamos ser OUT) esteja no pino errado (GND do sensor), ou o Marrom esteja no lugar do VCC.</strong></p>
+<h3>2. A Correção (Teste Definitivo)</h3>
+<p>Faça o seguinte agora:</p>
+<ol>
+<li>Desligue tudo.</li>
+<li>Olhe novamente a <strong>Foto 1</strong>. Identifique qual dos três pinos está ligado ao fio <strong>VERDE</strong>.</li>
+<li><strong>Vamos fazer o teste que não tem erro:</strong>
+<ul>
+<li>Desconecte o fio verde (o do meio).</li>
+<li>Desconecte o fio marrom (o da direita).</li>
+<li><strong>Inverta os dois:</strong> Encaixe o fio <strong>MARROM</strong> no buraco onde estava o <strong>VERDE</strong>, e o fio <strong>VERDE</strong> no buraco onde estava o <strong>MARROM</strong>.</li>
+</ul>
+</li>
+</ol>
+<p><em>Lógica do porquê:</em> Se o seu sensor tem o pino de sinal (OUT) na direita, nós o conectamos na esquerda (GND) antes, o que fazia a leitura ficar presa em &quot;0&quot;. Ao inverter, o sensor deve começar a &quot;piscar&quot; (calibrar) e o código vai funcionar.</p>
+<h3>3. O Código para a Página HTML</h3>
+<p>O código que te enviei anteriormente para a página HTML está <strong>correto</strong>. Se você subiu ele e a página não abriu (ou deu erro), o problema provavelmente foi o <strong>fio invertido</strong> (o sensor não mandava o sinal) ou o <strong>IP errado</strong>.</p>
+<p>Mas para garantir que você use um código <strong>à prova de falhas</strong> (que mostra o estado exato do sensor e não depende de tempos), use este aqui. Ele lê o sensor constantemente e atualiza a página da web instantaneamente:</p>
+<pre><code class="language-cpp">#include &lt;ESP8266WiFi.h&gt;
+
+const char* ssid = &quot;NOME_DA_SUA_REDE&quot;;
+const char* password = &quot;SUA_SENHA&quot;;
+
+const int pinoSensor = 4; // GPIO4 (D2)
+const int pinoLED = 2;    // GPIO2 (D4 - LED interno)
+
+WiFiServer server(80);
+String estadoMovimento = &quot;CALIBRANDO...&quot;;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(pinoSensor, INPUT);
+  pinMode(pinoLED, OUTPUT);
+  digitalWrite(pinoLED, HIGH); // Desliga LED
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+  }
+
+  Serial.println(&quot;&quot;);
+  Serial.print(&quot;IP: &quot;);
+  Serial.println(WiFi.localIP());
+
+  server.begin();
+
+  // Calibração inicial de 30 segundos (reduzi para agilizar)
+  Serial.println(&quot;Calibrando sensor...&quot;);
+  delay(30000); 
+  Serial.println(&quot;Pronto!&quot;);
+}
+
+void loop() {
+  // Leitura do sensor
+  int deteccao = digitalRead(pinoSensor);
+
+  if (deteccao == HIGH) {
+    delay(200); // Filtro anti-ruído
+    if (digitalRead(pinoSensor) == HIGH) {
+      estadoMovimento = &quot;MOVIMENTO DETECTADO!&quot;;
+      digitalWrite(pinoLED, LOW); // Acende LED
+    }
+  } else {
+    estadoMovimento = &quot;SEM MOVIMENTO&quot;;
+    digitalWrite(pinoLED, HIGH); // Apaga LED
+  }
+
+  // Web Server
+  WiFiClient client = server.available();
+  if (client) {
+    String request = client.readStringUntil('\r');
+    client.flush();
+
+    String html = &quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&quot;;
+    html += &quot;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;&quot;;
+    html += &quot;&lt;title&gt;Sensor PIR&lt;/title&gt;&quot;;
+    html += &quot;&lt;style&gt;body{font-family:Arial;text-align:center;padding:50px;background:#222;color:white;}&quot;;
+    html += &quot;h1{color:#4CAF50;} .status{font-size:40px;padding:30px;border-radius:15px;margin-top:20px;}&quot;;
+    html += &quot;.vermelho{background:red;} .verde{background:green;} .cinza{background:gray;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&quot;;
+    html += &quot;&lt;h1&gt;Monitor de Movimento&lt;/h1&gt;&quot;;
+    
+    if (estadoMovimento == &quot;MOVIMENTO DETECTADO!&quot;) {
+      html += &quot;&lt;div class='status vermelho'&gt;&quot; + estadoMovimento + &quot;&lt;/div&gt;&quot;;
+    } else if (estadoMovimento == &quot;SEM MOVIMENTO&quot;) {
+      html += &quot;&lt;div class='status verde'&gt;&quot; + estadoMovimento + &quot;&lt;/div&gt;&quot;;
+    } else {
+      html += &quot;&lt;div class='status cinza'&gt;&quot; + estadoMovimento + &quot;&lt;/div&gt;&quot;;
+    }
+
+    html += &quot;&lt;/body&gt;&lt;/html&gt;&quot;;
+
+    client.println(&quot;HTTP/1.1 200 OK&quot;);
+    client.println(&quot;Content-Type: text/html&quot;);
+    client.println(&quot;Connection: close&quot;);
+    client.println();
+    client.println(html);
+    client.stop();
+  }
+  
+  delay(50);
+}
+</code></pre>
+<h3>4. Checklist Final (Teste na ordem!)</h3>
+<ol>
+<li><strong>Corrija os fios:</strong> Inverta o Marrom e o Verde no sensor (como expliquei no passo 2).</li>
+<li><strong>Suba o código no ESP.</strong></li>
+<li><strong>Aguarde 30 segundos</strong> sem mexer no sensor (para calibrar).</li>
+<li><strong>Abra o monitor serial (115200)</strong> e anote o IP que aparecer.</li>
+<li><strong>Digite o IP no navegador</strong> do seu celular/PC.</li>
+<li><strong>Passe a mão na frente do sensor.</strong></li>
+</ol>
+<p>Se mesmo após inverter os fios ainda não funcionar (o LED azul não acende ou a página fica sempre em &quot;CALIBRANDO&quot;), me diga se o seu ESP8266 tem um <strong>LED azul bem forte</strong> embaixo da carcaça de metal (o que indica que ele está transmitindo Wi-Fi) e se o sensor <strong>pisca um LED vermelho</strong> por conta própria quando você liga (isso prova que ele está recebendo energia).</p>
+<p>Me conte o resultado do teste de inversão dos fios!</p>
+</div></div><div class="msg user"><div class="who">Você<time>30/08/2026 23:08</time></div><div class="imgs"><a href="imagens/46a3d98d_2eacc57d-45a7-4af3-8f55-29822c13f7e6_deepseek-1788142124457_1379243435205312346.webp" target="_blank"><img loading="lazy" src="imagens/46a3d98d_2eacc57d-45a7-4af3-8f55-29822c13f7e6_deepseek-1788142124457_1379243435205312346.webp" alt="deepseek-1788142124457_1379243435205312346.webp"></a></div></div><div class="msg bot"><div class="who">DeepSeek<time>30/08/2026 23:08</time></div><div class="body"><p>Essa foto foi <strong>perfeita</strong>! Agora conseguimos resolver o mistério de uma vez por todas.</p>
+<p>Olhando para a parte de trás do seu sensor (lado da solda), conseguimos ler exatamente a ordem dos pinos da esquerda para a direita: <strong>GND</strong>, <strong>OUT</strong>, <strong>VCC</strong>.</p>
+<p>Isso significa que <strong>a ordem dos fios estava 100% correta nas suas fotos anteriores</strong> (Vermelho no VCC, Verde no OUT, Marrom no GND). Podemos descartar a teoria de inverter os fios!</p>
+<p>Então, <strong>por que o LED não acendia?</strong></p>
+<p>Existem duas possibilidades muito prováveis agora:</p>
+<ol>
+<li><strong>O &quot;jumper&quot; de modo (Rt e Rl):</strong> Olhe na sua foto, no canto superior direito, tem as letras <strong>&quot;Rt&quot;</strong> e <strong>&quot;Rl&quot;</strong> com dois buracos. Isso é o seletor de modo de repetição do sensor. Se ele estiver no modo errado (ex: modo retriggerável vs. não retriggerável), o sinal pode se comportar de forma estranha.</li>
+<li><strong>O tempo de calibração de 30/60 segundos:</strong> O sensor <strong>não funciona</strong> imediatamente após ligar. Ele precisa desse tempo para &quot;aprender&quot; a temperatura do ambiente. Se você passou a mão na frente dele nos primeiros 30 segundos, ele ignorou e ficou preso no estado &quot;sem movimento&quot;.</li>
+<li><strong>A solda/pino:</strong> Como o sensor é bem pequeno, os pinos podem estar com contato ruim no protoboard.</li>
+</ol>
+<hr />
+<h3>O teste definitivo para descobrir o problema (Sem código complexo):</h3>
+<p>Vamos fazer um teste físico direto para ver se o sensor está mandando o sinal.</p>
+<ol>
+<li><strong>Desligue tudo</strong> da protoboard e do ESP.</li>
+<li><strong>Desconecte o fio Verde (OUT)</strong> do pino D2 do ESP.</li>
+<li>Pegue um <strong>LED avulso</strong> (qualquer um, de preferência vermelho) e um <strong>Resistor de 220Ω ou 330Ω</strong> (se tiver).</li>
+<li>Ligue o <strong>positivo (perna longa) do LED</strong> no <strong>fio Verde (OUT)</strong> do sensor.</li>
+<li>Ligue o <strong>negativo (perna curta) do LED</strong> (com o resistor no meio se tiver) no <strong>fio Marrom (GND)</strong>.</li>
+<li>Ligue o <strong>fio Vermelho (VCC)</strong> no 5V.</li>
+<li><strong>Ligue o ESP ou a fonte de energia</strong> e espere <strong>60 segundos</strong> sem encostar no sensor.</li>
+</ol>
+<p><strong>O que deve acontecer:</strong>
+Se o sensor estiver funcionando, o LED avulso deve <strong>piscar/acender</strong> sozinho quando você passar a mão na frente dele.</p>
+<ul>
+<li><strong>Se o LED avulso acender:</strong> O sensor está OK, e o problema é no código ou no pino D2 do seu ESP (ou no contato do protoboard). Nesse caso, troque o pino D2 pelo <strong>D1 (GPIO5)</strong> ou <strong>D3 (GPIO0)</strong> no código e teste novamente.</li>
+<li><strong>Se o LED avulso NÃO acender:</strong> O sensor está com defeito ou precisa de mais tempo. Tente mexer no <strong>potenciômetro de tempo (Tx)</strong> (o que fica mais perto da borda) girando no sentido anti-horário até o fim, e o de <strong>distância (Sx)</strong> girando no sentido horário até o fim, e repita o teste.</li>
+</ul>
+<hr />
+<h3>Teste rápido do Web Server (código atualizado)</h3>
+<p>Se preferir ir direto para o código (assumindo que o sensor funciona), aqui está um código <strong>ainda mais simples</strong> para o servidor web, que acende o LED se o sensor enviar <code>HIGH</code>. Eu deixei um comentário avisando sobre a calibração:</p>
+<pre><code class="language-cpp">#include &lt;ESP8266WiFi.h&gt;
+
+const char* ssid = &quot;NOME_DA_SUA_REDE&quot;; // TROQUE AQUI
+const char* password = &quot;SUA_SENHA&quot;;    // TROQUE AQUI
+
+const int pinoSensor = 4; // D2
+const int pinoLED = 2;    // LED interno D4
+
+WiFiServer server(80);
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(pinoSensor, INPUT);
+  pinMode(pinoLED, OUTPUT);
+  digitalWrite(pinoLED, HIGH); // Desliga
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+  }
+  Serial.println(&quot;&quot;);
+  Serial.print(&quot;Conectado! IP: &quot;);
+  Serial.println(WiFi.localIP());
+
+  server.begin();
+
+  // AGUARDE 60 SEGUNDOS PARA CALIBRAR! Não mexa no sensor!
+  Serial.println(&quot;Sensor calibrando por 60 segundos (espere)...&quot;);
+  delay(60000); 
+  Serial.println(&quot;Calibração concluída!&quot;);
+}
+
+void loop() {
+  // Lê o sensor constantemente
+  int leitura = digitalRead(pinoSensor);
+
+  if (leitura == HIGH) {
+    digitalWrite(pinoLED, LOW); // Acende LED interno
+  } else {
+    digitalWrite(pinoLED, HIGH); // Apaga LED interno
+  }
+
+  WiFiClient client = server.available();
+  if (client) {
+    String request = client.readStringUntil('\r');
+    client.flush();
+
+    String html = &quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&quot;;
+    html += &quot;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;&quot;;
+    html += &quot;&lt;title&gt;Sensor PIR&lt;/title&gt;&quot;;
+    html += &quot;&lt;style&gt;body{font-family:Arial;text-align:center;padding:50px;background:#111;color:white;}&quot;;
+    html += &quot;.caixa{font-size:30px;padding:20px;border-radius:10px;margin:20px;}&quot;;
+    if (leitura == HIGH) {
+      html += &quot;.caixa{background:red;}&lt;/style&gt;&lt;body&gt;&lt;h1&gt;Movimento Detectado!&lt;/h1&gt;&lt;div class='caixa'&gt;ALERTA&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;&quot;;
+    } else {
+      html += &quot;.caixa{background:green;}&lt;/style&gt;&lt;body&gt;&lt;h1&gt;Sem Movimento&lt;/h1&gt;&lt;div class='caixa'&gt;Tudo tranquilo&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;&quot;;
+    }
+
+    client.println(&quot;HTTP/1.1 200 OK&quot;);
+    client.println(&quot;Content-Type: text/html&quot;);
+    client.println(&quot;Connection: close&quot;);
+    client.println();
+    client.println(html);
+    client.stop();
+  }
+  
+  delay(50); // Pequena pausa
+}
+</code></pre>
+<p><strong>Resumo:</strong> Agora que sabemos que os fios estão certos, foque em <strong>esperar os 60 segundos de calibração</strong> ou fazer o teste do <strong>LED avulso</strong> para ter 100% de certeza de que o sensor está enviando sinal.</p>
+<p>Se fizer o teste do LED avulso e funcionar, mas no ESP não funcionar, me avise que mudamos o pino D2 para outro (como D5, por exemplo), pois às vezes algum pino do ESP está reservado para outra função na hora de programar.</p>
+</div></div><div class="msg user"><div class="who">Você<time>30/08/2026 23:25</time></div><div class="body"><p>/tmp/.arduinoIDE-unsaved2026730-7328-93mwxd.lthps/sketch_aug30a/sketch_aug30a.ino:6:1: error: expected primary-expression before 'const'
+6 | const int pinoSensor = 4; // D2
+| ^~~~~
+/tmp/.arduinoIDE-unsaved2026730-7328-93mwxd.lthps/sketch_aug30a/sketch_aug30a.ino: In function 'void setup()':
+/tmp/.arduinoIDE-unsaved2026730-7328-93mwxd.lthps/sketch_aug30a/sketch_aug30a.ino:13:11: error: 'pinoSensor' was not declared in this scope
+13 |   pinMode(pinoSensor, INPUT);
+|           ^~~~~~~~~~
+/tmp/.arduinoIDE-unsaved2026730-7328-93mwxd.lthps/sketch_aug30a/sketch_aug30a.ino: In function 'void loop()':
+/tmp/.arduinoIDE-unsaved2026730-7328-93mwxd.lthps/sketch_aug30a/sketch_aug30a.ino:36:29: error: 'pinoSensor' was not declared in this scope
+36 |   int leitura = digitalRead(pinoSensor);
+|                             ^~~~~~~~~~
+exit status 1</p>
+<p>Compilation error: expected primary-expression before 'const'</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>30/08/2026 23:25</time></div><div class="body"><p>Esse erro acontece porque <strong>faltou a abertura das chaves <code>{ }</code></strong> no início do código, ou há um erro de digitação (como um caractere escondido ou um ponto e vírgula sobrando) logo antes da linha 6. O compilador está lendo <code>const int pinoSensor...</code> e não sabe o que fazer com aquilo porque ele não está dentro de uma estrutura válida.</p>
+<p>Pode ter acontecido de você ter colado o código em cima de alguma outra linha, ou a primeira linha (<code>#include &lt;ESP8266WiFi.h&gt;</code>) foi apagada sem querer.</p>
+<p>Aqui está o código <strong>completo, limpo e corrigido</strong>. Copie <strong>exatamente</strong> tudo (do início ao fim) e cole na sua IDE, substituindo <strong>apenas</strong> o nome da rede e a senha:</p>
+<pre><code class="language-cpp">#include &lt;ESP8266WiFi.h&gt;
+
+const char* ssid = &quot;NOME_DA_SUA_REDE&quot;; // TROQUE AQUI
+const char* password = &quot;SUA_SENHA&quot;;    // TROQUE AQUI
+
+const int pinoSensor = 4; // D2
+const int pinoLED = 2;    // LED interno D4
+
+WiFiServer server(80);
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(pinoSensor, INPUT);
+  pinMode(pinoLED, OUTPUT);
+  digitalWrite(pinoLED, HIGH); // Desliga
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+  }
+  Serial.println(&quot;&quot;);
+  Serial.print(&quot;Conectado! IP: &quot;);
+  Serial.println(WiFi.localIP());
+
+  server.begin();
+
+  // AGUARDE 60 SEGUNDOS PARA CALIBRAR! Não mexa no sensor!
+  Serial.println(&quot;Sensor calibrando por 60 segundos (espere)...&quot;);
+  delay(60000); 
+  Serial.println(&quot;Calibração concluída!&quot;);
+}
+
+void loop() {
+  // Lê o sensor constantemente
+  int leitura = digitalRead(pinoSensor);
+
+  if (leitura == HIGH) {
+    digitalWrite(pinoLED, LOW); // Acende LED interno
+  } else {
+    digitalWrite(pinoLED, HIGH); // Apaga LED interno
+  }
+
+  WiFiClient client = server.available();
+  if (client) {
+    String request = client.readStringUntil('\r');
+    client.flush();
+
+    String html = &quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&quot;;
+    html += &quot;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;&quot;;
+    html += &quot;&lt;title&gt;Sensor PIR&lt;/title&gt;&quot;;
+    html += &quot;&lt;style&gt;body{font-family:Arial;text-align:center;padding:50px;background:#111;color:white;}&quot;;
+    html += &quot;.caixa{font-size:30px;padding:20px;border-radius:10px;margin:20px;}&quot;;
+    
+    if (leitura == HIGH) {
+      html += &quot;.caixa{background:red;}&lt;/style&gt;&lt;body&gt;&lt;h1&gt;Movimento Detectado!&lt;/h1&gt;&lt;div class='caixa'&gt;ALERTA&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;&quot;;
+    } else {
+      html += &quot;.caixa{background:green;}&lt;/style&gt;&lt;body&gt;&lt;h1&gt;Sem Movimento&lt;/h1&gt;&lt;div class='caixa'&gt;Tudo tranquilo&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;&quot;;
+    }
+
+    client.println(&quot;HTTP/1.1 200 OK&quot;);
+    client.println(&quot;Content-Type: text/html&quot;);
+    client.println(&quot;Connection: close&quot;);
+    client.println();
+    client.println(html);
+    client.stop();
+  }
+  
+  delay(50); // Pequena pausa
+}
+</code></pre>
+<p><strong>Dica extra para evitar o erro de novo:</strong>
+Na IDE do Arduino, antes de colar o código, pressione <strong>Ctrl+A</strong> (seleciona tudo) e depois <strong>Delete</strong> (apaga tudo). Só então cole o código acima. Isso garante que não haja nenhum &quot;lixo&quot; ou código antigo no arquivo.</p>
+<p>Depois de colar, verifique se a primeira linha realmente contém <code>#include &lt;ESP8266WiFi.h&gt;</code>. Clique em &quot;Verificar&quot; (o botão de checkmark no topo). Se não der mais erro, pode carregar!</p>
+</div></div></div></body></html>

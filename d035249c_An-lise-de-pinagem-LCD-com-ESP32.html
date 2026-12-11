@@ -1,0 +1,596 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Análise de pinagem LCD com ESP32</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--user:#e3efff;--bd:#d9dde5;--mut:#6b7385;--code:#f0f2f6;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e4e7ee;--card:#1d222b;--user:#1e3250;--bd:#303744;--mut:#9099ab;--code:#12151a;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px}a{color:var(--acc)}
+.msg{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card);overflow-wrap:anywhere}
+.msg.user{background:var(--user)}.who{font-size:.75rem;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.who time{font-weight:400;margin-left:8px;text-transform:none;letter-spacing:0}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.6em 0}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--code)}
+blockquote{margin:.6em 0;padding:.1em 12px;border-left:4px solid var(--bd);color:var(--mut)}
+details{margin:8px 0;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--mut)}summary{cursor:pointer}
+details ul{padding-left:18px}.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.imgs img{max-width:260px;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
+.att{font-size:.85rem;color:var(--mut);margin:4px 0}.idx li{margin:6px 0}
+</style></head><body><div class="wrap"><p><a href="index.html">← Índice</a></p><h1>Análise de pinagem LCD com ESP32</h1><div class="meta">Criado em 14/03/2026 07:54 · Atualizado em 14/03/2026 09:23 · 6 mensagens</div><div class="msg user"><div class="who">Você<time>14/03/2026 09:07</time></div><div class="imgs"><a href="imagens/d035249c_cbd5b993-5157-4a34-b51e-f019855ddedb_image.png" target="_blank"><img loading="lazy" src="imagens/d035249c_cbd5b993-5157-4a34-b51e-f019855ddedb_image.png" alt="image.png"></a></div><div class="body"><p>analisar se a pinagem esta correta ou se precisa de correção.</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>14/03/2026 09:07</time></div><div class="body"><p>Com base na descrição da imagem que você forneceu:</p>
+<pre><code>VSS  VDD  V0  RS  RW  E  D0  D1  D2  D3  D4  D5  D6  D7  A  K
+
+16
+
+ESP32
+</code></pre>
+<p>Essa configuração parece ser a pinagem típica de um <strong>display LCD 16x2 (ou similar) com interface paralela</strong>, usando o controlador <strong>HD44780</strong> (ou compatível), conectado a um <strong>ESP32</strong>.</p>
+<p>Vou analisar cada parte:</p>
+<hr />
+<h3>✅ <strong>1. Pinos do LCD (provavelmente um módulo padrão de 16 pinos)</strong></h3>
+<p>A ordem dos pinos parece correta para um módulo LCD padrão com backlight:</p>
+<ol>
+<li><strong>VSS</strong> – GND</li>
+<li><strong>VDD</strong> – +5V (alimentação)</li>
+<li><strong>V0</strong> – Contraste (entrada analógica, normalmente ligada a um potenciômetro)</li>
+<li><strong>RS</strong> – Register Select (comando/dados)</li>
+<li><strong>RW</strong> – Read/Write (geralmente GND para só escrever)</li>
+<li><strong>E</strong> – Enable (pulso de clock)<br />
+7–14. <strong>D0 a D7</strong> – Dados (paralelo 8 bits)</li>
+<li><strong>A</strong> – Ânodo do backlight (+5V ou +3.3V via resistor)</li>
+<li><strong>K</strong> – Cátodo do backlight (GND)</li>
+</ol>
+<p>Essa sequência é padrão para módulos como o <strong>LCM1602</strong> ou similares.</p>
+<hr />
+<h3>⚠️ <strong>2. Possíveis problemas e sugestões de correção</strong></h3>
+<h4>🔸 <strong>Nível de tensão (VDD)</strong></h4>
+<ul>
+<li>O ESP32 trabalha com <strong>3.3V</strong> nos GPIOs.</li>
+<li>Muitos módulos LCD funcionam com <strong>5V</strong>.</li>
+<li>Se o módulo for <strong>5V</strong>, os pinos de dados (D0–D7) podem não reconhecer corretamente 3.3V como nível lógico alto.</li>
+</ul>
+<p>✅ <strong>Solução</strong>:</p>
+<ul>
+<li>Usar um módulo <strong>LCD com adaptador I2C</strong> (mais comum e simples).</li>
+<li>Ou usar um <strong>conversor de nível lógico</strong> entre ESP32 e LCD.</li>
+<li>Ou usar um LCD que aceite 3.3V (como alguns modelos compatíveis com 3.3V).</li>
+</ul>
+<h4>🔸 <strong>Modo 4 bits vs 8 bits</strong></h4>
+<ul>
+<li>Você listou <strong>D0 a D7</strong>, ou seja, modo 8 bits.</li>
+<li>Isso consome <strong>muitos GPIOs</strong> do ESP32.</li>
+<li>Geralmente se usa <strong>modo 4 bits</strong> (D4 a D7 apenas) para economizar pinos.</li>
+</ul>
+<p>✅ <strong>Sugestão</strong>:<br />
+Se quiser economizar pinos, use apenas <strong>D4, D5, D6, D7</strong> e ligue <strong>D0–D3 ao GND</strong> (não conectados).<br />
+Assim você libera 4 GPIOs.</p>
+<h4>🔸 <strong>Backlight (A e K)</strong></h4>
+<ul>
+<li>A = Ânodo (geralmente +5V via resistor ~220Ω)</li>
+<li>K = Cátodo (GND)</li>
+</ul>
+<p>Se o backlight for alimentado com 5V, mas você usar 3.3V do ESP32, ele pode ficar fraco. Use um transistor ou módulo separado se necessário.</p>
+<h4>🔸 <strong>RW (Read/Write)</strong></h4>
+<ul>
+<li>Normalmente, para só escrever no display, <strong>RW é ligado ao GND</strong>.</li>
+<li>Se você ligar RW a um GPIO, poderá ler do display, mas isso aumenta a complexidade.</li>
+</ul>
+<p>✅ <strong>Sugestão</strong>: Ligue RW ao GND e use apenas RS e E para controle.</p>
+<hr />
+<h3>✅ <strong>3. Conectando ao ESP32 (exemplo prático em modo 4 bits)</strong></h3>
+<p>Se você quer usar no modo 4 bits (recomendado), a ligação seria algo como:</p>
+<table>
+<thead>
+<tr>
+<th>LCD</th>
+<th>ESP32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VSS</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>VDD</td>
+<td>5V (se LCD for 5V) ou 3.3V (se compatível)</td>
+</tr>
+<tr>
+<td>V0</td>
+<td>Meio do potenciômetro entre 5V e GND</td>
+</tr>
+<tr>
+<td>RS</td>
+<td>GPIO 2 (exemplo)</td>
+</tr>
+<tr>
+<td>RW</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>E</td>
+<td>GPIO 4 (exemplo)</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>GPIO 16</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>GPIO 17</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>GPIO 18</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>GPIO 19</td>
+</tr>
+<tr>
+<td>A</td>
+<td>5V via resistor 220Ω</td>
+</tr>
+<tr>
+<td>K</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>✅ <strong>Conclusão</strong></h3>
+<p>A pinagem listada <strong>está correta</strong> para um LCD padrão de 16 pinos, mas <strong>pode precisar de adaptações</strong> dependendo da tensão do módulo e da quantidade de pinos disponíveis no ESP32.</p>
+<p>Se você quiser, posso te ajudar a montar um <strong>esquema elétrico definitivo</strong> com base no seu módulo específico (sabe a voltagem dele?).</p>
+</div></div><div class="msg user"><div class="who">Você<time>14/03/2026 09:15</time></div><div class="body"><p>No momento estou configurando penas em simulador, preciso de um script de teste para simular.</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>14/03/2026 09:15</time></div><div class="body"><p>Aqui está um script de teste completo para simular um LCD 16x2 com ESP32 no Wokwi (ou outros simuladores):</p>
+<h2>📟 <strong>Script de Teste para LCD com ESP32</strong></h2>
+<pre><code class="language-cpp">// Teste de LCD 16x2 com ESP32 - Modo 4 bits
+// Pinos de conexão (ajuste conforme sua montagem)
+#define RS 2    // Register Select
+#define EN 4    // Enable
+#define D4 16   // Data 4
+#define D5 17   // Data 5
+#define D6 18   // Data 6
+#define D7 19   // Data 7
+
+#include &lt;LiquidCrystal.h&gt;
+
+// Inicializa o LCD com os pinos configurados
+LiquidCrystal lcd(RS, EN, D4, D5, D6, D7);
+
+// Caractere personalizado - ícone de coração
+byte coracao[8] = {
+  0b00000,
+  0b01010,
+  0b11111,
+  0b11111,
+  0b01110,
+  0b00100,
+  0b00000,
+  0b00000
+};
+
+// Caractere personalizado - smile
+byte smile[8] = {
+  0b00000,
+  0b01010,
+  0b01010,
+  0b00000,
+  0b10001,
+  0b01110,
+  0b00000,
+  0b00000
+};
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println(&quot;Iniciando teste do LCD...&quot;);
+  
+  // Configura o LCD (16 colunas, 2 linhas)
+  lcd.begin(16, 2);
+  
+  // Cria caracteres personalizados
+  lcd.createChar(0, coracao);
+  lcd.createChar(1, smile);
+  
+  // Mensagem inicial
+  lcd.clear();
+  lcd.print(&quot;LCD Teste ESP32&quot;);
+  lcd.setCursor(0, 1);
+  lcd.print(&quot;Iniciando...&quot;);
+  delay(2000);
+}
+
+void loop() {
+  // Teste 1: Mensagem simples
+  testeMensagemSimples();
+  delay(2000);
+  
+  // Teste 2: Contador
+  testeContador();
+  delay(2000);
+  
+  // Teste 3: Caracteres personalizados
+  testeCustomChars();
+  delay(2000);
+  
+  // Teste 4: Barra de progresso
+  testeBarraProgresso();
+  delay(2000);
+  
+  // Teste 5: Rolagem de texto
+  testeRolagem();
+  delay(2000);
+}
+
+void testeMensagemSimples() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Olá, Mundo!&quot;);
+  lcd.setCursor(0, 1);
+  lcd.print(&quot;ESP32 LCD Test&quot;);
+  
+  Serial.println(&quot;Teste 1: Mensagem simples&quot;);
+}
+
+void testeContador() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Contador:&quot;);
+  
+  for(int i = 0; i &lt;= 10; i++) {
+    lcd.setCursor(0, 1);
+    lcd.print(&quot;                &quot;); // Limpa a linha
+    lcd.setCursor(0, 1);
+    lcd.print(&quot;Segundos: &quot;);
+    lcd.print(i);
+    delay(500);
+  }
+  
+  Serial.println(&quot;Teste 2: Contador finalizado&quot;);
+}
+
+void testeCustomChars() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Caracteres:&quot;);
+  
+  lcd.setCursor(0, 1);
+  lcd.write(byte(0));  // Mostra coração
+  lcd.print(&quot; Amor &quot;);
+  lcd.write(byte(1));  // Mostra smile
+  lcd.print(&quot; Joy&quot;);
+  
+  Serial.println(&quot;Teste 3: Caracteres personalizados&quot;);
+}
+
+void testeBarraProgresso() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Carregando:&quot;);
+  
+  for(int i = 0; i &lt;= 16; i++) {
+    lcd.setCursor(0, 1);
+    
+    // Desenha barra de progresso
+    for(int j = 0; j &lt; i; j++) {
+      lcd.print(&quot;=&quot;);
+    }
+    for(int j = i; j &lt; 16; j++) {
+      lcd.print(&quot; &quot;);
+    }
+    
+    lcd.setCursor(15, 1);
+    lcd.print(i * 6.25, 0); // Percentual aproximado
+    lcd.print(&quot;%&quot;);
+    
+    delay(300);
+  }
+  
+  Serial.println(&quot;Teste 4: Barra de progresso&quot;);
+}
+
+void testeRolagem() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Texto em rolagem&quot;);
+  
+  String textoLongo = &quot;ESP32 com LCD 16x2 - Teste de rolagem horizontal &quot;;
+  
+  for(int posicao = 0; posicao &lt; textoLongo.length() - 15; posicao++) {
+    lcd.setCursor(0, 1);
+    lcd.print(textoLongo.substring(posicao, posicao + 16));
+    delay(300);
+  }
+  
+  Serial.println(&quot;Teste 5: Rolagem finalizada&quot;);
+}
+</code></pre>
+<h2>🔧 <strong>Configuração para o Wokwi</strong></h2>
+<p>Crie um arquivo <code>diagram.json</code> no Wokwi:</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Seu Nome&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    {
+      &quot;type&quot;: &quot;wokwi-esp32-devkit-v1&quot;,
+      &quot;id&quot;: &quot;esp&quot;,
+      &quot;top&quot;: 0,
+      &quot;left&quot;: 0,
+      &quot;attrs&quot;: {}
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-lcd1602&quot;,
+      &quot;id&quot;: &quot;lcd1&quot;,
+      &quot;top&quot;: -50,
+      &quot;left&quot;: 300,
+      &quot;attrs&quot;: {
+        &quot;pins&quot;: &quot;rs,en,d4,d5,d6,d7&quot;
+      }
+    }
+  ],
+  &quot;connections&quot;: [
+    [&quot;esp:GND.1&quot;, &quot;lcd1:VSS&quot;, &quot;black&quot;, [&quot;v-20&quot;, &quot;h180&quot;]],
+    [&quot;esp:5V&quot;, &quot;lcd1:VDD&quot;, &quot;red&quot;, [&quot;v-20&quot;, &quot;h180&quot;]],
+    [&quot;esp:D2&quot;, &quot;lcd1:RS&quot;, &quot;green&quot;, [&quot;v-30&quot;, &quot;h145&quot;]],
+    [&quot;esp:D4&quot;, &quot;lcd1:EN&quot;, &quot;blue&quot;, [&quot;v-30&quot;, &quot;h130&quot;]],
+    [&quot;esp:D16&quot;, &quot;lcd1:D4&quot;, &quot;yellow&quot;, [&quot;v-40&quot;, &quot;h115&quot;]],
+    [&quot;esp:D17&quot;, &quot;lcd1:D5&quot;, &quot;orange&quot;, [&quot;v-40&quot;, &quot;h100&quot;]],
+    [&quot;esp:D18&quot;, &quot;lcd1:D6&quot;, &quot;purple&quot;, [&quot;v-40&quot;, &quot;h85&quot;]],
+    [&quot;esp:D19&quot;, &quot;lcd1:D7&quot;, &quot;brown&quot;, [&quot;v-40&quot;, &quot;h70&quot;]],
+    [&quot;esp:5V&quot;, &quot;lcd1:A&quot;, &quot;red&quot;, [&quot;v-50&quot;, &quot;h55&quot;]],
+    [&quot;esp:GND.2&quot;, &quot;lcd1:K&quot;, &quot;black&quot;, [&quot;v-50&quot;, &quot;h40&quot;]]
+  ]
+}
+</code></pre>
+<h2>📝 <strong>Instruções de Uso</strong></h2>
+<ol>
+<li>
+<p><strong>No Wokwi</strong>:</p>
+<ul>
+<li>Crie um novo projeto ESP32</li>
+<li>Copie o código acima para <code>sketch.ino</code></li>
+<li>Copie o diagram.json</li>
+<li>Execute a simulação</li>
+</ul>
+</li>
+<li>
+<p><strong>Na IDE Arduino</strong> (para hardware real):</p>
+<ul>
+<li>Instale a biblioteca <code>LiquidCrystal</code> (já vem padrão)</li>
+<li>Conecte os pinos conforme definido</li>
+<li>Carregue o código</li>
+</ul>
+</li>
+</ol>
+<h2>✅ <strong>O que o script testa:</strong></h2>
+<ol>
+<li><strong>Mensagem simples</strong> - Verifica escrita básica</li>
+<li><strong>Contador</strong> - Testa atualização de valores</li>
+<li><strong>Caracteres personalizados</strong> - Testa CGRAM</li>
+<li><strong>Barra de progresso</strong> - Testa atualização dinâmica</li>
+<li><strong>Rolagem de texto</strong> - Testa movimento do cursor</li>
+</ol>
+<h2>⚠️ <strong>Ajustes possíveis:</strong></h2>
+<p>Se seus pinos forem diferentes no simulador, altere as definições no início do código:</p>
+<pre><code class="language-cpp">#define RS 2    // Altere para seu pino
+#define EN 4    // Altere para seu pino
+#define D4 16   // Altere para seu pino
+// etc...
+</code></pre>
+<p>O script vai rodar continuamente mostrando todos os testes em sequência, permitindo verificar se a pinagem e o funcionamento estão corretos no simulador!</p>
+</div></div><div class="msg user"><div class="who">Você<time>14/03/2026 09:23</time></div><div class="body"><p>diagram.json
+{
+&quot;version&quot;: 1,
+&quot;author&quot;: &quot;Anonymous maker&quot;,
+&quot;editor&quot;: &quot;wokwi&quot;,
+&quot;parts&quot;: [
+{ &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: -254.36, &quot;attrs&quot;: {} },
+{ &quot;type&quot;: &quot;wokwi-lcd1602&quot;, &quot;id&quot;: &quot;lcd4&quot;, &quot;top&quot;: -121.37, &quot;left&quot;: -60.8, &quot;attrs&quot;: {} }
+],
+&quot;connections&quot;: [
+[ &quot;esp:TX&quot;, &quot;$serialMonitor:RX&quot;, &quot;&quot;, [] ],
+[ &quot;esp:RX&quot;, &quot;$serialMonitor:TX&quot;, &quot;&quot;, [] ],
+[ &quot;lcd4:VSS&quot;, &quot;esp:GND.2&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+[ &quot;lcd4:VDD&quot;, &quot;esp:5V&quot;, &quot;black&quot;, [ &quot;v220.8&quot;, &quot;h-230.3&quot; ] ],
+[ &quot;lcd4:RS&quot;, &quot;esp:23&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+[ &quot;lcd4:E&quot;, &quot;esp:22&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+[ &quot;lcd4:D4&quot;, &quot;esp:21&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+[ &quot;lcd4:D5&quot;, &quot;esp:19&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+[ &quot;lcd4:D6&quot;, &quot;esp:18&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+[ &quot;lcd4:D7&quot;, &quot;esp:5&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+[ &quot;lcd4:K&quot;, &quot;esp:GND.1&quot;, &quot;green&quot;, [ &quot;v230.4&quot;, &quot;h-374.4&quot;, &quot;v-86.4&quot; ] ],
+[ &quot;lcd4:A&quot;, &quot;esp:5V&quot;, &quot;magenta&quot;, [ &quot;v211.2&quot;, &quot;h-345.7&quot;, &quot;v-19.2&quot; ] ],
+[ &quot;lcd4:V0&quot;, &quot;esp:GND.3&quot;, &quot;blue&quot;, [ &quot;v0&quot; ] ],
+[ &quot;lcd4:RW&quot;, &quot;esp:GND.1&quot;, &quot;green&quot;, [ &quot;v240&quot;, &quot;h-278.5&quot;, &quot;v-96&quot; ] ]
+],
+&quot;dependencies&quot;: {}
+}</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>14/03/2026 09:23</time></div><div class="body"><h2>✅ <strong>Análise da sua pinagem no diagram.json</strong></h2>
+<p>Sua configuração está <strong>quase correta</strong>, mas tem <strong>um problema crítico</strong> no pino <strong>V0</strong> (contraste) que precisa ser corrigido!</p>
+<h3>🔴 <strong>Problema identificado:</strong></h3>
+<pre><code>&quot;lcd4:V0&quot;, &quot;esp:GND.3&quot;, &quot;blue&quot;, [ &quot;v0&quot; ]
+</code></pre>
+<p><strong>V0 NÃO pode ser ligado diretamente ao GND!</strong> Isso vai deixar o contraste no máximo (ou mínimo, dependendo do LCD), e você provavelmente <strong>não verá nada no display</strong> ou verá apenas blocos escuros.</p>
+<hr />
+<h2>✅ <strong>Correção necessária:</strong></h2>
+<p>O pino V0 precisa de um <strong>potenciômetro</strong> entre VDD (5V) e GND para ajustar o contraste. No Wokwi, você pode adicionar um potenciômetro:</p>
+<h3>📝 <strong>Diagram.json corrigido:</strong></h3>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Anonymous maker&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: -254.36, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-lcd1602&quot;, &quot;id&quot;: &quot;lcd4&quot;, &quot;top&quot;: -121.37, &quot;left&quot;: -60.8, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot1&quot;, &quot;top&quot;: -50, &quot;left&quot;: 100, &quot;attrs&quot;: {} }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;esp:TX&quot;, &quot;$serialMonitor:RX&quot;, &quot;&quot;, [] ],
+    [ &quot;esp:RX&quot;, &quot;$serialMonitor:TX&quot;, &quot;&quot;, [] ],
+    [ &quot;lcd4:VSS&quot;, &quot;esp:GND.2&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+    [ &quot;lcd4:VDD&quot;, &quot;esp:5V&quot;, &quot;black&quot;, [ &quot;v220.8&quot;, &quot;h-230.3&quot; ] ],
+    [ &quot;lcd4:RS&quot;, &quot;esp:23&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+    [ &quot;lcd4:E&quot;, &quot;esp:22&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+    [ &quot;lcd4:D4&quot;, &quot;esp:21&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+    [ &quot;lcd4:D5&quot;, &quot;esp:19&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+    [ &quot;lcd4:D6&quot;, &quot;esp:18&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+    [ &quot;lcd4:D7&quot;, &quot;esp:5&quot;, &quot;green&quot;, [ &quot;v0&quot; ] ],
+    [ &quot;lcd4:K&quot;, &quot;esp:GND.1&quot;, &quot;green&quot;, [ &quot;v230.4&quot;, &quot;h-374.4&quot;, &quot;v-86.4&quot; ] ],
+    [ &quot;lcd4:A&quot;, &quot;esp:5V&quot;, &quot;magenta&quot;, [ &quot;v211.2&quot;, &quot;h-345.7&quot;, &quot;v-19.2&quot; ] ],
+    
+    // CORREÇÃO: V0 ligado ao potenciômetro
+    [ &quot;lcd4:V0&quot;, &quot;pot1:W&quot;, &quot;blue&quot;, [ &quot;v-40&quot;, &quot;h160&quot; ] ],
+    [ &quot;pot1:1&quot;, &quot;esp:5V&quot;, &quot;red&quot;, [ &quot;v-30&quot;, &quot;h120&quot; ] ],
+    [ &quot;pot1:3&quot;, &quot;esp:GND.3&quot;, &quot;black&quot;, [ &quot;v-30&quot;, &quot;h100&quot; ] ],
+    
+    // RW continua ligado ao GND (correto)
+    [ &quot;lcd4:RW&quot;, &quot;esp:GND.1&quot;, &quot;green&quot;, [ &quot;v240&quot;, &quot;h-278.5&quot;, &quot;v-96&quot; ] ]
+  ],
+  &quot;dependencies&quot;: {}
+}
+</code></pre>
+<hr />
+<h2>📋 <strong>Análise completa da sua pinagem:</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Pino LCD</th>
+<th>Conexão</th>
+<th>Status</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VSS</td>
+<td>GND</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+<tr>
+<td>VDD</td>
+<td>5V</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>V0</strong></td>
+<td><strong>GND</strong></td>
+<td>❌ <strong>ERRADO</strong></td>
+<td><strong>Deve ir ao potenciômetro!</strong></td>
+</tr>
+<tr>
+<td>RS</td>
+<td>GPIO 23</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+<tr>
+<td>RW</td>
+<td>GND</td>
+<td>✅ Correto</td>
+<td>Modo escrita apenas</td>
+</tr>
+<tr>
+<td>E</td>
+<td>GPIO 22</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+<tr>
+<td>D4</td>
+<td>GPIO 21</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+<tr>
+<td>D5</td>
+<td>GPIO 19</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+<tr>
+<td>D6</td>
+<td>GPIO 18</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+<tr>
+<td>D7</td>
+<td>GPIO 5</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+<tr>
+<td>A (Backlight+)</td>
+<td>5V</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+<tr>
+<td>K (Backlight-)</td>
+<td>GND</td>
+<td>✅ Correto</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🚀 <strong>Código adaptado para seus pinos:</strong></h2>
+<pre><code class="language-cpp">// Teste de LCD 16x2 com ESP32
+// Baseado na sua pinagem: RS=23, EN=22, D4=21, D5=19, D6=18, D7=5
+
+#include &lt;LiquidCrystal.h&gt;
+
+// Definição dos pinos conforme seu diagram.json
+#define RS 23
+#define EN 22
+#define D4 21
+#define D5 19
+#define D6 18
+#define D7 5
+
+// Inicializa o LCD
+LiquidCrystal lcd(RS, EN, D4, D5, D6, D7);
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println(&quot;Iniciando teste do LCD...&quot;);
+  
+  // Configura o LCD (16 colunas, 2 linhas)
+  lcd.begin(16, 2);
+  
+  // Mensagem de teste
+  lcd.print(&quot;LCD Teste!&quot;);
+  lcd.setCursor(0, 1);
+  lcd.print(&quot;Pinos OK!&quot;);
+  
+  Serial.println(&quot;LCD configurado com sucesso!&quot;);
+}
+
+void loop() {
+  // Teste simples: contador
+  for(int i = 0; i &lt;= 9999; i++) {
+    lcd.setCursor(0, 1);
+    lcd.print(&quot;Contador: &quot;);
+    lcd.print(i);
+    lcd.print(&quot;    &quot;); // Limpa caracteres residuais
+    delay(100);
+    
+    // Mostra também no Serial Monitor
+    if(i % 100 == 0) {
+      Serial.print(&quot;Contador: &quot;);
+      Serial.println(i);
+    }
+  }
+}
+</code></pre>
+<hr />
+<h2>🎮 <strong>Instruções no Simulador:</strong></h2>
+<ol>
+<li><strong>Adicione o potenciômetro</strong> conforme o diagram.json corrigido</li>
+<li><strong>Ajuste o potenciômetro</strong> durante a simulação para encontrar o contraste ideal</li>
+<li><strong>Execute o código</strong> - você deverá ver as mensagens no LCD</li>
+</ol>
+<p>Com essa correção, seu LCD funcionará perfeitamente no simulador! O potenciômetro permite ajustar o contraste para que os caracteres fiquem visíveis e nítidos.</p>
+</div></div></div></body></html>

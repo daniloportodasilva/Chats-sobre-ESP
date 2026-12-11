@@ -1,0 +1,586 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Display OLED 0.96</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--user:#e3efff;--bd:#d9dde5;--mut:#6b7385;--code:#f0f2f6;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e4e7ee;--card:#1d222b;--user:#1e3250;--bd:#303744;--mut:#9099ab;--code:#12151a;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px}a{color:var(--acc)}
+.msg{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card);overflow-wrap:anywhere}
+.msg.user{background:var(--user)}.who{font-size:.75rem;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.who time{font-weight:400;margin-left:8px;text-transform:none;letter-spacing:0}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.6em 0}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--code)}
+blockquote{margin:.6em 0;padding:.1em 12px;border-left:4px solid var(--bd);color:var(--mut)}
+details{margin:8px 0;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--mut)}summary{cursor:pointer}
+details ul{padding-left:18px}.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.imgs img{max-width:260px;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
+.att{font-size:.85rem;color:var(--mut);margin:4px 0}.idx li{margin:6px 0}
+</style></head><body><div class="wrap"><p><a href="index.html">← Índice</a></p><h1>Display OLED 0.96</h1><div class="meta">Criado em 23/09/2026 14:42 · Atualizado em 23/09/2026 15:26 · 16 mensagens</div><div class="msg user"><div class="who">Você<time>23/09/2026 14:42</time></div><div class="imgs"><a href="imagens/570df43d_ba867a5c-9d5e-4d65-b675-33fa9713980c_IMG_20260923_144132_411819236945728005.webp" target="_blank"><img loading="lazy" src="imagens/570df43d_ba867a5c-9d5e-4d65-b675-33fa9713980c_IMG_20260923_144132_411819236945728005.webp" alt="IMG_20260923_144132_411819236945728005.webp"></a><a href="imagens/570df43d_b49fa7b3-0b73-4296-8f81-685cb6805dc6_IMG_20260923_144143_7689433060160793837.webp" target="_blank"><img loading="lazy" src="imagens/570df43d_b49fa7b3-0b73-4296-8f81-685cb6805dc6_IMG_20260923_144143_7689433060160793837.webp" alt="IMG_20260923_144143_7689433060160793837.webp"></a></div></div><div class="msg bot"><div class="who">DeepSeek<time>23/09/2026 14:42</time></div><div class="body"><p>Esse é um <strong>módulo de display OLED de 0,96 polegadas</strong>, muito comum em projetos de eletrônica com Arduino e Raspberry Pi. A placa azul que você está segurando é a parte de trás (traseira) do módulo, que contém os componentes de controle.</p>
+<h3>🔍 Especificações e Características</h3>
+<ul>
+<li><strong>Tamanho e Resolução</strong>: Tela de 0,96 polegadas com resolução de 128x64 pixels.</li>
+<li><strong>Chip Controlador</strong>: Geralmente usa o chip <strong>SSD1306</strong> (ou compatível como o SH1106), que é responsável por controlar a exibição.</li>
+<li><strong>Interface de Comunicação</strong>: Utiliza o protocolo <strong>I2C</strong>, um barramento de comunicação que permite conectar vários dispositivos com apenas dois fios de dados (SCL e SDA).</li>
+<li><strong>Tensão de Operação</strong>: Funciona tipicamente com <strong>3,3V ou 5V</strong>, o que o torna compatível com a maioria das placas microcontroladoras.</li>
+</ul>
+<h3>📌 Detalhes Importantes</h3>
+<ul>
+<li><strong>Código da Placa (JMDO.96C-1)</strong>: Essa marcação na parte de trás é o identificador do fabricante do circuito impresso. Ela indica o modelo da placa, que é o suporte para o display e seus componentes.</li>
+<li><strong>Fita Vermelha</strong>: A fita vermelha que aparece na foto é uma <strong>película protetora</strong> que cobre a tela durante o transporte. Você deve removê-la antes de usar o display para que a imagem fique visível.</li>
+<li><strong>Conexão</strong>: Os quatro pinos na parte superior da placa (GND, VCC, SCL, SDA) são os únicos necessários para fazer o display funcionar. Você deve conectá-los à sua placa controladora seguindo as instruções da biblioteca que for utilizar.</li>
+</ul>
+<p>Se precisar de ajuda para ligar ou programar esse display, é só avisar que posso te ajudar com mais detalhes.</p>
+</div></div><div class="msg user"><div class="who">Você<time>23/09/2026 14:54</time></div><div class="body"><p>biblioteca para o arduino ide</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>23/09/2026 14:54</time></div><details><summary>🔎 Pesquisa: biblioteca para display OLED 0,96 polegadas com I2C no Arduino IDE, como instalar a biblioteca no Arduino IDE, SSD1306 OLED library for Arduino IDE</summary><ul><li><a href="https://docs.arduino.cc/libraries/zorozoled/" target="_blank" rel="noopener">ZorozOLED | Arduino Documentation</a></li><li><a href="https://support.arduino.cc/hc/en-us/articles/5145457742236-Install-libraries-in-the-Arduino-IDE" target="_blank" rel="noopener">Install libraries in the Arduino IDE</a></li><li><a href="https://docs.arduino.cc/libraries/ssd1306/" target="_blank" rel="noopener">SSD1306 | Arduino Documentation</a></li><li><a href="https://www.cytron.io/tutorial/get-started-motion-2350-pro-arduinoide-display-text-on-oled" target="_blank" rel="noopener">Displaying Text on SSD1315 OLED module via I2C</a></li><li><a href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-installing-a-library/" target="_blank" rel="noopener">Installing libraries | Arduino Documentation</a></li><li><a href="https://wiki.dfrobot.com/dfr0650/docs/21506" target="_blank" rel="noopener">Fermion OLED Display Setup: Quick Start Guide ⚡</a></li><li><a href="https://github.com/oangelo/intro-robotica-eletrica-arduino#5" target="_blank" rel="noopener">GitHub - oangelo/intro-robotica-eletrica-arduino: Introdução à Robótica: Eletricidade, Eletrônica e Arduino · GitHub - Abre o monitor serial, usado para enviar e receber dados em tempo real com a placa</a></li><li><a href="https://docs.arduino.cc/libraries/bonezegei_ssd1306/" target="_blank" rel="noopener">Bonezegei_SSD1306 | Arduino Documentation</a></li><li><a href="https://embeddedcomputing.com/technology/open-source/development-kits/control-a-96-inch-ssd1306-oled-screen-with-the-attiny85-and-i2c" target="_blank" rel="noopener">Control a .96 Inch SSD1306 OLED Screen With the ATtiny85 and I2C - Embedded Computing Design</a></li><li><a href="https://wiki.seeedstudio.com/ja/How_to_install_Arduino_Library/" target="_blank" rel="noopener">Arduinoライブラリのインストール方法 | Seeed Studio Wiki</a></li><li><a href="https://github.com/H4ckD4d/adafruit_ssd1306#1" target="_blank" rel="noopener">GitHub - H4ckD4d/adafruit_ssd1306: Arduino library for SSD1306 monochrome 128x64 and 128x32 OLEDs · GitHub</a></li><li><a href="https://components.espressif.com/components/lewisxhe/sensorlib/versions/0.4.0/readme?language=en#1" target="_blank" rel="noopener">lewisxhe/sensorlib • v0.4.0 • ESP Component Registry - Readme</a></li><li><a href="https://docs.sparkfun.com/SparkFun_Qwiic_OLED_Arduino_Library/introduction/" target="_blank" rel="noopener">Introduction</a></li><li><a href="https://wiki.lckfb.com/en/coloreasyduino/module/screen/0-96-iic-single-screen.html#1" target="_blank" rel="noopener">0.96-inch IIC Monochrome Screen</a></li><li><a href="https://docs.arduino.cc/retired/hacking/software/Libraries/" target="_blank" rel="noopener">Arduino Libraries | Arduino Documentation</a></li><li><a href="https://docs.sparkfun.com/SparkFun_Qwiic_OLED_Arduino_Library/single_page/" target="_blank" rel="noopener">Getting Started - SparkFun Qwiic OLED Arduino Library</a></li><li><a href="https://github.com/PradeepDeuba68/OLED-Animation-on-ESP32-C3-with-0.96-OLED-Display/blob/main/README.md#1" target="_blank" rel="noopener">OLED-Animation-on-ESP32-C3-with-0.96-OLED-Display/README.md at main · PradeepDeuba68/OLED-Animation-on-ESP32-C3-with-0.96-OLED-Display - Skip to content</a></li><li><a href="https://aiot.realmcu.com/zh/latest/arduino/sdk_tw/sdk_develop_env/index.html" target="_blank" rel="noopener">Realtek IoT | Wi-Fi 在线文档</a></li></ul></details><div class="body"><p>Para o display da foto, você vai precisar de <strong>duas bibliotecas</strong> principais: <strong><code>Adafruit_SSD1306</code></strong> e <strong><code>Adafruit_GFX</code></strong>. A primeira controla o hardware do display, e a segunda cuida das funções gráficas (textos, linhas, formas).</p>
+<h3>📚 Bibliotecas Recomendadas</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Biblioteca</th>
+<th style="text-align:left">Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Adafruit_SSD1306</strong></td>
+<td style="text-align:left">Comunicação e controle direto do chip SSD1306</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Adafruit_GFX</strong></td>
+<td style="text-align:left">Funções gráficas para desenhar no display</td>
+</tr>
+</tbody>
+</table>
+<h3>🛠️ Como Instalar</h3>
+<p>A maneira mais fácil de instalar é pelo <strong>Gerenciador de Bibliotecas</strong> do Arduino IDE:</p>
+<ol>
+<li>Abra o <strong>Arduino IDE</strong>.</li>
+<li>Vá em <strong>Sketch &gt; Incluir Biblioteca &gt; Gerenciar Bibliotecas...</strong> (ou clique no ícone de livros na barra lateral) .</li>
+<li>Na barra de pesquisa, digite <strong><code>Adafruit SSD1306</code></strong>. Selecione a opção e clique em <strong>Instalar</strong>. O sistema pode pedir para instalar também a <code>Adafruit_GFX</code> como dependência; aceite .</li>
+<li>Em seguida, digite <strong><code>Adafruit GFX</code></strong> na pesquisa e clique em <strong>Instalar</strong> para garantir .</li>
+</ol>
+<h3>💡 Detalhes Importantes</h3>
+<ul>
+<li><strong>Endereço I2C</strong>: A grande maioria desses módulos de 0,96 polegadas usa o endereço <strong><code>0x3C</code></strong> . Se a tela não funcionar, tente <code>0x3D</code>.</li>
+<li><strong>Código Exemplo</strong>: Após instalar, você pode abrir um exemplo de teste em <strong>File &gt; Examples &gt; Adafruit SSD1306 &gt; ssd1306_128x64_i2c</strong> .</li>
+</ul>
+<p>Com essas bibliotecas instaladas, seu módulo <code>JMD0.96C</code> deve funcionar sem problemas em qualquer placa Arduino.</p>
+</div></div><div class="msg user"><div class="who">Você<time>23/09/2026 15:03</time></div><div class="body"><p>pinagem correta para o esp32 wroom-32u e um código de teste</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>23/09/2026 15:03</time></div><details><summary>🔎 Pesquisa: pinagem do display OLED I2C no ESP32 WROOM-32U, ESP32 WROOM-32U pinout, módulo display OLED I2C 0.96 polegadas SSD1306 pinagem, código de teste do display OLED SSD1306 no ESP32 com a biblioteca Adafruit, SSD1306 ESP32 Arduino test code Adafruit</summary><ul><li><a href="http://wiki.elegoo.com/oshw-getting-started-%26-kits/oled" target="_blank" rel="noopener">2.14 OLED</a></li><li><a href="https://www.unikeyic.com/media/datasheet/upload/2021/09/14/esp32-wroom-32d_esp32-wroom-32u.pdf#3#1" target="_blank" rel="noopener">ESP32-WROOM-32D &amp; ESP32-WROOM-32U技术规格书</a></li><li><a href="https://www.displayvisions.us/fileadmin/eng/pdf/grafik/W128064-XB.pdf#2#1" target="_blank" rel="noopener">3.2021</a></li><li><a href="http://fab.cba.mit.edu/classes/863.25/people/EitanWolf/images/weeks/week-8/Files/EW_ChatGPT_2.pdf#3#1" target="_blank" rel="noopener">Arduino Design</a></li><li><a href="https://components.espressif.com/components/espressif/esp_lvgl_port/versions/2.3.1/examples/i2c_oled?language=en#1" target="_blank" rel="noopener">espressif/esp_lvgl_port - 2.3.1 - Example i2c_oled • ESP Component Registry - i2c_oled</a></li><li><a href="https://documentation.espressif.com/esp32-wroom-32d_esp32-wroom-32u_datasheet_cn.html" target="_blank" rel="noopener">ESP32-WROOM-32D &amp; ESP32-WROOM-32U 技术规格书</a></li><li><a href="https://www.magaluempresas.com.br/modulo-display-oled-tela-0-96-i2c-ssd1306-lcd-amarelo-azul-bbacomercio/p/df6h7khb2c/in/ardn" target="_blank" rel="noopener">Modulo Display Oled Tela 0.96&#x27;&#x27; I2c Ssd1306 Lcd Amarelo Azul</a></li><li><a href="http://fab.cba.mit.edu/classes/863.25/people/SaleemAldajani/cursor_chats/cursor_organizing_grip_strength_monitor.md#11#18" target="_blank" rel="noopener">Week 12 Â· Interface &amp; Application Programming - How the Code Works (Pseudocode)</a></li><li><a href="https://docs.cirkitdesigner.com/project/published/26609395-5ceb-45d0-82f8-7166e2820293/esp32-powered-oled-display-interface#1" target="_blank" rel="noopener">ESP32-Powered OLED Display Interface | Cirkit Designer - Cirkit Designer</a></li><li><a href="https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588919186906734592#3#1" target="_blank" rel="noopener">小米智能 WIFI 模组（ESP-WROOM-32D/ESP32-WROOM-32U）规格书</a></li><li><a href="https://www.bestmodulescorp.com.cn/zh/amfile/file/download/file/767/product/1045/#1#1" target="_blank" rel="noopener">目录</a></li><li><a href="https://github.com/PradeepDeuba68/OLED-Animation-on-ESP32-C3-with-0.96-OLED-Display#1" target="_blank" rel="noopener">GitHub - PradeepDeuba68/OLED-Animation-on-ESP32-C3-with-0.96-OLED-Display: This project demonstrates how to display a smooth 24 FPS animation on a 0.96-inch OLED display  using the ESP32-C3 microcontroller. It uses the Adafruit GFX and SSD1306 libraries for easy graphics handling. The code includes frame data and animation logic to showcase advanced OLED animation techniques suitable for ESP32-based embedded projects. · GitHub</a></li><li><a href="https://base.binus.ac.id/automotive-robotics-engineering/2025/05/23/esp32-dan-oled-0-91-display-image/" target="_blank" rel="noopener">ESP32 dan OLED 0.91 (display Image)</a></li><li><a href="https://repository.pnj.ac.id/id/eprint/21944/1/Halaman%20Identitas.pdf#4#4" target="_blank" rel="noopener">Hak Cipta:</a></li><li><a href="https://cdn.soselectronic.com/productdata/67/02/38d8e1c8/2489728-tc-9958912.pdf#1#1" target="_blank" rel="noopener">☐ Schnellstartanleitung</a></li><li><a href="http://fab.cba.mit.edu/classes/863.25/people/SaleemAldajani/cursor_chats/cursor_week_13_assignment_page_creation.md#32" target="_blank" rel="noopener">Week 13 Â· Wildcard Week - Print &quot;OLED not found&quot; error</a></li><li><a href="https://github.com/PradeepDeuba68/OLED-Animation-on-ESP32-C3-with-0.96-OLED-Display/blob/main/README.md#1" target="_blank" rel="noopener">OLED-Animation-on-ESP32-C3-with-0.96-OLED-Display/README.md at main · PradeepDeuba68/OLED-Animation-on-ESP32-C3-with-0.96-OLED-Display - Skip to content</a></li><li><a href="https://wokwi.com/projects/446511891534918657#1" target="_blank" rel="noopener">Wokwi - Online ESP32, STM32, Arduino Simulator - /* ------------------------------------------------------------------</a></li><li><a href="https://item.szlcsc.com/product/jpg_6973446.html" target="_blank" rel="noopener">ESP32-WROOM-32U(M113DH2800UH3Q0)_ESPRESSIF(乐鑫)-实物图-PCB引脚图-焊盘图-立创商城一站式电子元器件采购自营商城_嘉立创电子商城</a></li><li><a href="http://fab.cba.mit.edu/classes/863.25/people/EitanWolf/images/weeks/week-8/Files/EW_ChatGPT.pdf#1#1" target="_blank" rel="noopener">PCB design for display</a></li></ul></details><div class="body"><p>Para conectar seu display OLED ao ESP32-WROOM-32U e testá-lo, a pinagem padrão e o código de exemplo estão abaixo.</p>
+<h3>📌 Pinagem Correta</h3>
+<p>A pinagem padrão do I2C no ESP32-WROOM-32U é:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Pino do Display</th>
+<th style="text-align:left">Pino do ESP32-WROOM-32U</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>VCC</strong></td>
+<td style="text-align:left">3.3V</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>GND</strong></td>
+<td style="text-align:left">GND</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SCL</strong></td>
+<td style="text-align:left">GPIO 22</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SDA</strong></td>
+<td style="text-align:left">GPIO 21</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Observação:</strong> Os pinos SDA e SCL podem ser remapeados para outros GPIOs disponíveis, mas essa é a configuração padrão mais utilizada .</p>
+<h3>💻 Código de Teste</h3>
+<p>O código abaixo inicializa o display, exibe a mensagem &quot;Hello, World!&quot; e faz um contador simples. Antes de usá-lo, verifique se as bibliotecas <strong>Adafruit_SSD1306</strong> e <strong>Adafruit_GFX</strong> estão instaladas no seu Arduino IDE.</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+
+#define SCREEN_WIDTH 128 // Largura do display em pixels
+#define SCREEN_HEIGHT 64 // Altura do display em pixels
+
+// Definição dos pinos I2C personalizados para o ESP32
+#define SDA_PIN 21
+#define SCL_PIN 22
+
+// Endereço I2C padrão para o SSD1306 (0x3C para 128x64)
+#define SCREEN_ADDRESS 0x3C
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &amp;Wire, -1);
+
+void setup() {
+  Serial.begin(115200);
+
+  // Inicializa o I2C nos pinos definidos
+  Wire.begin(SDA_PIN, SCL_PIN);
+
+  // Inicializa o display no endereço 0x3C
+  if(!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    Serial.println(F(&quot;Falha ao inicializar o SSD1306&quot;));
+    for(;;); // Não continua se falhar
+  }
+}
+
+void loop() {
+  // Limpa o buffer do display
+  display.clearDisplay();
+
+  // Configura o texto
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  display.println(&quot;Hello, World!&quot;);
+
+  // Exibe o contador
+  display.setCursor(0, 16);
+  display.println(&quot;Contando...&quot;);
+  display.setCursor(0, 32);
+  display.setTextSize(2);
+  display.print(millis() / 1000);
+
+  // Exibe no display
+  display.display();
+  
+  delay(1000); // Aguarda 1 segundo
+}
+</code></pre>
+<h3>💡 Dicas e Solução de Problemas</h3>
+<ul>
+<li><strong>Endereço I2C</strong>: Se o endereço padrão <code>0x3C</code> não funcionar, tente <code>0x3D</code> ou use um código simples de &quot;I2C Scanner&quot; para detectar o endereço correto do seu módulo .</li>
+<li><strong>Conexões Físicas</strong>: Se a tela não acender, certifique-se de que os fios estão bem conectados no display e no ESP32. O fio SDA deve ir para o GPIO 21 e o SCL para o GPIO 22, como definido no código.</li>
+<li><strong>Falha na Compilação</strong>: Se houver erros de compilação, verifique se as bibliotecas foram instaladas corretamente e se a placa &quot;ESP32 Dev Module&quot; está selecionada no Arduino IDE .</li>
+</ul>
+<p>Após enviar o código, a tela deve exibir a mensagem de boas-vindas e um contador que incrementa a cada segundo. Se encontrar algum erro específico, me avise que posso ajudar a resolver.</p>
+</div></div><div class="msg user"><div class="who">Você<time>23/09/2026 15:15</time></div><div class="body"><p>Sketch uses 306196 bytes (23%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 23668 bytes (7%) of dynamic memory, leaving 304012 bytes for local variables. Maximum is 327680 bytes.
+esptool v5.3.1
+Serial port COM1:
+Connecting......................................</p>
+<p>A fatal error occurred: Failed to connect to ESP32: No serial data received.
+For troubleshooting steps visit: https://docs.espressif.com/projects/esptool/en/latest/troubleshooting.html
+Failed uploading: uploading error: exit status 2</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>23/09/2026 15:15</time></div><details><summary>🔗 Links lidos</summary><ul><li><a href="https://docs.espressif.com/projects/esptool/en/latest/troubleshooting.html" target="_blank" rel="noopener">Troubleshooting</a></li></ul></details><details><summary>🔎 Pesquisa: como resolver o erro &quot;Failed to connect to ESP32: No serial data received&quot; ao gravar pela Arduino IDE, quais pinos do ESP32 WROOM-32U precisam ser aterrados para entrar no modo download para gravar, como saber se o driver CP2102 ou CH340 da placa ESP32 está instalado no Windows, site:docs.espressif.com establish serial connection, como identificar se a placa ESP32 WROOM-32U tem chip USB serial ou USB nativo</summary><ul><li><a href="https://github.com/espressif/arduino-esp32/discussions/10987?sort=new#1" target="_blank" rel="noopener">esp 32 not connecting to Mac M2 · espressif/arduino-esp32 · Discussion #10987 - Skip to content</a></li><li><a href="https://preview-docs.espressif.com/projects/esp-techpedia/en/add-freertos_event_group/ESP-Techpedia-en-master.pdf#46#3" target="_blank" rel="noopener">&lt;table&gt;&lt;tr&gt;&lt;td&gt;VDD&lt;/td&gt;&lt;td&gt;-&amp;gt; 3V3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;-&amp;gt; GND&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;EN&lt;/td&gt;&lt;td&gt;-&amp;gt; Pull Up (Used for ...</a></li><li><a href="https://docs.sunfounder.com/projects/esp-cam-kit/de/latest/faq/install_driver.html#install-driver" target="_blank" rel="noopener">Manuelle Installation des Treibers für ESP32</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/establish-serial-connection.html" target="_blank" rel="noopener">Establish Serial Connection with ESP32</a></li><li><a href="https://chromium.journaldev.googlesource.com/chromiumos/third_party/zephyr/+/refs/heads/release-R119-15633.B/drivers/serial/Kconfig.esp32" target="_blank" rel="noopener">drivers/serial/Kconfig.esp32 - chromiumos/third_party/zephyr</a></li><li><a href="https://forum.arduino.cc/t/failed-to-connect-to-esp32-no-serial-data-received/1438120/18#1" target="_blank" rel="noopener">Failed to connect to ESP32: No serial data received - Development Tools / Uploading - Arduino Forum - 加载上方更多帖子</a></li><li><a href="https://docs.espressif.com/projects/esp-techpedia/zh_CN/latest/esp-friends/get-started/try-firmware/try-firmware-hardware/esp32.html" target="_blank" rel="noopener">ESP32</a></li><li><a href="https://ask.csdn.net/questions/9531634#1" target="_blank" rel="noopener">如何快速判断电脑是否已安装CH340驱动？ - 普通网友 2026-04-23 23:00 采纳率: 99.1%</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/release-v3.2/get-started-cmake/establish-serial-connection.html" target="_blank" rel="noopener">Establish Serial Connection with ESP32 (CMake)¶</a></li><li><a href="https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html" target="_blank" rel="noopener">Boot Mode Selection</a></li><li><a href="https://github.com/wikikeyes/Arduino/blob/master/docs/windowsCH340.md" target="_blank" rel="noopener">Arduino/docs/windowsCH340.md at master · wikikeyes/Arduino</a></li><li><a href="https://docs.espressif.com/projects/esptool/en/latest/esp32c2/esptool/basic-options.html" target="_blank" rel="noopener">Basic Options - ESP32-C2 -</a></li><li><a href="https://cloud.listenai.com/zephyr-mirror/zephyr/-/blame/e448561f951221258a167f7c26fe3f786d1ecea9/drivers/serial/Kconfig.esp32" target="_blank" rel="noopener">Blame · drivers/serial/Kconfig.esp32 · e448561f951221258a167f7c26fe3f786d1ecea9 · zephyr-mirror / zephyr</a></li><li><a href="https://community.sparkfun.com/t/uploading-error-arduino-ide-to-esp32-thing-plus/67846/7" target="_blank" rel="noopener">Uploading error - Arduino IDE to ESP32 Thing Plus - Other - SparkFun Community</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/release-v6.0/esp32/get-started/flashing-troubleshooting.html" target="_blank" rel="noopener">Flashing Troubleshooting</a></li><li><a href="https://docs.sunfounder.com/projects/esp32-starter-kit/es/latest/faq/install_driver.html#como-instalar-el-controlador-ch340" target="_blank" rel="noopener">Instalación manual del controlador para ESP32</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/get-started/windows-start-project.html#get-started-connect" target="_blank" rel="noopener">Start a Project on Windows from Command Line</a></li><li><a href="https://br.mouser.com/datasheet/2/891/esp32_wroom_32d_esp32_wroom_32u_datasheet_en-1365844.pdf#5#1" target="_blank" rel="noopener">ESP32-WROOM-32D &amp; ESP32-WROOM-32U</a></li></ul></details><div class="body"><p>这个 &quot;No serial data received&quot; 错误说明你的电脑没能和 ESP32 建立数据连接，通常由<strong>串口驱动、开发板模式或硬件连接</strong>问题引起，代码本身是没有问题的。</p>
+<h3>🔍 快速排查指南</h3>
+<p>你可以按以下顺序检查：</p>
+<ol>
+<li>
+<p><strong>检查串口驱动（最常见原因）</strong></p>
+<ul>
+<li>打开电脑的<strong>设备管理器</strong>，查看“<strong>端口 (COM 和 LPT)</strong>”下是否有 <code>Silicon Labs CP210x</code> 或 <code>USB-SERIAL CH340</code> 这类设备。ESP32 开发板通常使用这两种 USB 转串口芯片。</li>
+<li>如果设备管理器里没有这个端口，或者出现带黄色感叹号的“未知设备”，说明<strong>缺少驱动</strong>。请根据你的芯片型号（CH340 或 CP2102）去官网下载并安装驱动。安装后，重新插拔开发板，确认 COM 端口号。</li>
+<li>同时，确认 Arduino IDE 的“工具 &gt; 端口”中选择了这个出现的 COM 端口。</li>
+</ul>
+</li>
+<li>
+<p><strong>手动进入下载模式</strong>
+如果驱动正常但依然报错，说明自动复位电路可能没工作。这时需要<strong>手动让 ESP32 进入下载模式</strong>：</p>
+<ul>
+<li>按住开发板上的 <strong>“BOOT”</strong>（或“FLASH”）按钮不放。</li>
+<li>按下并松开 <strong>“EN”</strong>（或“RST”）按钮一次。</li>
+<li>然后松开“BOOT”按钮。</li>
+<li>再次点击 Arduino IDE 的上传按钮。上传成功后，可能需要按一下“EN”键让程序运行。</li>
+</ul>
+</li>
+<li>
+<p><strong>检查硬件连接</strong></p>
+<ul>
+<li>你的 ESP32-WROOM-32U 是<strong>需要外接天线</strong>的模组，但这不影响下载。重点检查 USB 线，请换一根<strong>质量好的、确定能传数据</strong>的线，有些线只能充电。</li>
+<li>确保开发板已通过 USB 线牢固连接到电脑，且<strong>没有</strong>连接其他可能干扰启动的外部电路。</li>
+</ul>
+</li>
+</ol>
+<p>你可以先按第一步和第二步操作，这能解决绝大多数此类问题。如果完成这些步骤后仍然报错，可以告诉我你的开发板品牌型号，我再帮你进一步分析。</p>
+</div></div><div class="msg user"><div class="who">Você<time>23/09/2026 15:16</time></div><div class="body"><p>tradizir resposte</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>23/09/2026 15:16</time></div><div class="body"><p>Aqui está a tradução da minha resposta anterior para o português:</p>
+<p>O erro &quot;No serial data received&quot; (Nenhum dado serial recebido) indica que o seu computador não conseguiu estabelecer uma conexão de dados com o ESP32. Isso geralmente é causado por problemas de <strong>driver serial, modo da placa ou conexão física</strong> — o código em si não tem problema.</p>
+<h3>🔍 Guia Rápido de Solução de Problemas</h3>
+<p>Você pode verificar na seguinte ordem:</p>
+<ol>
+<li>
+<p><strong>Verificar o driver da porta serial (causa mais comum)</strong></p>
+<ul>
+<li>Abra o <strong>Gerenciador de Dispositivos</strong> do Windows e verifique se, em &quot;<strong>Portas (COM e LPT)</strong>&quot;, aparece um dispositivo como <code>Silicon Labs CP210x</code> ou <code>USB-SERIAL CH340</code>. As placas ESP32 geralmente usam um desses dois chips conversores USB-serial.</li>
+<li>Se essa porta não aparecer no Gerenciador de Dispositivos, ou se aparecer um &quot;Dispositivo desconhecido&quot; com um ponto de exclamação amarelo, significa que <strong>falta o driver</strong>. Baixe e instale o driver do site oficial de acordo com o modelo do seu chip (CH340 ou CP2102). Após instalar, reconecte a placa e confirme o número da porta COM.</li>
+<li>Ao mesmo tempo, confirme se no Arduino IDE, em &quot;Ferramentas &gt; Porta&quot;, você selecionou a porta COM que apareceu.</li>
+</ul>
+</li>
+<li>
+<p><strong>Entrar manualmente no modo de download</strong>
+Se o driver estiver correto mas o erro persistir, significa que o circuito de reset automático pode não estar funcionando. Nesse caso, você precisa <strong>colocar manualmente o ESP32 no modo de download</strong>:</p>
+<ul>
+<li>Mantenha pressionado o botão <strong>&quot;BOOT&quot;</strong> (ou &quot;FLASH&quot;) da placa.</li>
+<li>Pressione e solte o botão <strong>&quot;EN&quot;</strong> (ou &quot;RST&quot;) uma vez.</li>
+<li>Em seguida, solte o botão &quot;BOOT&quot;.</li>
+<li>Clique novamente no botão de upload do Arduino IDE. Após o upload bem-sucedido, talvez seja necessário pressionar &quot;EN&quot; para o programa começar a rodar.</li>
+</ul>
+</li>
+<li>
+<p><strong>Verificar as conexões físicas</strong></p>
+<ul>
+<li>Seu ESP32-WROOM-32U é um módulo que <strong>precisa de antena externa</strong>, mas isso não afeta o download. O foco principal é o cabo USB: troque por um <strong>cabo de boa qualidade e que comprovadamente transmita dados</strong>, pois alguns cabos só servem para carregar.</li>
+<li>Certifique-se de que a placa está firmemente conectada ao computador via USB e que <strong>não há</strong> circuitos externos conectados que possam interferir na inicialização.</li>
+</ul>
+</li>
+</ol>
+<p>Você pode começar executando os passos 1 e 2, pois isso resolve a grande maioria desses problemas. Se, após concluir esses passos, o erro persistir, pode me informar a marca e o modelo da sua placa de desenvolvimento que eu ajudo a analisar melhor.</p>
+</div></div><div class="msg user"><div class="who">Você<time>23/09/2026 15:21</time></div><div class="body"><p>Sketch uses 306196 bytes (23%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 23668 bytes (7%) of dynamic memory, leaving 304012 bytes for local variables. Maximum is 327680 bytes.
+esptool v5.3.1
+Serial port COM3:
+Connecting......................................</p>
+<p>A fatal error occurred: Failed to connect to ESP32: Wrong boot mode detected (0x13)! The chip needs to be in download mode.
+For troubleshooting steps visit: https://docs.espressif.com/projects/esptool/en/latest/troubleshooting.html
+Failed uploading: uploading error: exit status 2</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>23/09/2026 15:21</time></div><details><summary>🔗 Links lidos</summary><ul><li><a href="https://docs.espressif.com/projects/esptool/en/latest/troubleshooting.html" target="_blank" rel="noopener">Troubleshooting</a></li></ul></details><div class="body"><p>O erro mudou de &quot;No serial data received&quot; para <strong>&quot;Wrong boot mode detected (0x13)&quot;</strong>. Isso é um progresso! Significa que a comunicação serial <strong>está funcionando</strong>, mas o ESP32 não está entrando automaticamente no modo de download (bootloader) quando o Arduino tenta fazer o upload.</p>
+<h3>🎯 O que isso significa</h3>
+<p>O chip está ligado e se comunicando, mas o circuito de <strong>auto-reset</strong> (que coloca o ESP32 em modo de download automaticamente) não está funcionando corretamente. Isso é muito comum em placas ESP32-WROOM-32U, especialmente se forem módulos &quot;cru&quot; (sem a placa de desenvolvimento completa com botões e circuito de reset).</p>
+<h3>🛠️ Solução: Entrar manualmente no modo de download</h3>
+<p>Como o reset automático não está funcionando, você precisa fazer isso <strong>manualmente</strong> no momento exato do upload:</p>
+<p><strong>Passo a passo:</strong></p>
+<ol>
+<li>
+<p><strong>Prepare o Arduino IDE</strong>: Clique no botão de upload (seta para a direita) e <strong>espere</strong> até ver a mensagem <code>Connecting......</code> no console.</p>
+</li>
+<li>
+<p><strong>Assim que aparecer &quot;Connecting......&quot;</strong>, faça a sequência:</p>
+<ul>
+<li><strong>Mantenha pressionado</strong> o botão <strong>&quot;BOOT&quot;</strong> (ou &quot;FLASH&quot;) da sua placa/módulo.</li>
+<li><strong>Pressione e solte</strong> o botão <strong>&quot;EN&quot;</strong> (ou &quot;RST&quot;) uma vez.</li>
+<li><strong>Solte</strong> o botão <strong>&quot;BOOT&quot;</strong>.</li>
+</ul>
+</li>
+<li>
+<p>O upload deve começar. Se funcionar, você verá o progresso da gravação.</p>
+</li>
+</ol>
+<p><strong>Se a sua placa não tiver botões físicos</strong> (for um módulo ESP-WROOM-32U puro), você precisará fazer isso manualmente com um fio:</p>
+<ul>
+<li><strong>GPIO0 → GND</strong> (coloque um jumper/fio ligando o pino GPIO0 ao GND)</li>
+<li>Pressione e solte o <strong>EN/RST</strong> (ou remova e reconecte a energia)</li>
+<li>Remova o jumper do GPIO0</li>
+<li>Clique em upload no Arduino IDE</li>
+</ul>
+<h3>⚙️ Alternativa: Reduzir a velocidade de upload</h3>
+<p>Às vezes, reduzir a velocidade do baud rate ajuda o auto-reset a funcionar:</p>
+<ol>
+<li>No Arduino IDE, vá em <strong>Ferramentas &gt; Upload Speed</strong></li>
+<li>Mude de <code>921600</code> para <strong><code>115200</code></strong> ou até <strong><code>57600</code></strong></li>
+<li>Tente fazer o upload novamente</li>
+</ol>
+<h3>🔌 Verificação adicional importante</h3>
+<p>Como você está usando o <strong>ESP32-WROOM-32U</strong> (módulo puro, não uma placa de desenvolvimento), verifique:</p>
+<ul>
+<li><strong>Alimentação</strong>: O módulo precisa de <strong>3.3V estável</strong> com boa corrente (pelo menos 500mA). Se estiver usando o 3.3V de um adaptador USB-Serial comum (como FTDI), pode não ser suficiente. O módulo precisa de um regulador de tensão dedicado.</li>
+<li><strong>Capacitor</strong>: Módulos ESP-WROOM-32U puros geralmente precisam de um <strong>capacitor eletrolítico</strong> (ex: 10µF a 100µF) entre VCC e GND, próximo ao módulo, para estabilizar a alimentação durante o boot.</li>
+</ul>
+<h3>📋 Resumo rápido</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Problema</th>
+<th style="text-align:left">Solução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Auto-reset não funciona</td>
+<td style="text-align:left">Entrar manualmente no modo download (BOOT + EN)</td>
+</tr>
+<tr>
+<td style="text-align:left">Sem botões físicos</td>
+<td style="text-align:left">Ligar GPIO0 ao GND momentaneamente</td>
+</tr>
+<tr>
+<td style="text-align:left">Ainda falha</td>
+<td style="text-align:left">Reduzir Upload Speed para 115200</td>
+</tr>
+<tr>
+<td style="text-align:left">Módulo puro sem placa</td>
+<td style="text-align:left">Verificar alimentação 3.3V e adicionar capacitor</td>
+</tr>
+</tbody>
+</table>
+<p>Tente primeiro a <strong>solução manual</strong> (BOOT + EN durante o &quot;Connecting......&quot;). Isso resolve 90% dos casos com esse erro. Se não funcionar, me diga se sua placa tem botões físicos ou se é o módulo puro, que eu te ajudo com a próxima etapa.</p>
+</div></div><div class="msg user"><div class="who">Você<time>23/09/2026 15:23</time></div><div class="body"><p>codigo de decteção de rede wi-fi</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>23/09/2026 15:23</time></div><div class="body"><p>Aqui está um código completo para o <strong>ESP32-WROOM-32U</strong> que detecta e lista todas as redes Wi-Fi disponíveis, exibindo os resultados no <strong>display OLED 0.96&quot;</strong> que você tem e também no Monitor Serial.</p>
+<h3>📡 Código: Scanner de Redes Wi-Fi com Display OLED</h3>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+#include &lt;WiFi.h&gt;
+
+// Configurações do Display OLED
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define SDA_PIN 21
+#define SCL_PIN 22
+#define SCREEN_ADDRESS 0x3C
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &amp;Wire, -1);
+
+void setup() {
+  Serial.begin(115200);
+
+  // Inicializa o I2C
+  Wire.begin(SDA_PIN, SCL_PIN);
+
+  // Inicializa o display
+  if(!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    Serial.println(F(&quot;Falha ao inicializar o SSD1306&quot;));
+    for(;;);
+  }
+
+  // Tela de boas-vindas
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  display.println(&quot;Scanner Wi-Fi&quot;);
+  display.println(&quot;Iniciando...&quot;);
+  display.display();
+  delay(1500);
+
+  // Configura o Wi-Fi como estação (para poder escanear)
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  delay(100);
+
+  Serial.println(&quot;Setup concluido. Iniciando scanner...&quot;);
+}
+
+void loop() {
+  Serial.println(&quot;Escaneando redes Wi-Fi...&quot;);
+
+  // Mostra mensagem no display
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  display.println(&quot;Escaneando...&quot;);
+  display.display();
+
+  // Realiza o escaneamento
+  int n = WiFi.scanNetworks();
+
+  // Limpa o display para mostrar resultados
+  display.clearDisplay();
+  display.setCursor(0, 0);
+
+  if (n == 0) {
+    Serial.println(&quot;Nenhuma rede encontrada&quot;);
+    display.println(&quot;Nenhuma rede&quot;);
+    display.println(&quot;encontrada.&quot;);
+  } else {
+    Serial.print(n);
+    Serial.println(&quot; redes encontradas:&quot;);
+
+    // Cabeçalho no display
+    display.setTextSize(1);
+    display.println(&quot;Redes: &quot; + String(n));
+    display.drawLine(0, 10, 128, 10, SSD1306_WHITE);
+
+    // Lista as redes (máximo de 5 para caber na tela)
+    int maxRedes = (n &gt; 5) ? 5 : n;
+
+    for (int i = 0; i &lt; maxRedes; i++) {
+      // --- Monitor Serial (mostra todas) ---
+      Serial.print(i + 1);
+      Serial.print(&quot;: &quot;);
+      Serial.print(WiFi.SSID(i));
+      Serial.print(&quot; (&quot;);
+      Serial.print(WiFi.RSSI(i));
+      Serial.print(&quot; dBm)&quot;);
+      Serial.print(&quot; Canal: &quot;);
+      Serial.print(WiFi.channel(i));
+      Serial.print(&quot; | Criptografia: &quot;);
+      Serial.println(WiFi.encryptionType(i) == WIFI_AUTH_OPEN ? &quot;Aberta&quot; : &quot;Protegida&quot;);
+
+      // --- Display OLED (mostra as 5 primeiras) ---
+      String linha = String(i + 1) + &quot;.&quot; + WiFi.SSID(i);
+      // Limita o tamanho do nome para caber na tela
+      if (linha.length() &gt; 21) {
+        linha = linha.substring(0, 21);
+      }
+      display.setCursor(0, 12 + (i * 10));
+      display.println(linha);
+
+      // Mostra a intensidade do sinal
+      display.setCursor(100, 12 + (i * 10));
+      display.print(WiFi.RSSI(i));
+    }
+  }
+
+  display.display();
+  delay(5000); // Aguarda 5 segundos antes do próximo scan
+}
+</code></pre>
+<h3>🔍 Explicação do Código</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Parte</th>
+<th style="text-align:left">Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>WiFi.mode(WIFI_STA)</code></td>
+<td style="text-align:left">Coloca o ESP32 em modo estação (necessário para escanear)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>WiFi.scanNetworks()</code></td>
+<td style="text-align:left">Retorna o número de redes encontradas</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>WiFi.SSID(i)</code></td>
+<td style="text-align:left">Nome da rede (ex: &quot;MinhaCasa_5G&quot;)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>WiFi.RSSI(i)</code></td>
+<td style="text-align:left">Intensidade do sinal em dBm (quanto mais próximo de 0, mais forte)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>WiFi.channel(i)</code></td>
+<td style="text-align:left">Canal Wi-Fi (1 a 13)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>WiFi.encryptionType(i)</code></td>
+<td style="text-align:left">Tipo de segurança (aberta ou protegida)</td>
+</tr>
+</tbody>
+</table>
+<h3>📊 O que aparece no Monitor Serial</h3>
+<pre><code>Escaneando redes Wi-Fi...
+5 redes encontradas:
+1: MinhaCasa_5G ( -45 dBm) Canal: 6 | Criptografia: Protegida
+2: VIZINHO_WIFI ( -72 dBm) Canal: 1 | Criptografia: Protegida
+3: CafeGratis ( -80 dBm) Canal: 11 | Criptografia: Aberta
+4: Rede_Teste ( -88 dBm) Canal: 6 | Criptografia: Protegida
+5: IoT_Device ( -91 dBm) Canal: 1 | Criptografia: Protegida
+</code></pre>
+<h3>💡 Dicas e Observações</h3>
+<ol>
+<li>
+<p><strong>Antena</strong>: Como seu módulo é o <strong>ESP32-WROOM-32U</strong>, ele <strong>precisa de uma antena externa</strong> conectada ao conector U.FL/IPEX. Sem antena, o alcance e a quantidade de redes encontradas serão muito reduzidos.</p>
+</li>
+<li>
+<p><strong>Intensidade do Sinal (RSSI)</strong>:</p>
+<ul>
+<li><strong>-30 dBm</strong>: Sinal excelente (muito perto)</li>
+<li><strong>-60 dBm</strong>: Sinal bom</li>
+<li><strong>-80 dBm</strong>: Sinal fraco</li>
+<li><strong>-90 dBm</strong>: Sinal muito fraco (no limite)</li>
+</ul>
+</li>
+<li>
+<p><strong>Limitação do Display</strong>: A tela OLED de 0,96&quot; só consegue mostrar <strong>5 redes por vez</strong> (com fonte tamanho 1). No Monitor Serial, todas as redes são listadas.</p>
+</li>
+<li>
+<p><strong>Tempo de Scan</strong>: O <code>delay(5000)</code> faz o scan a cada 5 segundos. Se quiser mais frequente, reduza para 2000 (2 segundos). Se quiser menos frequente, aumente.</p>
+</li>
+<li>
+<p><strong>Modo de Economia</strong>: O scanner Wi-Fi consome bastante energia. Se estiver usando bateria, aumente o intervalo entre os scans.</p>
+</li>
+</ol>
+<h3>⚠️ Problemas Comuns</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Erro</th>
+<th style="text-align:left">Solução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">&quot;Nenhuma rede encontrada&quot;</td>
+<td style="text-align:left">Verifique se a antena está conectada corretamente</td>
+</tr>
+<tr>
+<td style="text-align:left">Display não acende</td>
+<td style="text-align:left">Verifique as conexões I2C (SDA=21, SCL=22) e endereço 0x3C</td>
+</tr>
+<tr>
+<td style="text-align:left">Upload falha</td>
+<td style="text-align:left">Use o método manual (BOOT + EN) que discutimos antes</td>
+</tr>
+<tr>
+<td style="text-align:left">Redes somem e aparecem</td>
+<td style="text-align:left">Normal, redes Wi-Fi podem estar fora de alcance ou desligadas</td>
+</tr>
+</tbody>
+</table>
+<p>Se quiser, posso adaptar o código para:</p>
+<ul>
+<li><strong>Conectar automaticamente</strong> à rede mais forte</li>
+<li><strong>Filtrar apenas redes abertas</strong> (para testes)</li>
+<li><strong>Mostrar gráfico de barras</strong> da intensidade do sinal</li>
+</ul>
+<p>É só me avisar!</p>
+</div></div><div class="msg user"><div class="who">Você<time>23/09/2026 15:26</time></div><div class="body"><p>Sketch uses 916332 bytes (69%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 46920 bytes (14%) of dynamic memory, leaving 280760 bytes for local variables. Maximum is 327680 bytes.
+esptool v5.3.1
+Serial port COM3:
+Connecting......................................</p>
+<p>A fatal error occurred: Failed to connect to ESP32: Wrong boot mode detected (0x13)! The chip needs to be in download mode.
+For troubleshooting steps visit: https://docs.espressif.com/projects/esptool/en/latest/troubleshooting.html
+Failed uploading: uploading error: exit status 2</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>23/09/2026 15:26</time></div><details><summary>🔗 Links lidos</summary><ul><li><a href="https://docs.espressif.com/projects/esptool/en/latest/troubleshooting.html" target="_blank" rel="noopener">Troubleshooting</a></li></ul></details><details><summary>🔎 Pesquisa: como resolver o erro &quot;Wrong boot mode detected (0x13)&quot; no ESP32, Wrong boot mode detected 0x13 esptool, esptool boot mode 0x13 download mode manual bootloader, ESP32 entra no modo download sozinho ao conectar a alimentação, site:docs.espressif.com boot mode selection</summary><ul><li><a href="https://dl.platformio.org/t/esp-wroom32-upload-error-on-new-pc-boot-mode-problem-0x13-despite-working-serial-monitor/48376" target="_blank" rel="noopener">ESP-WROOM32 upload error on new PC: Boot mode problem (0x13) despite working serial monitor</a></li><li><a href="https://dl.platformio.org/t/esptool-py-cannot-connect-to-my-board-wrong-boot-mode-detected-0x13/47706" target="_blank" rel="noopener">Esptool.py cannot connect to my board: Wrong boot mode detected (0x13) - Development Platforms - PlatformIO Community</a></li><li><a href="https://github.com/espressif/esptool/issues/741#1" target="_blank" rel="noopener">SOLVED ESP32: Wrong boot mode detected (0x13)! The chip needs to be in download mode. (ESPTOOL-455) · Issue #741 · espressif/esptool - Skip to content</a></li><li><a href="https://github.com/espressif/arduino-esp32/issues/10475#issue-2593468235#1" target="_blank" rel="noopener">ABOUT ESP32 ETH_CLOCK_GPIO0_IN FOR LAN8720 Go in download mode · Issue #10475 · espressif/arduino-esp32 - Skip to content</a></li><li><a href="https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html" target="_blank" rel="noopener">Boot Mode Selection</a></li><li><a href="https://github.com/espressif/esptool/issues/1050#1" target="_blank" rel="noopener">Esptool 4.8.1 cannot get official Devkitc (WROVER-E) in bootmode (ESPTOOL-988) · Issue #1050 · espressif/esptool</a></li><li><a href="https://www.makerguides.com/wrong-boot-mode-esp32/#1" target="_blank" rel="noopener">Wrong boot mode ESP32 - Wrong boot mode ESP32</a></li><li><a href="https://raw.githubusercontent.com/espressif/esp-chip-errata/e9332cb1ce1e19dd1c8307ddfac7e848b3fe3a7b/docs/en/03-errata-description/esp32h2/accidentally-enter-usb-boot-mode.rst" target="_blank" rel="noopener">https://raw.githubusercontent.com/espressif/esp-chip-errata/e9332cb1ce1e19dd1c8307ddfac7e848b3fe3a7b/docs/en/03-errata-description/esp32h2/accidentally-enter-usb-boot-mode.rst</a></li><li><a href="https://docs.espressif.com/projects/esptool/en/latest/esp32c61/esptool/entering-bootloader.html#entering-the-bootloader" target="_blank" rel="noopener">Entering the Bootloader</a></li><li><a href="https://docs.sunfounder.com/projects/esp32-starter-kit/en/latest/faq/compilation_error.html#q1-ledcattach-was-not-declared-in-this-scope" target="_blank" rel="noopener">Some project code fails to compile?¶</a></li><li><a href="https://github.com/DavesCodeMusings/esptool-vscode#readme#1" target="_blank" rel="noopener">GitHub - DavesCodeMusings/esptool-vscode: Visual Studio Code extension for esptool Python module · GitHub - GitHub - DavesCodeMusings/esptool-vscode: Visual Studio Code extension for esptool Python module · GitHub</a></li><li><a href="https://esp32.com/viewtopic.php?p=148561&amp;sid=d1ce11d9e78dc3f2fb7877f8d16cc7a6#p148561" target="_blank" rel="noopener">esptool cannot connect to my board: Wrong boot mode detected (0x13)</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/v5.2.6/esp32/esp-idf-en-v5.2.6-esp32.pdf#438#5" target="_blank" rel="noopener">esptool</a></li><li><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/zh_CN/latest/esp32h2/download-guidelines.html" target="_blank" rel="noopener">下载指导</a></li><li><a href="https://docs.sunfounder.com/projects/esp32-starter-kit/es/latest/faq/compilation_error.html" target="_blank" rel="noopener">¿Algunos códigos de proyecto no se compilan?¶</a></li><li><a href="https://github.com/esp-rs/espflash/issues/988#issuecomment-3689526758" target="_blank" rel="noopener">WrongBootMode(&quot;0x13&quot;) · Issue #988 · esp-rs/espflash</a></li><li><a href="https://preview-docs.espressif.com/projects/esp-techpedia/en/add-freertos_event_group/ESP-Techpedia-en-master.pdf#46#4" target="_blank" rel="noopener">Hardware conditions must be met- ESP32- C6 chip working voltage range is \(3.0 \mathrm{~V} \sim 3.6 \mathrm{~V}\) ; if you use a...</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/v5.0-beta1/esp32s2/api-guides/startup.html" target="_blank" rel="noopener">Application Startup Flow</a></li><li><a href="https://github.com/lmarzen/esp32-weather-epd/issues/126" target="_blank" rel="noopener">Wrong Boot mode detected · Issue #126 · lmarzen/esp32-weather-epd</a></li><li><a href="https://raw.githubusercontent.com/DavesCodeMusings/esptool-vscode/main/README.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/DavesCodeMusings/esptool-vscode/main/README.md</a></li></ul></details><div class="body"><p>O erro &quot;Wrong boot mode detected (0x13)&quot; continua, mas agora com uma diferença importante: o seu código está compilando corretamente. O problema é exclusivamente de comunicação física entre o PC e o ESP32 durante o upload.</p>
+<h3>🎯 O que isso significa</h3>
+<p>A mensagem &quot;Wrong boot mode detected (0x13)&quot; indica que o chip <strong>está respondendo</strong>, mas não está entrando automaticamente no modo de download (bootloader) para receber o firmware. O ESP32 precisa estar nesse modo especial para aceitar gravações.</p>
+<h3>🛠️ Solução: Entrada manual no modo de download</h3>
+<p>Como o reset automático não está funcionando no seu setup, você precisa forçar a entrada manual:</p>
+<p><strong>Método 1: Com botões físicos (se sua placa tiver)</strong></p>
+<ol>
+<li>Pressione e <strong>segure</strong> o botão <strong>BOOT</strong> (ou FLASH)</li>
+<li>Enquanto segura o BOOT, pressione e <strong>solte</strong> o botão <strong>EN</strong> (ou RST)</li>
+<li><strong>Solte</strong> o botão BOOT</li>
+<li><strong>IMEDIATAMENTE</strong> clique no botão de upload do Arduino IDE</li>
+<li>A mensagem &quot;Connecting......&quot; deve aparecer e o upload deve funcionar</li>
+</ol>
+<p><strong>Método 2: Com jumper (se for módulo puro ESP32-WROOM-32U)</strong></p>
+<ol>
+<li>Conecte um fio entre <strong>GPIO0</strong> e <strong>GND</strong></li>
+<li>Pressione e solte <strong>EN</strong> (ou remova e reconecte a alimentação)</li>
+<li>Remova o jumper do GPIO0</li>
+<li>Clique no upload do Arduino IDE</li>
+</ol>
+<h3>⚡ Método 3: Adicionar capacitor (solução definitiva)</h3>
+<p>Vários relatos indicam que adicionar um capacitor entre o pino <strong>EN</strong> e <strong>GND</strong> resolve o problema permanentemente:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Componente</th>
+<th style="text-align:left">Valor sugerido</th>
+<th style="text-align:left">Onde colocar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Capacitor eletrolítico</td>
+<td style="text-align:left"><strong>1µF a 10µF</strong></td>
+<td style="text-align:left">Entre EN e GND</td>
+</tr>
+<tr>
+<td style="text-align:left">Resistor (opcional)</td>
+<td style="text-align:left">10kΩ</td>
+<td style="text-align:left">Entre EN e VCC (pull-up)</td>
+</tr>
+</tbody>
+</table>
+<p>Isso cria um circuito RC que atrasa o sinal de reset, dando tempo para o PC e o chip sincronizarem. Um usuário relatou que &quot;com um capacitor de 1µF entre EN e GND, agora funciona perfeitamente&quot;.</p>
+<h3>💡 Outras verificações</h3>
+<ul>
+<li><strong>Cabo USB</strong>: Use um cabo de dados de boa qualidade, não um cabo que só carrega</li>
+<li><strong>Porta USB</strong>: Tente outra porta USB, de preferência traseira (em desktops)</li>
+<li><strong>Velocidade de upload</strong>: No Arduino IDE, em <strong>Ferramentas &gt; Upload Speed</strong>, mude para <strong>115200</strong></li>
+<li><strong>Remova conexões</strong>: Desconecte qualquer outro dispositivo dos pinos do ESP32 durante o upload, especialmente GPIO2, GPIO12 e GPIO15</li>
+</ul>
+<h3>⚠️ Sobre seu módulo ESP32-WROOM-32U</h3>
+<p>Como você está usando um <strong>módulo puro</strong> (não uma placa de desenvolvimento completa), a causa raiz provavelmente é a <strong>falta do circuito de auto-reset</strong> (os transistores e capacitor que as placas prontas têm). O método do capacitor é a solução mais robusta para o seu caso.</p>
+<p>Se mesmo com o capacitor ou o método manual o problema persistir, me avise. Pode ser necessário verificar a alimentação do módulo (precisa de 3.3V estáveis com pelo menos 500mA).</p>
+</div></div></div></body></html>

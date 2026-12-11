@@ -1,0 +1,411 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TFT ST7735S ESP8266</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--user:#e3efff;--bd:#d9dde5;--mut:#6b7385;--code:#f0f2f6;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e4e7ee;--card:#1d222b;--user:#1e3250;--bd:#303744;--mut:#9099ab;--code:#12151a;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px}a{color:var(--acc)}
+.msg{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card);overflow-wrap:anywhere}
+.msg.user{background:var(--user)}.who{font-size:.75rem;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.who time{font-weight:400;margin-left:8px;text-transform:none;letter-spacing:0}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.6em 0}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--code)}
+blockquote{margin:.6em 0;padding:.1em 12px;border-left:4px solid var(--bd);color:var(--mut)}
+details{margin:8px 0;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--mut)}summary{cursor:pointer}
+details ul{padding-left:18px}.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.imgs img{max-width:260px;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
+.att{font-size:.85rem;color:var(--mut);margin:4px 0}.idx li{margin:6px 0}
+</style></head><body><div class="wrap"><p><a href="index.html">← Índice</a></p><h1>TFT ST7735S ESP8266</h1><div class="meta">Criado em 09/09/2026 11:04 · Atualizado em 09/09/2026 22:27 · 12 mensagens</div><div class="msg user"><div class="who">Você<time>09/09/2026 11:07</time></div><div class="imgs"><a href="imagens/1d194634_d4d679ad-8b61-4e6a-9a0e-c2f617358964_photo_2026-09-09_10-47-23.jpg" target="_blank"><img loading="lazy" src="imagens/1d194634_d4d679ad-8b61-4e6a-9a0e-c2f617358964_photo_2026-09-09_10-47-23.jpg" alt="photo_2026-09-09_10-47-23.jpg"></a><a href="imagens/1d194634_cfe42b24-71f8-45d8-b15c-c2ea5d0287f3_photo_2026-09-09_10-47-15.jpg" target="_blank"><img loading="lazy" src="imagens/1d194634_cfe42b24-71f8-45d8-b15c-c2ea5d0287f3_photo_2026-09-09_10-47-15.jpg" alt="photo_2026-09-09_10-47-15.jpg"></a></div><div class="body"><p>Modelo pinagem e conexão com o ESP8266</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>09/09/2026 11:07</time></div><details><summary>🔎 Pesquisa: &quot;ST7735S&quot; pinout ESP8266 wiring, &quot;1.8 128X160 RGB_TFT&quot; ESP8266 connection, ST7735S ESP8266 wiring diagram, ESP8266 ST7735S pin configuration, BLK CS DC RST SDN SCL UDD GND ST7735S</summary><ul><li><a href="https://github.com/mo-krauti/micropython-st7735-esp8266" target="_blank" rel="noopener">GitHub - mo-krauti/micropython-st7735-esp8266: MicroPython driver for ST7735 TFT displays on the esp8266 · GitHub</a></li><li><a href="https://wiki.dfrobot.com/dfr0928/docs/21488" target="_blank" rel="noopener">Explore Arduino-Bitmap Display Code for DFR0928 Fermion ?</a></li><li><a href="https://github.com/luizoti/TFT_eSPI" target="_blank" rel="noopener">GitHub - luizoti/TFT_eSPI: Arduino and PlatformIO IDE compatible TFT library optimised for the Raspberry Pi Pico (RP2040), STM32, ESP8266 and ESP32 that supports different driver chips · GitHub</a></li><li><a href="https://www.eepw.com.cn/circuit/202606/177484.html" target="_blank" rel="noopener">使用运动控制和 LCD 升级我的复古手持游戏机</a></li><li><a href="https://electronics.stackexchange.com/questions/742438/determining-the-connectivity-of-an-st7735s-display?rq=1#1" target="_blank" rel="noopener">Determining the connectivity of an ST7735S display - 184 communities for the curious</a></li><li><a href="https://wenku.csdn.net/doc/74e6z6fyiu#3" target="_blank" rel="noopener">基于ESP8266与ST7735 TFT屏的便携式可充电太空人气象时钟设计与实现 - CSDN文库 - 告别黑屏</a></li><li><a href="https://raw.githubusercontent.com/Moddable-OpenSource/moddable/54d8e94710ed6f8c310f046c4fbc83c967ccd346/documentation/displays/wiring-guide-adafruit-1.8-st7735.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/Moddable-OpenSource/moddable/54d8e94710ed6f8c310f046c4fbc83c967ccd346/documentation/displays/wiring-guide-adafruit-1.8-st7735.md</a></li><li><a href="https://drive.google.com/file/d/1kv_3sWHGYq9R4p6CxaMh63TH72CaevSX/view#1" target="_blank" rel="noopener">GY-291-ADXL345.txt - GY-291-ADXL345.txt</a></li><li><a href="https://explore.market.dev/ecosystems/raspberry-pi/projects/pico_st7735_80x160#1" target="_blank" rel="noopener">pico_st7735_80x160 | Ecosystem Directory | market.dev - pico_st7735_80x160</a></li><li><a href="https://wenku.csdn.net/doc/6eo31jvk44#3" target="_blank" rel="noopener">基于ESP8266与ST7735驱动的便携式可充电1.44英寸TFT太空人天气时钟设计与实现 - CSDN文库 - NodeMCU ESP8266与1.44寸ST7735屏幕实战：从黑屏到炫彩显示的完整指南 当你第一次拿到那块小巧的1.44寸TFT屏幕和NodeMCU ESP8266开发板时，脑海中可能已经浮现出各种酷炫的项目构想——智能家居控制面板、迷你游戏机、实时数...</a></li><li><a href="https://wiki.dfrobot.com/dfr0928/docs/21489" target="_blank" rel="noopener">Fermion 1.8&quot; TFT LCD - Arduino Code for Display Functions ?</a></li><li><a href="https://forums.adafruit.com/viewtopic.php?p=959323&amp;sid=2da68ff939f428075d70919d2ac0ac45#p959323#1" target="_blank" rel="noopener">1.8 inch ST7735 Display Doesn&#x27;t - 1.8 inch ST7735 Display Doesn&#x27;t</a></li><li><a href="https://github.com/lovyan03/LovyanGFX/blob/42998359/src/lgfx/v1_autodetect/LGFX_AutoDetect_ESP8266.hpp#1" target="_blank" rel="noopener">LovyanGFX/src/lgfx/v1_autodetect/LGFX_AutoDetect_ESP8266.hpp at 42998359d8a2eaf188643da7813122c6c3efd2fd · lovyan03/LovyanGFX · GitHub - /*----------------------------------------------------------------------------/</a></li><li><a href="https://arduino.stackexchange.com/questions/95784/how-to-connect-tft-screen-st7735s-to-arduino?rq=1#1" target="_blank" rel="noopener">How to connect TFT screen (ST7735S) to Arduino? - 184 communities for the curious</a></li><li><a href="https://github.com/Bodmer/TFT_eSPI/issues/709#issue-666663119#1" target="_blank" rel="noopener">Could not run ST7735S with ESP8266-12E · Issue #709 · Bodmer/TFT_eSPI - Skip to content</a></li></ul></details><div class="body"><p>Aqui está um guia completo para conectar seu display TFT de 1.8&quot; com driver ST7735S ao ESP8266, incluindo a pinagem e dicas importantes para evitar problemas comuns.</p>
+<h3>Diagrama de Pinagem (ESP8266 NodeMCU)</h3>
+<p>A conexão de 8 pinos do seu display deve ser feita no ESP8266 (usando a referência de pinos D do NodeMCU) da seguinte forma :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Pino do Display</th>
+<th style="text-align:left">Pino no ESP8266 (NodeMCU)</th>
+<th style="text-align:left">GPIO Correspondente</th>
+<th style="text-align:left">Observação Importante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>GND</strong></td>
+<td style="text-align:left"><strong>GND</strong></td>
+<td style="text-align:left">-</td>
+<td style="text-align:left">Conecte ao terra da placa.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>VCC</strong></td>
+<td style="text-align:left"><strong>3.3V</strong></td>
+<td style="text-align:left">-</td>
+<td style="text-align:left"><strong>ATENÇÃO:</strong> Use 3.3V, nunca 5V, ou o display pode danificar .</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SCL</strong></td>
+<td style="text-align:left"><strong>D5</strong></td>
+<td style="text-align:left">GPIO14</td>
+<td style="text-align:left">Pino do Clock SPI.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SDA</strong></td>
+<td style="text-align:left"><strong>D7</strong></td>
+<td style="text-align:left">GPIO13</td>
+<td style="text-align:left">Pino de dados SPI (MOSI).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>RST</strong></td>
+<td style="text-align:left"><strong>D4</strong></td>
+<td style="text-align:left">GPIO2</td>
+<td style="text-align:left">Pino de Reset. Pode ser conectado diretamente ao 3.3V se preferir .</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>DC</strong></td>
+<td style="text-align:left"><strong>D3</strong></td>
+<td style="text-align:left">GPIO0</td>
+<td style="text-align:left">Pino de seleção Comando/Dado.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CS</strong></td>
+<td style="text-align:left"><strong>D8</strong></td>
+<td style="text-align:left">GPIO15</td>
+<td style="text-align:left">Pino de seleção do chip (Chip Select) .</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>BLK</strong></td>
+<td style="text-align:left"><strong>3.3V</strong></td>
+<td style="text-align:left">-</td>
+<td style="text-align:left"><strong>Com resistor:</strong> Conecte ao 3.3V usando um resistor de <strong>100Ω a 220Ω</strong> para limitar a corrente do backlight .</td>
+</tr>
+</tbody>
+</table>
+<h3>⚠️ Pontos de Atenção Cruciais</h3>
+<ul>
+<li><strong>Tensão (VCC):</strong> É o erro mais comum. Este display <strong>não</strong> opera em 5V. Conecte sempre ao pino de 3.3V do ESP8266 .</li>
+<li><strong>Backlight (BLK):</strong> Embora muitos conectem o BLK diretamente ao 3.3V, é uma boa prática usar um resistor em série (100Ω a 220Ω) para proteger o LED de fundo .</li>
+<li><strong>Pino CS (D8 / GPIO15):</strong> Este pino tem uma função especial no ESP8266. Ele precisa estar em nível <strong>LOW</strong> (GND) durante a inicialização do ESP8266 para que o chip boot corretamente. Como o pino CS é ativo em LOW, conectar um resistor de <strong>10kΩ</strong> entre este pino e o VCC (3.3V) é uma solução para garantir que ele fique em HIGH quando não estiver sendo selecionado, evitando problemas de boot .</li>
+</ul>
+<h3>Configuração do Software (TFT_eSPI)</h3>
+<p>A biblioteca <code>TFT_eSPI</code>, de Bodmer, é a mais recomendada por sua performance e facilidade de configuração . Você precisará editar o arquivo <code>User_Setup.h</code> (ou um setup específico) com as seguintes definições:</p>
+<pre><code class="language-cpp">// 1. Defina o driver do seu display
+#define ST7735_DRIVER
+
+// 2. Defina as resoluções
+#define TFT_WIDTH  128
+#define TFT_HEIGHT 160
+
+// 3. Escolha a inicialização correta para o seu display (muito importante!)
+#define ST7735_REDTAB
+// Se não funcionar, tente uma das outras: ST7735_GREENTAB, ST7735_GREENTAB2, ST7735_BLACKTAB, etc.
+
+// 4. Defina os pinos (use as definições GPIO, não os números D)
+#define TFT_CS   PIN_D8   // GPIO15
+#define TFT_DC   PIN_D3   // GPIO0
+#define TFT_RST  PIN_D4   // GPIO2
+
+// 5. Defina os pinos SPI
+#define TFT_MOSI PIN_D7   // GPIO13
+#define TFT_SCLK PIN_D5   // GPIO14
+</code></pre>
+<blockquote>
+<p><strong>Dica:</strong> A definição <code>ST7735_REDTAB</code> é um bom ponto de partida para displays de 1.8&quot;. Se a imagem aparecer com cores ou posição incorretas, você precisará testar as outras opções de <code>TAB</code> no arquivo de configuração .</p>
+</blockquote>
+</div></div><div class="msg user"><div class="who">Você<time>09/09/2026 11:13</time></div><div class="body"><p>código de teste</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>09/09/2026 11:13</time></div><details><summary>🔎 Pesquisa: código de teste ESP8266 ST7735S TFT_eSPI, exemplo TFT_eSPI ESP8266 ST7735, código Arduino ESP8266 display TFT 1.8, ST7735S ESP8266 teste código, TFT_eSPI exemplo ESP8266 ST7735</summary><ul><li><a href="https://github.com/luizoti/TFT_eSPI" target="_blank" rel="noopener">GitHub - luizoti/TFT_eSPI: Arduino and PlatformIO IDE compatible TFT library optimised for the Raspberry Pi Pico (RP2040), STM32, ESP8266 and ESP32 that supports different driver chips · GitHub</a></li><li><a href="https://wiki.dfrobot.com/dfr0928/docs/21486" target="_blank" rel="noopener">Fermion 1.8&quot; TFT LCD Display with MicroSD - Arduino Code ?</a></li><li><a href="https://drive.google.com/file/d/1kv_3sWHGYq9R4p6CxaMh63TH72CaevSX/view#1" target="_blank" rel="noopener">GY-291-ADXL345.txt - GY-291-ADXL345.txt</a></li><li><a href="https://github.com/Bodmer/TFT_eSPI/blob/master/examples/160%20x%20128/TFT_Print_Test/TFT_Print_Test.ino#1" target="_blank" rel="noopener">TFT_eSPI/examples/160 x 128/TFT_Print_Test/TFT_Print_Test.ino at master · Bodmer/TFT_eSPI · GitHub - /*</a></li><li><a href="https://github.com/lmjhe/TFT_eSPI#1" target="_blank" rel="noopener">GitHub - lmjhe/TFT_eSPI: Arduino IDE compatible TFT library for the ESP8266 and ESP32 that supports different SPI driver chips · GitHub - GitHub - lmjhe/TFT_eSPI: Arduino IDE compatible TFT library for the ESP8266 and ESP32 that supports different SPI driver chips ·...</a></li><li><a href="https://wiki.dfrobot.com/dfr0928/docs/21489" target="_blank" rel="noopener">Fermion 1.8&quot; TFT LCD - Arduino Code for Display Functions ?</a></li><li><a href="https://github.com/Bodmer/TFT_eSPI/discussions/2814?sort=top#1" target="_blank" rel="noopener">White Screen with ST7735S and ESP8266 · Bodmer/TFT_eSPI · Discussion #2814 - Skip to content</a></li><li><a href="https://www.eepw.com.cn/circuit/202606/177484.html" target="_blank" rel="noopener">使用运动控制和 LCD 升级我的复古手持游戏机</a></li><li><a href="https://github.com/AnyaChann/System-Info-ESP8266-NodeMCU-with-TFT-SPI-screen#2" target="_blank" rel="noopener">GitHub - AnyaChann/System-Info-ESP8266-NodeMCU-with-TFT-SPI-screen: Real-time PC system monitoring display using ESP8266 NodeMCU and TFT SPI screen with dashboard · GitHub - Clone repository</a></li><li><a href="https://github.com/mo-krauti/micropython-st7735-esp8266" target="_blank" rel="noopener">GitHub - mo-krauti/micropython-st7735-esp8266: MicroPython driver for ST7735 TFT displays on the esp8266 · GitHub</a></li><li><a href="https://github.com/pietrodizinno/TFT_eSPI#1" target="_blank" rel="noopener">GitHub - pietrodizinno/TFT_eSPI: A TFT library for the ESP8266 that supports different SPI driver chips · GitHub - GitHub - pietrodizinno/TFT_eSPI: A TFT library for the ESP8266 that supports different SPI driver chips · GitHub</a></li><li><a href="https://wenku.csdn.net/doc/74e6z6fyiu#3" target="_blank" rel="noopener">基于ESP8266与ST7735 TFT屏的便携式可充电太空人气象时钟设计与实现 - CSDN文库 - 告别黑屏</a></li><li><a href="https://blog.csdn.net/weixin_30015371/article/details/161733584#1" target="_blank" rel="noopener">告别接线混乱！ESP8266驱动1.44寸ST7735屏，TFT_eSPI库的OVERLAP模式实战（附完整代码） - 告别接线混乱！ESP8266驱动1.44寸ST7735屏，TFT_eSPI库的OVERLAP模式实战（附完整代码）</a></li><li><a href="https://github.com/AnyaChann/System-Info-ESP8266-NodeMCU-with-TFT-SPI-screen/blob/main/README.md#1" target="_blank" rel="noopener">System-Info-ESP8266-NodeMCU-with-TFT-SPI-screen/README.md at main · AnyaChann/System-Info-ESP8266-NodeMCU-with-TFT-SPI-screen - Skip to content</a></li><li><a href="https://github.com/nyh-workshop/esp8266-UTFT-ST7735S-Library" target="_blank" rel="noopener">GitHub - nyh-workshop/esp8266-UTFT-ST7735S-Library: Modified UTFT library for 160x80 ST7735S display modules and also for ESP8266</a></li></ul></details><div class="body"><p>Aqui está um código de teste completo para seu display ST7735S com ESP8266, usando a biblioteca <code>TFT_eSPI</code>.</p>
+<h2>🛠️ Configuração da Biblioteca</h2>
+<h3>Instalação</h3>
+<ol>
+<li>No Arduino IDE, vá em <strong>Sketch &gt; Incluir Biblioteca &gt; Gerenciar Bibliotecas...</strong></li>
+<li>Pesquise por <strong>&quot;TFT_eSPI&quot;</strong> de Bodmer e instale-a.</li>
+</ol>
+<h3>Configuração dos Pinos (<code>User_Setup.h</code>)</h3>
+<p>Você <strong>precisa</strong> editar o arquivo de configuração da biblioteca para definir os pinos corretos. Localize o arquivo <code>User_Setup.h</code> dentro da pasta da biblioteca TFT_eSPI (geralmente em <code>Arduino/libraries/TFT_eSPI/</code>).</p>
+<p>Substitua ou descomente as seguintes linhas no arquivo:</p>
+<pre><code class="language-cpp">// 1. Selecione o driver do seu display (muito importante!)
+#define ST7735_DRIVER
+
+// 2. Defina a resolução correta
+#define TFT_WIDTH  128
+#define TFT_HEIGHT 160
+
+// 3. Defina o tipo de inicialização. Comece com REDTAB para 1.8&quot;
+#define ST7735_REDTAB
+// Se as cores ficarem erradas, tente alternativas como:
+// #define ST7735_GREENTAB
+// #define ST7735_BLACKTAB
+
+// 4. Defina os pinos de acordo com a sua conexão (use os números GPIO)
+#define TFT_CS   PIN_D8  // GPIO15
+#define TFT_DC   PIN_D3  // GPIO0
+#define TFT_RST  PIN_D4  // GPIO2
+
+// 5. Defina os pinos SPI
+#define TFT_MOSI PIN_D7  // GPIO13
+#define TFT_SCLK PIN_D5  // GPIO14
+
+// 6. (Opcional, mas recomendado) Ative fontes básicas
+#define LOAD_GLCD
+#define LOAD_FONT2
+#define LOAD_FONT4
+</code></pre>
+<blockquote>
+<p><strong>Importante:</strong> Após editar e salvar o arquivo, reinicie o Arduino IDE para que as alterações tenham efeito.</p>
+</blockquote>
+<hr />
+<h2>💻 Código de Teste</h2>
+<p>Este é um programa simples que testa as funções básicas do display, imprimindo textos e desenhando formas geométricas.</p>
+<pre><code class="language-cpp">#include &lt;TFT_eSPI.h&gt; // Inclui a biblioteca
+#include &lt;SPI.h&gt;
+
+TFT_eSPI tft = TFT_eSPI(); // Cria o objeto do display
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println(&quot;Iniciando teste do TFT...&quot;);
+
+  // Inicializa o display
+  tft.init();
+  // Define a rotação (0 a 3). Ajuste conforme necessário.
+  tft.setRotation(0);
+  
+  // Limpa a tela com a cor preta
+  tft.fillScreen(TFT_BLACK);
+  
+  delay(500); // Pequena pausa
+}
+
+void loop() {
+  // --- Teste de Texto ---
+  tft.fillScreen(TFT_BLACK);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK); // Texto branco, fundo preto
+  tft.setTextSize(2);
+  tft.setCursor(10, 10);
+  tft.println(&quot;Hello!&quot;);
+  
+  tft.setTextColor(TFT_YELLOW);
+  tft.setTextSize(1);
+  tft.setCursor(10, 50);
+  tft.println(&quot;ESP8266 + ST7735S&quot;);
+  
+  tft.setTextColor(TFT_CYAN);
+  tft.setTextSize(1);
+  tft.setCursor(10, 80);
+  tft.println(&quot;Teste Funcionando!&quot;);
+  
+  delay(2000);
+
+  // --- Teste de Formas ---
+  tft.fillScreen(TFT_BLACK);
+  
+  // Desenha um retângulo vermelho
+  tft.drawRect(10, 10, 50, 50, TFT_RED);
+  // Desenha um círculo preenchido azul
+  tft.fillCircle(100, 60, 20, TFT_BLUE);
+  // Desenha uma linha verde
+  tft.drawLine(0, 0, 127, 159, TFT_GREEN);
+
+  delay(2000);
+
+  // --- Teste de Cores (Preenchimento de Tela) ---
+  tft.fillScreen(TFT_RED);
+  delay(500);
+  tft.fillScreen(TFT_GREEN);
+  delay(500);
+  tft.fillScreen(TFT_BLUE);
+  delay(500);
+}
+</code></pre>
+<h3>Como usar o código</h3>
+<ol>
+<li>Copie o código para uma nova sketch no Arduino IDE.</li>
+<li>Selecione a placa <strong>NodeMCU 1.0 (ESP-12E Module)</strong> (ou similar) em <strong>Ferramentas &gt; Placa</strong>.</li>
+<li>Conecte o ESP8266 ao computador e selecione a porta correta em <strong>Ferramentas &gt; Porta</strong>.</li>
+<li>Clique em <strong>Carregar</strong> (Upload).</li>
+</ol>
+<hr />
+<h2>⚠️ Solução de Problemas</h2>
+<p>Se o display não funcionar:</p>
+<ol>
+<li>
+<p><strong>Tela Branca (não inicializa)</strong>: Isso é comum no ESP8266. Verifique:</p>
+<ul>
+<li>A conexão do pino <code>CS</code> (D8/GPIO15). Ele <strong>deve</strong> ter um resistor de <strong>10kΩ</strong> para <code>3.3V</code> (pull-up) para garantir a inicialização correta do ESP8266.</li>
+<li>Seu arquivo <code>User_Setup.h</code>. Reconfirme que todas as definições de pino e <code>#define ST7735_DRIVER</code> estão corretas e salvas.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cores Incorretas ou Invertidas</strong>: Isso geralmente é devido à configuração <code>#define ST7735_REDTAB</code>. Tente alternar para <code>#define ST7735_GREENTAB</code> ou <code>#define ST7735_BLACKTAB</code> no <code>User_Setup.h</code> e recompile.</p>
+</li>
+<li>
+<p><strong>Nada aparece, mas o backlight acende</strong>: Pode ser um problema de alimentação. Certifique-se de que o pino <code>VCC</code> do display está conectado a <strong>3.3V</strong> e <strong>NÃO a 5V</strong>.</p>
+</li>
+<li>
+<p><strong>Erro de Compilação</strong>: Confirme se a biblioteca <code>TFT_eSPI</code> está instalada corretamente e se você reiniciou o Arduino IDE após modificar o <code>User_Setup.h</code>.</p>
+</li>
+</ol>
+</div></div><div class="msg user"><div class="who">Você<time>09/09/2026 22:22</time></div><div class="body"><p>A placa esp não tem somente um pino 3.3V?</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>09/09/2026 22:22</time></div><details><summary>Raciocínio (8s)</summary><p>We need answer in Portuguese. User asks: &quot;A placa esp não tem somente um pino 3.3V?&quot; They refer previous: connect VCC, BLK, maybe pull-up to 3.3V. ESP8266 NodeMCU has only one 3.3V pin? Need clarify: NodeMCU ESP8266 typically has one 3.3V output pin? Actually NodeMCU v3 has 3V3 pin, maybe one? Some boards have 3V3 and maybe another? ESP8266 board usually one 3.3V pin. But you can use breadboard power rail to distribute. Need mention current limits: NodeMCU 3.3V regulator can supply limited current, display backlight can draw ~20-40mA, ESP itself. May be okay but if many peripherals, use external 3.3V regulator. Also can connect multiple wires to same 3.3V pin using breadboard. Need warn: Do not connect 5V. If only one 3.3V pin, use breadboard rail: connect that pin to positive rail, then connect VCC, BLK resistor, pull-up resistor to that rail. Also GND common. For pull-up on CS: resistor 10k from CS to 3.3V. Backlight BLK with resistor to 3.3V. VCC to 3.3V. So all to same 3.3V rail. If current insufficient, use external 3.3V power supply (e.g., AMS1117) with common GND. Also note: ESP8266 GPIO are 3.3V, so logic levels fine.</p>
+<p>We should answer directly and maybe give diagram. Also mention that some NodeMCU boards have two 3.3V pins? Let's check: NodeMCU v2 has 3V3 pin on one side, maybe also on other? Actually NodeMCU v3 has 3V3 pin near RST? It has one 3V3 pin. Some ESP8266 dev boards like Wemos D1 mini have 3V3 pin and 5V pin, one 3.3V. So yes typically one. But you can split.</p>
+<p>Need maybe mention: Se estiver usando o pino 3.3V do ESP para alimentar o display e o backlight, a corrente pode ser suficiente? TFT ST7735 typical logic current few mA, backlight ~20mA. ESP8266 peak ~300mA. The onboard regulator on NodeMCU can provide maybe 500mA? But USB 5V to 3.3V LDO, may overheat. So if display backlight draws 20-40mA, total may be okay but borderline. Better use external 3.3V regulator if unstable. Could also power VCC from 3.3V and BLK via resistor to 3.3V. Or if only one 3.3V pin, use breadboard.</p>
+<p>We should craft concise answer. Include steps:</p>
+<ol>
+<li>Sim, geralmente só tem um pino 3.3V.</li>
+<li>Use protoboard: ligue o pino 3.3V do ESP na linha positiva da protoboard. Todos os pontos da linha ficam conectados.</li>
+<li>Conecte a essa linha: VCC do display, BLK (com resistor 100-220Ω), e resistor de pull-up 10k do CS.</li>
+<li>GND comum: pino GND do ESP na linha negativa, e GND do display nela.</li>
+<li>Se a tela reiniciar/instável, use fonte externa 3.3V (AMS1117) com GND comum, pois o regulador do ESP pode não aguentar.</li>
+</ol>
+<p>Also mention: Não use 5V no VCC/BLK. Some displays have level shifter? But no.</p>
+<p>Could also mention: Se seu display tem pinos BLK e VCC, pode ligar ambos no 3.3V, mas BLK com resistor. Se o backlight for forte, resistor maior.</p>
+<p>We can include a simple ASCII diagram. But final answer should be in Portuguese. Desired oververbosity 5: moderate. We can answer directly.</p>
+<p>Let's draft:</p>
+<p>&quot;Sim, na maioria das placas ESP8266 (NodeMCU, Wemos D1 mini) há apenas um pino 3.3V de saída. Mas isso não é problema: você distribui usando protoboard.&quot;</p>
+<p>Then explain.</p>
+<p>Also clarify: &quot;O pino 3.3V é uma saída do regulador da placa. Ele pode alimentar vários componentes em paralelo, desde que a soma das correntes não ultrapasse o limite. O display ST7735 consome pouco na lógica, mas o backlight pode puxar 20–40mA. O ESP8266 pode puxar picos de 300mA. Se você notar tela apagando, reiniciando, aquecimento, use fonte externa 3.3V.&quot;</p>
+<p>Then connection:</p>
+<ul>
+<li>Pino 3.3V -&gt; trilha positiva da protoboard.</li>
+<li>VCC do display -&gt; trilha positiva.</li>
+<li>BLK -&gt; resistor 100Ω a 220Ω -&gt; trilha positiva.</li>
+<li>CS -&gt; resistor 10kΩ -&gt; trilha positiva (pull-up).</li>
+<li>GND do ESP -&gt; trilha negativa -&gt; GND do display.</li>
+</ul>
+<p>Maybe mention &quot;Se seu display tiver pinos LED/BLK, pode ligar direto ao 3.3V? Alguns módulos já têm resistor interno. Mas para segurança use resistor.&quot;</p>
+<p>Also mention &quot;Não ligue VCC no 5V.&quot;</p>
+<p>Then final: &quot;Resumindo: use o único pino 3.3V como referência e distribua na protoboard. Se precisar de mais corrente, fonte externa 3.3V.&quot;</p>
+<p>That should satisfy.</p>
+<p>Check if any nuance: Pull-up on CS is to 3.3V. If only one 3.3V pin, you can use the same rail. But if using external 3.3V, pull-up to that 3.3V. Good.</p>
+<p>Maybe mention &quot;Você não precisa de vários pinos 3.3V; precisa de um ponto comum.&quot; Good.</p>
+<p>Let's produce final in Portuguese.</p>
+</details><div class="body"><p>Sim, na maioria das placas ESP8266 (NodeMCU, Wemos D1 mini, etc.) existe <strong>apenas um pino 3.3V</strong> de saída. Mas isso não é problema: você pode distribuir esse único 3.3V para vários pontos usando uma <strong>protoboard</strong>.</p>
+<h2>Como fazer</h2>
+<ol>
+<li>Ligue o pino <strong>3.3V</strong> do ESP8266 na <strong>trilha positiva</strong> da protoboard.</li>
+<li>Todos os furos dessa trilha ficam interligados, então você pode conectar vários componentes nela.</li>
+<li>Ligue nessa mesma trilha positiva:
+<ul>
+<li><strong>VCC</strong> do display</li>
+<li><strong>BLK</strong> do display, passando por um resistor de <strong>100Ω a 220Ω</strong></li>
+<li>Um resistor de <strong>10kΩ</strong> do pino <strong>CS</strong> até o 3.3V (pull-up)</li>
+</ul>
+</li>
+<li>Ligue o <strong>GND</strong> do ESP8266 na <strong>trilha negativa</strong> da protoboard e conecte o <strong>GND</strong> do display nela.</li>
+</ol>
+<p>Resumindo: você não precisa de vários pinos 3.3V, só de um ponto comum. A protoboard faz essa distribuição.</p>
+<h2>Atenção à corrente</h2>
+<p>O pino 3.3V do ESP8266 vem do regulador da placa. Ele aguenta alimentar o display, mas o <strong>backlight</strong> pode consumir 20–40mA e o ESP8266 tem picos de até 300mA. Se a tela começar a apagar, reiniciar ou a placa esquentar, use uma <strong>fonte externa de 3.3V</strong> (ex.: módulo AMS1117) com o <strong>GND comum</strong> ao ESP8266.</p>
+<p>Nunca ligue o <strong>VCC</strong> ou <strong>BLK</strong> direto no <strong>5V</strong>, pois pode queimar o display.</p>
+</div></div><div class="msg user"><div class="who">Você<time>09/09/2026 22:23</time></div><div class="body"><p>resposta em pt-br por favor</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>09/09/2026 22:23</time></div><details><summary>Raciocínio (5s)</summary><p>We need answer in pt-BR. User asked &quot;A placa esp não tem somente um pino 3.3V?&quot; We answered in Portuguese? Actually previous assistant answer was in Portuguese. User says &quot;resposta em pt-br por favor&quot;. Maybe they want response in pt-BR. We should respond in Brazilian Portuguese, reiterating. Need likely clarify: Yes, many ESP8266 boards have only one 3.3V pin. But can use protoboard to distribute. Also mention if only one 3.3V pin, how to connect multiple things. Also note some boards have 3V3 and maybe VCC? But typically one. Also can use a breadboard power rail. If needing more current, external regulator. Need keep concise. We already answered in pt-BR? The previous answer was in Portuguese. But user says &quot;resposta em pt-br por favor&quot; maybe because the assistant's answer was in Portuguese? Actually it was in Portuguese. Maybe they want entire response in pt-BR? It already was. But we can just provide a clear, direct answer in pt-BR. Also maybe correct: &quot;A placa ESP não tem somente um pino 3.3V?&quot; Yes, normalmente tem apenas um pino 3.3V. Mas você pode usar a protoboard para distribuir. Also, some boards have 3V3 and sometimes VCC? No, VCC is usually 5V or 3.3V depending. NodeMCU has 3V3 pin, and VIN, VV, etc. Wemos D1 mini has 3V3 pin and 5V pin. So only one 3.3V. So answer: Sim, geralmente apenas um. Como conectar múltiplos: use trilha da protoboard. Cuidado com corrente. Se precisar, use fonte externa 3.3V. Também pode soldar vários fios no mesmo pino, mas protoboard é melhor. Se for display, VCC e BLK podem ir no mesmo 3.3V, com resistor no BLK. O pull-up de CS (10k) também pode ir no 3.3V. Tudo isso compartilha o mesmo pino 3.3V via protoboard.</p>
+<p>We should answer in pt-BR. Maybe mention &quot;Não, ele não tem vários pinos 3.3V, mas você não precisa de vários.&quot; Also clarify: &quot;O pino 3.3V é uma saída do regulador da placa. Todos os componentes que precisam de 3.3V podem ser ligados nesse mesmo ponto, desde que a corrente total não ultrapasse o limite do regulador.&quot; Then give practical steps.</p>
+<p>Also maybe mention: &quot;Se sua placa tiver apenas um pino 3.3V, você pode usar um 'barramento' na protoboard: um fio do 3.3V para a linha positiva, e dali puxa para VCC, BLK (com resistor) e pull-up do CS.&quot; That's enough.</p>
+<p>We should also mention: &quot;Se a placa não tiver pino 3.3V? Todas têm, geralmente. Se for ESP-01, tem 3.3V, mas é mais limitado.&quot; But user likely has NodeMCU.</p>
+<p>We need final answer in pt-BR. Keep helpful. Maybe ask if they want diagram? But just answer. Also note &quot;Não ligue o display em 5V&quot;. Good.</p>
+<p>We can structure:</p>
+<ul>
+<li>Sim, normalmente só um pino 3.3V.</li>
+<li>Como alimentar vários módulos: use protoboard, trilha positiva.</li>
+<li>Passo a passo.</li>
+<li>Cuidado com corrente.</li>
+<li>Se precisar, fonte externa 3.3V com GND comum.</li>
+<li>Resumo.</li>
+</ul>
+<p>Let's write.</p>
+</details><div class="body"><p>Sim, a maioria das placas ESP8266 (NodeMCU, Wemos D1 mini, etc.) tem <strong>apenas um pino 3.3V</strong>. Mas isso não impede de ligar o display e outros componentes, porque você pode distribuir esse 3.3V usando uma <strong>protoboard</strong>.</p>
+<h2>Como fazer na prática</h2>
+<ol>
+<li>Ligue o pino <strong>3.3V</strong> do ESP8266 na <strong>linha positiva</strong> da protoboard.</li>
+<li>Todos os furos dessa linha ficam interligados. Então você pode puxar 3.3V dali para:
+<ul>
+<li><strong>VCC</strong> do display</li>
+<li><strong>BLK</strong> do display (com um resistor de <strong>100Ω a 220Ω</strong> em série)</li>
+<li><strong>Pull-up de 10kΩ</strong> no pino <strong>CS</strong> (D8/GPIO15), se necessário</li>
+</ul>
+</li>
+<li>Ligue o <strong>GND</strong> do ESP8266 na <strong>linha negativa</strong> da protoboard e conecte o <strong>GND</strong> do display nela.</li>
+</ol>
+<p>Assim, um único pino 3.3V alimenta vários pontos.</p>
+<h2>Atenção à corrente</h2>
+<p>O pino 3.3V vem do regulador da placa. Ele aguenta o display, mas o <strong>backlight</strong> consome corrente e o ESP8266 tem picos altos. Se a tela apagar, a placa reiniciar ou esquentar, use uma <strong>fonte externa de 3.3V</strong> (ex.: módulo AMS1117) e ligue o <strong>GND comum</strong> entre a fonte e o ESP8266.</p>
+<p><strong>Nunca</strong> ligue o <strong>VCC</strong> ou o <strong>BLK</strong> direto no <strong>5V</strong>, pois pode queimar o display.</p>
+<p>Resumindo: não precisa de vários pinos 3.3V. Um pino + protoboard resolve, desde que a corrente total seja suficiente.</p>
+</div></div><div class="msg user"><div class="who">Você<time>09/09/2026 22:25</time></div><div class="body"><p>nesse caso estou fazendo a conexão direto no esp se uso de protoboard</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>09/09/2026 22:25</time></div><details><summary>Raciocínio (7s)</summary><p>We need answer in Portuguese. User says: &quot;nesse caso estou fazendo a conexão direto no esp se uso de protoboard&quot; likely means &quot;nesse caso estou fazendo a conexão direto no esp sem uso de protoboard&quot; (typo: se = sem). So they are connecting directly to ESP without protoboard. Need explain how to connect multiple 3.3V and GND pins? ESP8266 NodeMCU has one 3.3V pin and multiple GND pins. Direct wiring: you can solder multiple wires to the same 3.3V pin, or use a Y-split, or use the 3.3V pin and maybe other pins? But there is only one 3.3V output. GND has several pins, so that's fine. For 3.3V, you can:</p>
+<ul>
+<li>Solder multiple wires to the single 3.3V pin (not ideal but possible).</li>
+<li>Use a small wire splice / twist and solder.</li>
+<li>Use a breadboard just for power distribution (even if you don't want protoboard for signals, you can use a mini breadboard or a terminal block).</li>
+<li>Or power the display VCC from the 3.3V pin, and BLK from another 3.3V source? But there's only one. Could use a resistor from 3.3V to BLK, but still need to tap 3.3V.</li>
+<li>Alternatively, power the display from an external 3.3V regulator, and only connect signal wires to ESP. That avoids drawing from ESP's 3.3V.</li>
+<li>Could also use a 5V to 3.3V level shifter? No.</li>
+</ul>
+<p>We need address: direct connection without protoboard. Explain that you can solder multiple wires to the same pin, or use a small &quot;power distribution&quot; like a wire nut, or a piece of perfboard. Also mention that the ESP8266 has multiple GND pins, so use one for display GND and another for other things. For 3.3V, you might need to split. Also note: if using NodeMCU, there is only one 3.3V pin, but you can use the 3.3V pin from the module's voltage regulator? No, just one pin.</p>
+<p>Also, they might be asking: &quot;nesse caso estou fazendo a conexão direto no esp se uso de protoboard&quot; -&gt; &quot;nesse caso estou fazendo a conexão direto no esp sem uso de protoboard&quot;. So answer: sem protoboard, como conectar VCC e BLK ao único pino 3.3V? You can solder multiple wires to that pin, or use a small piece of wire to daisy chain: connect VCC to 3.3V, then from VCC of display to BLK through resistor? But BLK needs 3.3V too. You could connect VCC and BLK together at the display, then run a single wire to the ESP 3.3V. That's the simplest: no need to split at the ESP pin. Just connect VCC and BLK (with resistor) together at the display side, and then one wire goes to the ESP 3.3V. That way only one wire goes to the 3.3V pin. Similarly, GND: connect display GND to one of the ESP GND pins. So you don't need multiple 3.3V pins. Just tie VCC and BLK together locally (with resistor in series for BLK) and run one wire to 3.3V. That's the key insight.</p>
+<p>So answer: Sim, sem protoboard, você pode simplesmente interligar VCC e BLK (com resistor) no próprio display e levar um único fio até o pino 3.3V do ESP. Para o GND, use qualquer pino GND do ESP. Assim, só precisa de um ponto de 3.3V. Também pode soldar vários fios no mesmo pino, mas é mais trabalhoso. Se precisar de mais pontos, use um pequeno pedaço de placa de circuito impresso ou um terminal. E cuidado com corrente.</p>
+<p>We should also mention: if you need pull-up resistor on CS (10k to 3.3V), you can connect that resistor between CS and the same 3.3V wire (or at the display side). So the 3.3V node can be shared by VCC, BLK (via resistor), and pull-up. So you can create a &quot;node&quot; 3.3V by twisting wires and soldering.</p>
+<p>Also, if using direct connection, ensure good solder joints, isolate with heat shrink.</p>
+<p>We need answer in pt-br. Keep concise but helpful.</p>
+<p>Structure:</p>
+<ul>
+<li>Entendi: conexão direta no ESP, sem protoboard.</li>
+<li>Não precisa de vários pinos 3.3V. Você pode criar um &quot;nó&quot; de 3.3V no lado do display: conecte VCC e BLK (com resistor) juntos, e leve um único fio ao pino 3.3V do ESP.</li>
+<li>Se precisar de pull-up no CS, ligue o resistor entre CS e esse mesmo nó de 3.3V.</li>
+<li>GND: use qualquer pino GND do ESP; se precisar de mais, tem vários na placa.</li>
+<li>Alternativa: soldar múltiplos fios no mesmo pino 3.3V (com cuidado) ou usar um pequeno terminal/barra.</li>
+<li>Atenção à corrente: se a tela reiniciar, use fonte externa 3.3V com GND comum.</li>
+<li>Nunca 5V.</li>
+</ul>
+<p>That should answer.</p>
+</details><div class="body"><p>Entendi: você está ligando <strong>direto no ESP8266, sem protoboard</strong>. Nesse caso, não tem problema ter só um pino 3.3V. Você não precisa de vários pinos 3.3V — basta criar um <strong>nó comum de 3.3V</strong> no lado do display.</p>
+<h2>Como fazer sem protoboard</h2>
+<ol>
+<li>
+<p><strong>Junte os pontos que precisam de 3.3V no próprio display:</strong></p>
+<ul>
+<li><strong>VCC</strong> do display</li>
+<li><strong>BLK</strong> do display (com um resistor de <strong>100Ω a 220Ω</strong> em série)</li>
+<li>Se for usar o <strong>pull-up de 10kΩ no CS</strong>, a outra ponta do resistor também vai nesse nó de 3.3V.</li>
+</ul>
+</li>
+<li>
+<p><strong>Leve um único fio</strong> desse nó até o pino <strong>3.3V</strong> do ESP8266.</p>
+</li>
+<li>
+<p><strong>GND:</strong> use qualquer pino <strong>GND</strong> do ESP8266. A placa normalmente tem vários pinos GND, então é tranquilo.</p>
+</li>
+<li>
+<p><strong>Sinais:</strong> SCL, SDA, RST, DC, CS vão direto para os GPIOs correspondentes.</p>
+</li>
+</ol>
+<p>Ou seja: você solda os fios de VCC e BLK (com resistor) juntos, e um só fio vai para o 3.3V do ESP. O GND do display vai para um dos GNDs do ESP.</p>
+<h2>Alternativa</h2>
+<p>Se preferir, pode soldar <strong>vários fios no mesmo pino 3.3V</strong> do ESP. Funciona, mas é mais trabalhoso e o risco de mau contato é maior. O ideal é fazer o nó no lado do display e puxar um fio só.</p>
+<h2>Atenção</h2>
+<ul>
+<li><strong>Nunca ligue VCC ou BLK no 5V.</strong></li>
+<li>Se a tela apagar, reiniciar ou a placa esquentar, a corrente do regulador do ESP pode não ser suficiente. Nesse caso, use uma <strong>fonte externa de 3.3V</strong> (ex.: AMS1117) e ligue o <strong>GND comum</strong> entre a fonte e o ESP.</li>
+<li>Isole as soldas com termorretrátil para evitar curto.</li>
+</ul>
+<p>Resumindo: sem protoboard, faça um nó de 3.3V no display e leve um fio só para o pino 3.3V do ESP. O GND vai em qualquer GND da placa.</p>
+</div></div><div class="msg user"><div class="who">Você<time>09/09/2026 22:27</time></div><div class="body"><p>então o BLK vai em qual pino?</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>09/09/2026 22:27</time></div><details><summary>Raciocínio (3s)</summary><p>We need answer in pt-br. User asks: &quot;então o BLK vai em qual pino?&quot; Context: direct connection no protoboard, ESP8266. We previously said BLK goes to 3.3V with resistor. They ask which pin. So answer: BLK não vai em pino de GPIO, vai no mesmo nó de 3.3V (VCC) através de resistor. Se quiser controlar liga/desliga do backlight, pode ligar em um GPIO, mas aí precisa garantir que o GPIO suporta corrente? Melhor não, porque GPIO fornece 3.3V mas corrente limitada (12mA típico). O backlight pode consumir 20-40mA, então não é recomendado ligar direto em GPIO. Se for usar transistor, aí sim. Mas ele quer saber pino. Explicar: BLK (backlight) não é sinal de dados, é alimentação do LED de fundo. Então vai no 3.3V, com resistor. Se usar GPIO para controle, use transistor. Mas para teste simples, ligue no 3.3V. Então responder claramente.</p>
+<p>Vou responder: BLK vai no mesmo ponto de 3.3V que alimenta o VCC, passando por resistor de 100-220Ω. Não vai em pino de dados. Se quiser controlar por software, precisa de transistor (ex: 2N2222) e um GPIO, com resistor de base. Mas para começar, ligue direto no 3.3V com resistor. O pino 3.3V do ESP é o mesmo que alimenta o VCC. Então BLK e VCC compartilham o 3.3V. Cuidado com corrente. Se não tiver resistor, pode ligar direto? Alguns módulos já têm resistor interno. Mas é mais seguro usar resistor. Se não tiver, teste rápido, mas risco. Melhor usar resistor.</p>
+<p>Resposta concisa e clara.</p>
+</details><div class="body"><p>O <strong>BLK</strong> não vai em um pino de dados (GPIO). Ele é a alimentação do <strong>backlight</strong> (luz de fundo) do display. Então ele vai no <strong>mesmo ponto de 3.3V</strong> que alimenta o <strong>VCC</strong> do display, passando por um <strong>resistor de 100Ω a 220Ω</strong> em série.</p>
+<h2>Resumindo a ligação</h2>
+<ul>
+<li><strong>VCC</strong> → 3.3V do ESP8266</li>
+<li><strong>BLK</strong> → 3.3V do ESP8266 (com resistor de 100Ω a 220Ω)</li>
+<li><strong>GND</strong> → GND do ESP8266</li>
+</ul>
+<p>Ou seja, <strong>VCC e BLK compartilham o mesmo pino 3.3V</strong> do ESP. Você faz um nó: junta o fio do VCC e o fio do BLK (com o resistor) e liga os dois no pino 3.3V.</p>
+<h2>Se quiser controlar o backlight por software</h2>
+<p>Aí o BLK não vai direto no 3.3V. Você usa um <strong>transistor</strong> (ex.: 2N2222 ou BC548) como chave:</p>
+<ul>
+<li>BLK → coletor do transistor</li>
+<li>Emissor do transistor → GND</li>
+<li>Base do transistor → GPIO do ESP (com resistor de 1kΩ)</li>
+<li>3.3V → BLK através do resistor (ou o transistor controla o GND)</li>
+</ul>
+<p>Isso permite ligar/desligar a luz de fundo pelo código. Mas para teste inicial, ligue direto no 3.3V com resistor.</p>
+<p><strong>Importante:</strong> nunca ligue o BLK no 5V.</p>
+</div></div></div></body></html>

@@ -1,0 +1,262 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Configurar Wemos D1 Mini</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--user:#e3efff;--bd:#d9dde5;--mut:#6b7385;--code:#f0f2f6;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e4e7ee;--card:#1d222b;--user:#1e3250;--bd:#303744;--mut:#9099ab;--code:#12151a;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px}a{color:var(--acc)}
+.msg{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card);overflow-wrap:anywhere}
+.msg.user{background:var(--user)}.who{font-size:.75rem;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.who time{font-weight:400;margin-left:8px;text-transform:none;letter-spacing:0}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.6em 0}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--code)}
+blockquote{margin:.6em 0;padding:.1em 12px;border-left:4px solid var(--bd);color:var(--mut)}
+details{margin:8px 0;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--mut)}summary{cursor:pointer}
+details ul{padding-left:18px}.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.imgs img{max-width:260px;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
+.att{font-size:.85rem;color:var(--mut);margin:4px 0}.idx li{margin:6px 0}
+</style></head><body><div class="wrap"><p><a href="index.html">← Índice</a></p><h1>Configurar Wemos D1 Mini</h1><div class="meta">Criado em 24/08/2026 11:56 · Atualizado em 24/08/2026 12:14 · 6 mensagens</div><div class="msg user"><div class="who">Você<time>24/08/2026 12:02</time></div><div class="body"><p>configuração do Arduino IDE no Windows ele já esta instalado só preciso das configurações correlatas para o upload dos códigos na placa de desenvolvimento Wemos D1 Mini (baseada no microcontrolador ESP8266 / ESP-12F).
+Especificações Principais</p>
+<ul>
+<li>Microcontrolador: ESP8266EX (módulo ESP-12F / ESP-12E)</li>
+<li>Arquitetura: Tensilica 32-bit LX106 (80 MHz ou 160 MHz)</li>
+<li>Memória Flash: 4 MB</li>
+<li>Conectividade: Wi-Fi 802.11 b/g/n (2.4 GHz)</li>
+<li>Tensão de Operação: 3.3V (possui regulador interno para receber 5V via Micro-USB ou pino 5V)</li>
+<li>Interface de Gravação/Comunicação: Conector Micro-USB com conversor USB-Serial dedicado (geralmente CH340G ou CP2104)
+Pinagem e Recursos</li>
+<li>Pinos Digitais (GPIO): 11 pinos de E/S digitais (todos com suporte a interrupção, PWM, I2C e One-Wire, exceto o D0)</li>
+<li>Entrada Analógica (ADC): 1 pino (A0), suportando até 3.2V</li>
+<li>Botão Reset: Localizado ao lado do conector Micro-USB</li>
+<li>Compatibilidade: Programável via Arduino IDE, MicroPython, NodeMCU (Lua) e Home Assistant (ESPHome)</li>
+</ul>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>24/08/2026 12:02</time></div><details><summary>🔎 Pesquisa: Arduino IDE Wemos D1 Mini ESP8266 board manager URL, Wemos D1 Mini ESP8266 Arduino IDE settings upload speed, Wemos D1 Mini CH340 driver Windows installation, Wemos D1 Mini ESP8266 board &quot;Tools&quot; menu configuration, ESP8266 Wemos D1 Mini &quot;Additional Boards Manager URLs&quot;</summary><ul><li><a href="https://github.com/DIY-Sensors/Connect-Arduino-IDE-to-WiFi-and-MQTT-using-ESP8266#1" target="_blank" rel="noopener">GitHub - DIY-Sensors/Connect-Arduino-IDE-to-WiFi-and-MQTT-using-ESP8266 · GitHub - GitHub - DIY-Sensors/Connect-Arduino-IDE-to-WiFi-and-MQTT-using-ESP8266 · GitHub</a></li><li><a href="https://github.com/leoclee/7-segment-clock#1" target="_blank" rel="noopener">GitHub - leoclee/7-segment-clock · GitHub - GitHub - leoclee/7-segment-clock · GitHub</a></li><li><a href="https://raw.githubusercontent.com/mickley/EMU/master/Documentation/Computer%20setup.md#1" target="_blank" rel="noopener">Setting Up Your Computer to Work with EMUs</a></li><li><a href="https://github.com/JTurpin/wifi-clock#1" target="_blank" rel="noopener">GitHub - JTurpin/wifi-clock: Wifi-Clock · GitHub - GitHub - JTurpin/wifi-clock: Wifi-Clock · GitHub</a></li><li><a href="https://github.com/MarkJB/wemos-d1-mini-esp8266-mqtt-sht30-temp-sensor" target="_blank" rel="noopener">GitHub - MarkJB/wemos-d1-mini-esp8266-mqtt-sht30-temp-sensor: Arduino firmware for the Wemos D1 Mini (ESP8266) and the SHT30 temperature and humidity sensor shield · GitHub</a></li><li><a href="https://github.com/kiranshashiny/Wemos-D1-mini-Blink-LED#1" target="_blank" rel="noopener">GitHub - kiranshashiny/Wemos-D1-mini-Blink-LED: This is my first blog on WEMOS D1 mini, and what were the various parameters like board manager etc are listed here. · GitHub - GitHub - kiranshashiny/Wemos-D1-mini-Blink-LED: This is my first blog on WEMOS D1 mini, and what were the various parameters lik...</a></li><li><a href="https://www.manualslib.com/answers/4405200/software-drivers-for-the-wemos-d1-mini-guide.html#verifying-driver-installation#1" target="_blank" rel="noopener">Software Drivers for the Wemos D1 mini Guide - Software Drivers for the Wemos D1 mini Guide</a></li><li><a href="https://forum.arduino.cc/t/d1-mini-pro-flashing-successful-console-but-not-working/1420845/7#1" target="_blank" rel="noopener">D1 mini pro - Flashing successful (console) but not working - Other Hardware / 3rd Party Boards - Arduino Forum - 由 timog 于 2025 年 12月 21 日 发布</a></li><li><a href="https://dl.platformio.org/t/how-to-use-az-delivery-d1-mini-esp8266mod-12-f-board-with-platformio/38117" target="_blank" rel="noopener">How to use AZ-Delivery D1 mini ESP8266MOD 12-F Board with Platformio - General Discussion - PlatformIO Community</a></li><li><a href="https://raw.githubusercontent.com/ThingPulse/esp8266-oled-ssd1306/master/platformio.ini" target="_blank" rel="noopener">https://raw.githubusercontent.com/ThingPulse/esp8266-oled-ssd1306/master/platformio.ini</a></li><li><a href="https://raw.githubusercontent.com/bechynsky/Micropython/fd1e480d91743514cd5d1d1489638969c3f1741b/README.md#1" target="_blank" rel="noopener">Micropython Tutorial for Wemos D1 Mini</a></li><li><a href="https://arduino-esp8266.readthedocs.io/en/3.1.0/faq/a04-board-generic-is-unknown.html" target="_blank" rel="noopener">How to resolve “Board generic (platform esp8266, package esp8266) is unknown” error?¶</a></li><li><a href="https://maker.tn.edu.tw/modules/tad_book3/page.php?tbsn=9&amp;tbdsn=85" target="_blank" rel="noopener">D1 mini 測試</a></li><li><a href="https://www.manualslib.com/answers/4405213/how-to-fix-wemos-d1-mini-flashing-new-code-errors.html#frequently-asked-questions#1" target="_blank" rel="noopener">How to Fix Wemos D1 mini Flashing New Code Errors - How to Fix Wemos D1 mini Flashing New Code Errors</a></li><li><a href="https://www.manualslib.com/answers/4405199/how-to-install-wemos-d1-mini-usb-drivers.html#download-manual#1" target="_blank" rel="noopener">How to Install Wemos D1 mini USB Drivers - How to Install Wemos D1 mini USB Drivers</a></li></ul></details><div class="body"><p>Para configurar a Arduino IDE e programar a Wemos D1 Mini, é necessário adicionar o suporte à placa e instalar o driver USB. Siga o passo a passo abaixo, que é baseado nas informações das buscas.</p>
+<h3>1. Instalar o Driver USB (CH340/CH341)</h3>
+<p>A comunicação entre o computador e a placa é feita através do chip <strong>CH340G</strong> (ou CH341) presente na Wemos D1 Mini . Sem este driver, a porta COM não será reconhecida.</p>
+<ul>
+<li>Conecte a Wemos D1 Mini ao computador via cabo Micro-USB <strong>com capacidade de dados</strong> (cabos de carregamento podem não funcionar) .</li>
+<li>Verifique se o Windows detectou o dispositivo. Se aparecer como &quot;Dispositivo Desconhecido&quot;, instale o driver . O driver para o CH340 pode ser encontrado nos sites dos fabricantes. Após a instalação, a placa aparecerá como uma porta COM (ex: <code>COM7</code>) no Gerenciador de Dispositivos .</li>
+</ul>
+<h3>2. Adicionar o Suporte à Placa ESP8266</h3>
+<p>A Wemos D1 Mini é baseada no microcontrolador ESP8266 e precisa ser adicionada à Arduino IDE.</p>
+<ol>
+<li>Abra a Arduino IDE e vá em <strong>Arquivo (File) &gt; Preferências (Preferences)</strong> .</li>
+<li>No campo &quot;<strong>URLs Adicionais para Gerenciadores de Placas (Additional Boards Manager URLs)</strong>&quot;, adicione a seguinte URL :<pre><code>http://arduino.esp8266.com/stable/package_esp8266com_index.json
+</code></pre>
+</li>
+<li>Clique em &quot;OK&quot; para salvar.</li>
+<li>Vá em <strong>Ferramentas (Tools) &gt; Placa (Board) &gt; Gerenciador de Placas (Boards Manager)</strong> .</li>
+<li>Na barra de pesquisa, digite <strong>ESP8266</strong>.</li>
+<li>Localize o pacote &quot;<strong>esp8266 by ESP8266 Community</strong>&quot; e clique em &quot;Instalar&quot; .</li>
+</ol>
+<h3>3. Configurar a Placa e a Porta no Arduino IDE</h3>
+<p>Com o suporte instalado, você pode configurar os parâmetros corretos para a Wemos D1 Mini.</p>
+<ol>
+<li>Vá em <strong>Ferramentas (Tools) &gt; Placa (Board) &gt; ESP8266 Modules</strong> e selecione <strong>&quot;LOLIN(WEMOS) D1 R2 &amp; mini&quot;</strong> .</li>
+<li>Com a placa conectada, vá em <strong>Ferramentas (Tools) &gt; Porta (Port)</strong> e selecione a porta COM que corresponde ao seu dispositivo (a que apareceu no Gerenciador de Dispositivos).</li>
+</ol>
+<h3>Configurações Recomendadas para Upload</h3>
+<p>As seguintes opções, disponíveis no menu <strong>Ferramentas (Tools)</strong>, são as recomendadas para a Wemos D1 Mini (ESP-12F) .</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Opção de Configuração</th>
+<th style="text-align:left">Valor Recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>CPU Frequency</strong></td>
+<td style="text-align:left"><code>80 MHz</code> (ou <code>160 MHz</code>, dependendo da necessidade de desempenho)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Flash Size</strong></td>
+<td style="text-align:left"><code>4M (FS:1MB OTA:~1019KB)</code> ou <code>4M (3M SPIFFS)</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Upload Speed</strong></td>
+<td style="text-align:left"><code>921600</code> (padrão) ou <code>115200</code> se houver erros</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Flash Mode</strong></td>
+<td style="text-align:left"><code>DOUT</code> (compatível)</td>
+</tr>
+</tbody>
+</table>
+<h3>Passo Final: Testar o Upload</h3>
+<ol>
+<li>Abra um exemplo simples, como <strong>Arquivo (File) &gt; Exemplos (Examples) &gt; 01.Basics &gt; Blink</strong>.</li>
+<li>Certifique-se de que a placa e a porta estão selecionadas corretamente.</li>
+<li>Clique no botão <strong>Carregar (Upload)</strong>.</li>
+<li>Aguarde a compilação e o upload. O LED integrado da placa (geralmente conectado ao pino D0 ou GPIO2) deve começar a piscar.</li>
+</ol>
+<h3>Solução de Problemas</h3>
+<ul>
+<li><strong>Erro &quot;Waiting for packet header&quot;:</strong> Se o upload falhar com esta mensagem, tente reduzir a <strong>Upload Speed</strong> para <code>115200</code> no menu <strong>Ferramentas (Tools)</strong> .</li>
+<li><strong>Placa não é reconhecida:</strong> Verifique se o driver CH340 foi instalado corretamente, se o cabo USB suporta dados e se a porta COM selecionada está correta .</li>
+<li><strong>Pinos no código:</strong> Ao programar, você pode se referir aos pinos pela nomenclatura da placa (ex: <code>D1</code>, <code>D4</code>), que a IDE mapeia para os GPIOs correspondentes .</li>
+</ul>
+</div></div><div class="msg user"><div class="who">Você<time>24/08/2026 12:11</time></div><div class="imgs"><a href="imagens/e08676e5_04e1faaa-0f64-49d4-a6d4-e9181ad97385_image.png" target="_blank"><img loading="lazy" src="imagens/e08676e5_04e1faaa-0f64-49d4-a6d4-e9181ad97385_image.png" alt="image.png"></a></div></div><div class="msg bot"><div class="who">DeepSeek<time>24/08/2026 12:11</time></div><div class="body"><p>Com base na imagem que você enviou, identifiquei o problema principal: <strong>você está com a placa errada selecionada</strong>. A sua Arduino IDE está configurada para uma placa <strong>ESP32</strong> (&quot;ESP32 Dev Module&quot;), mas a Wemos D1 Mini é uma placa <strong>ESP8266</strong>.</p>
+<h2>🔧 Correção Necessária</h2>
+<h3>1. Selecionar a Placa Correta</h3>
+<p>No menu <strong>Ferramentas (Tools) &gt; Placa (Board)</strong>, você precisa selecionar:</p>
+<pre><code>LOLIN(WEMOS) D1 R2 &amp; mini
+</code></pre>
+<p>Esta opção aparece na lista da sua imagem (na seção &quot;ESP8266&quot; do menu).</p>
+<hr />
+<h3>2. Ajustar as Configurações para ESP8266</h3>
+<p>Com a placa correta selecionada, as opções no menu <strong>Ferramentas</strong> mudarão. Configure conforme abaixo:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Configuração</th>
+<th style="text-align:left">Valor Recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>CPU Frequency</strong></td>
+<td style="text-align:left"><code>80 MHz</code> (ou <code>160 MHz</code> se precisar de mais desempenho)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Flash Size</strong></td>
+<td style="text-align:left"><code>4M (1MB SPIFFS)</code> ou <code>4M (3M SPIFFS)</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Upload Speed</strong></td>
+<td style="text-align:left"><code>921600</code> (padrão, mantenha)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Flash Mode</strong></td>
+<td style="text-align:left"><code>DOUT</code> (recomendado para Wemos D1 Mini)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Reset Method</strong></td>
+<td style="text-align:left"><code>nodemcu</code> (padrão)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3. Selecionar a Porta COM Correta</h3>
+<p>Na sua imagem, a porta selecionada é <strong>&quot;COM1&quot;</strong>, que geralmente <strong>não</strong> é a porta correta para a Wemos D1 Mini.</p>
+<ul>
+<li>Desconecte e reconecte a placa USB.</li>
+<li>Vá em <strong>Ferramentas &gt; Porta</strong> e veja quais portas aparecem.</li>
+<li>A porta correta geralmente tem um número mais alto (ex: <code>COM3</code>, <code>COM4</code>, <code>COM7</code>).</li>
+<li>Se não aparecer nenhuma porta além da COM1, o <strong>driver CH340</strong> não está instalado corretamente (veja orientações no comentário anterior).</li>
+</ul>
+<hr />
+<h3>4. Resumo do Que Fazer</h3>
+<ol>
+<li><strong>Placa:</strong> <code>Ferramentas &gt; Placa &gt; ESP8266 Modules &gt; LOLIN(WEMOS) D1 R2 &amp; mini</code></li>
+<li><strong>Porta:</strong> Selecione a porta COM correta (não COM1)</li>
+<li><strong>Flash Mode:</strong> Altere para <code>DOUT</code></li>
+<li><strong>Teste:</strong> Carregue o exemplo <code>Blink</code></li>
+</ol>
+<hr />
+<h3>⚠️ Observação Importante</h3>
+<p>Sua imagem mostra que o pacote <strong>esp8266:esp8266@3.1.2</strong> já está instalado corretamente, então você <strong>não precisa</strong> reinstalar nada. Basta <strong>selecionar a placa certa</strong> e a <strong>porta correta</strong> que o upload funcionará.</p>
+<p>Se após essas alterações o upload ainda falhar com erro <code>&quot;Waiting for packet header&quot;</code>, reduza a <strong>Upload Speed</strong> para <code>115200</code>.</p>
+</div></div><div class="msg user"><div class="who">Você<time>24/08/2026 12:14</time></div><div class="body"><p>. Variables and constants in RAM (global, static), used 28104 / 80192 bytes (35%)
+║   SEGMENT  BYTES    DESCRIPTION
+╠══ DATA     1496     initialized variables
+╠══ RODATA   920      constants<br />
+╚══ BSS      25688    zeroed variables
+. Instruction RAM (IRAM_ATTR, ICACHE_RAM_ATTR), used 59667 / 65536 bytes (91%)
+║   SEGMENT  BYTES    DESCRIPTION
+╠══ ICACHE   32768    reserved space for flash instruction cache
+╚══ IRAM     26899    code in IRAM<br />
+. Code in flash (default, ICACHE_FLASH_ATTR), used 232148 / 1048576 bytes (22%)
+║   SEGMENT  BYTES    DESCRIPTION
+╚══ IROM     232148   code in flash<br />
+esptool.py v3.0
+Serial port COM1
+Connecting........<em><strong><strong>.....</strong></strong></em>.....<em><strong><strong>.....</strong></strong></em>.....<em><strong><strong>.....</strong></strong></em>....._____
+A fatal esptool.py error occurred: Failed to connect to ESP8266: Timed out waiting for packet header</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>24/08/2026 12:14</time></div><div class="body"><p>O erro que você está enfrentando é clássico: <strong>&quot;Failed to connect to ESP8266: Timed out waiting for packet header&quot;</strong>. Isso significa que o computador não consegue se comunicar com a Wemos D1 Mini durante o processo de upload.</p>
+<p>Analisando o log, identifiquei <strong>dois problemas principais</strong>:</p>
+<hr />
+<h2>🚨 Problema 1: Porta COM Errada</h2>
+<pre><code>Serial port COM1
+</code></pre>
+<p><strong>COM1</strong> é geralmente uma porta serial interna do computador (ou virtual), <strong>não</strong> a porta da Wemos D1 Mini.</p>
+<h3>Solução:</h3>
+<ol>
+<li>Desconecte a Wemos D1 Mini do USB.</li>
+<li>Abra o <strong>Gerenciador de Dispositivos</strong> do Windows (tecla Windows + X &gt; Gerenciador de Dispositivos).</li>
+<li>Expanda a seção <strong>&quot;Portas (COM e LPT)&quot;</strong>.</li>
+<li>Conecte a Wemos D1 Mini novamente e veja qual porta nova aparece (ex: <code>COM3</code>, <code>COM4</code>, <code>COM7</code>).</li>
+<li>Na Arduino IDE, vá em <strong>Ferramentas &gt; Porta</strong> e selecione a porta que apareceu.</li>
+</ol>
+<blockquote>
+<p>⚠️ Se <strong>nenhuma porta nova</strong> aparecer, o driver do CH340 não está instalado. Baixe e instale o driver do site do fabricante.</p>
+</blockquote>
+<hr />
+<h2>🚨 Problema 2: Placa Errada Selecionada (Confirmado)</h2>
+<p>Seu log mostra que ainda está tentando usar a placa <strong>ESP32</strong>, mas a Wemos D1 Mini é <strong>ESP8266</strong>.</p>
+<h3>Solução:</h3>
+<p>No menu <strong>Ferramentas &gt; Placa &gt; ESP8266 Modules</strong>, selecione:</p>
+<pre><code>LOLIN(WEMOS) D1 R2 &amp; mini
+</code></pre>
+<hr />
+<h2>🚨 Problema 3: Modo de Upload (Flash Mode) Incorreto</h2>
+<p>O ESP8266 da Wemos D1 Mini geralmente requer o modo <strong>DOUT</strong> para funcionar corretamente.</p>
+<h3>Solução:</h3>
+<p>Com a placa correta selecionada, vá em <strong>Ferramentas &gt; Flash Mode</strong> e altere para:</p>
+<pre><code>DOUT
+</code></pre>
+<hr />
+<h2>✅ Passo a Passo Completo para Corrigir</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Passo</th>
+<th style="text-align:left">Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1</strong></td>
+<td style="text-align:left">Instale o driver <strong>CH340</strong> (se ainda não fez)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2</strong></td>
+<td style="text-align:left">Conecte a Wemos D1 Mini via USB</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3</strong></td>
+<td style="text-align:left">Verifique no Gerenciador de Dispositivos qual porta COM apareceu</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4</strong></td>
+<td style="text-align:left">Na Arduino IDE: <strong>Ferramentas &gt; Placa &gt; ESP8266 Modules &gt; LOLIN(WEMOS) D1 R2 &amp; mini</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5</strong></td>
+<td style="text-align:left">Na Arduino IDE: <strong>Ferramentas &gt; Porta &gt; [porta COM correta]</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>6</strong></td>
+<td style="text-align:left">Na Arduino IDE: <strong>Ferramentas &gt; Flash Mode &gt; DOUT</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>7</strong></td>
+<td style="text-align:left">Tente o upload novamente</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🔧 Se ainda falhar...</h2>
+<h3>Opção A: Reduzir a velocidade de upload</h3>
+<p>Vá em <strong>Ferramentas &gt; Upload Speed</strong> e altere para <code>115200</code>.</p>
+<h3>Opção B: Usar o botão manual (técnica do &quot;bootloader&quot;)</h3>
+<ol>
+<li>Segure o botão <strong>FLASH</strong> (ou <strong>D3/GPIO0</strong>) na placa.</li>
+<li>Clique em <strong>Upload</strong> na Arduino IDE.</li>
+<li>Quando aparecer <code>&quot;Connecting...&quot;</code>, solte o botão.</li>
+<li>O upload deve começar.</li>
+</ol>
+<h3>Opção C: Verificar o cabo USB</h3>
+<p>Certifique-se de que o cabo USB <strong>transmite dados</strong> (cabos de carregamento de celular geralmente não funcionam para programação).</p>
+<hr />
+<p>Após seguir esses passos, seu código deve ser carregado com sucesso na Wemos D1 Mini!</p>
+</div></div></div></body></html>

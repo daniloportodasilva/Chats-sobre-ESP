@@ -1,0 +1,126 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Configuração de WiFi com ESP32 e antena</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--user:#e3efff;--bd:#d9dde5;--mut:#6b7385;--code:#f0f2f6;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e4e7ee;--card:#1d222b;--user:#1e3250;--bd:#303744;--mut:#9099ab;--code:#12151a;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px}a{color:var(--acc)}
+.msg{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card);overflow-wrap:anywhere}
+.msg.user{background:var(--user)}.who{font-size:.75rem;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.who time{font-weight:400;margin-left:8px;text-transform:none;letter-spacing:0}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.6em 0}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--code)}
+blockquote{margin:.6em 0;padding:.1em 12px;border-left:4px solid var(--bd);color:var(--mut)}
+details{margin:8px 0;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--mut)}summary{cursor:pointer}
+details ul{padding-left:18px}.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.imgs img{max-width:260px;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
+.att{font-size:.85rem;color:var(--mut);margin:4px 0}.idx li{margin:6px 0}
+</style></head><body><div class="wrap"><p><a href="index.html">← Índice</a></p><h1>Configuração de WiFi com ESP32 e antena</h1><div class="meta">Criado em 07/11/2025 16:17 · Atualizado em 07/11/2025 16:17 · 2 mensagens</div><div class="msg user"><div class="who">Você<time>07/11/2025 16:17</time></div><div class="body"><p>controladora wi-fi cpm uma ES32 e uma antena 2.4GHz</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>07/11/2025 16:17</time></div><div class="body"><p>Olá! Entendo que você está trabalhando com uma <strong>controladora WiFi CPM</strong> (provavelmente uma <strong>ESP32</strong>) e uma <strong>antena 2.4GHz</strong>. Vou te ajudar com informações importantes sobre esse setup.</p>
+<h2>🔌 Conexões da Antena</h2>
+<p>A ESP32 normalmente tem dois pinos principais para RF:</p>
+<ul>
+<li><strong>GPIO1</strong> (TX) - Para dados de transmissão</li>
+<li><strong>GPIO3</strong> (RX) - Para dados de recepção</li>
+</ul>
+<p><strong>Importante:</strong> A maioria das ESP32 já tem antena PCB integrada. Se você vai conectar uma antena externa:</p>
+<ol>
+<li><strong>Verifique se há jumper/chave</strong> para selecionar entre antena interna/externa</li>
+<li><strong>Use cabo coaxial de qualidade</strong> para minimizar perdas</li>
+<li><strong>Mantenha o cabo o mais curto possível</strong></li>
+</ol>
+<h2>📡 Tipos de Antena 2.4GHz Compatíveis</h2>
+<ul>
+<li><strong>Antena Dipolo</strong> (mais comum)</li>
+<li><strong>Antena PCB</strong> (integrada)</li>
+<li><strong>Antena Cerâmica</strong> (para espaços reduzidos)</li>
+<li><strong>Antena Direcional</strong> (para maior alcance)</li>
+</ul>
+<h2>🔧 Configuração no Código</h2>
+<pre><code class="language-cpp">#include &lt;WiFi.h&gt;
+
+void setup() {
+  Serial.begin(115200);
+  
+  // Configuração básica do WiFi
+  WiFi.mode(WIFI_STA);  // Modo station
+  WiFi.setTxPower(WIFI_POWER_19_5dBm);  // Ajuste de potência
+  
+  // Conectar à rede
+  WiFi.begin(&quot;SSID&quot;, &quot;password&quot;);
+  
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println(&quot;Conectando...&quot;);
+  }
+  
+  Serial.println(&quot;Conectado!&quot;);
+  Serial.print(&quot;IP: &quot;);
+  Serial.println(WiFi.localIP());
+}
+
+void loop() {
+  // Monitorar qualidade do sinal
+  Serial.print(&quot;RSSI: &quot;);
+  Serial.println(WiFi.RSSI());
+  delay(5000);
+}
+</code></pre>
+<h2>⚡ Otimizações de Performance</h2>
+<h3>1. <strong>Ajuste de Potência</strong></h3>
+<pre><code class="language-cpp">// Níveis disponíveis (ESP32):
+WiFi.setTxPower(WIFI_POWER_19_5dBm);  // Máximo
+WiFi.setTxPower(WIFI_POWER_15dBm);
+WiFi.setTxPower(WIFI_POWER_11dBm);
+WiFi.setTxPower(WIFI_POWER_8_5dBm);
+WiFi.setTxPower(WIFI_POWER_7dBm);
+WiFi.setTxPower(WIFI_POWER_5dBm);
+WiFi.setTxPower(WIFI_POWER_2dBm);
+WiFi.setTxPower(WIFI_POWER_MINUS_1dBm);  // Mínimo
+</code></pre>
+<h3>2. <strong>Configuração de Canal</strong></h3>
+<pre><code class="language-cpp">// Definir canal específico (1-13)
+WiFi.begin(&quot;SSID&quot;, &quot;password&quot;, 6);  // Canal 6
+</code></pre>
+<h2>🛠️ Solução de Problemas Comuns</h2>
+<h3><strong>Sinal Fraco:</strong></h3>
+<ul>
+<li>Verifique soldas dos conectores da antena</li>
+<li>Teste diferentes orientações da antena</li>
+<li>Evite obstruções metálicas próximas</li>
+</ul>
+<h3><strong>Conexão Instável:</strong></h3>
+<pre><code class="language-cpp">// Monitorar qualidade da conexão
+void checkConnection() {
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println(&quot;Reconectando...&quot;);
+    WiFi.reconnect();
+  }
+}
+</code></pre>
+<h2>📊 Teste de Performance</h2>
+<pre><code class="language-cpp">void testWiFiPerformance() {
+  Serial.print(&quot;Força do sinal (RSSI): &quot;);
+  Serial.println(WiFi.RSSI());
+  
+  Serial.print(&quot;Taxa de conexão: &quot;);
+  Serial.println(WiFi.getMode());
+  
+  // Teste de velocidade básico
+  unsigned long start = millis();
+  // Seu código de teste aqui
+  unsigned long duration = millis() - start;
+  
+  Serial.print(&quot;Tempo de resposta: &quot;);
+  Serial.print(duration);
+  Serial.println(&quot; ms&quot;);
+}
+</code></pre>
+<h2>🎯 Dicas Importantes</h2>
+<ol>
+<li><strong>Posicionamento:</strong> Mantenha a antena afastada de fontes de interferência</li>
+<li><strong>Aterramento:</strong> Garanta bom aterramento do sistema</li>
+<li><strong>Alimentação:</strong> Use fonte estável - flutuações afetam o WiFi</li>
+<li><strong>Antena:</strong> Use antena com impedância de 50Ω compatível</li>
+</ol>
+<p>Precisa de ajuda com alguma configuração específica ou está enfrentando algum problema em particular?</p>
+</div></div></div></body></html>

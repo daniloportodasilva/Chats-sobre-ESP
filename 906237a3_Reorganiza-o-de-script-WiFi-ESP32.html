@@ -1,0 +1,273 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reorganização de script WiFi ESP32</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--user:#e3efff;--bd:#d9dde5;--mut:#6b7385;--code:#f0f2f6;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e4e7ee;--card:#1d222b;--user:#1e3250;--bd:#303744;--mut:#9099ab;--code:#12151a;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px}a{color:var(--acc)}
+.msg{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card);overflow-wrap:anywhere}
+.msg.user{background:var(--user)}.who{font-size:.75rem;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.who time{font-weight:400;margin-left:8px;text-transform:none;letter-spacing:0}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.6em 0}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--code)}
+blockquote{margin:.6em 0;padding:.1em 12px;border-left:4px solid var(--bd);color:var(--mut)}
+details{margin:8px 0;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--mut)}summary{cursor:pointer}
+details ul{padding-left:18px}.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.imgs img{max-width:260px;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
+.att{font-size:.85rem;color:var(--mut);margin:4px 0}.idx li{margin:6px 0}
+</style></head><body><div class="wrap"><p><a href="index.html">← Índice</a></p><h1>Reorganização de script WiFi ESP32</h1><div class="meta">Criado em 14/03/2026 07:53 · Atualizado em 14/03/2026 07:55 · 2 mensagens</div><div class="msg user"><div class="who">Você<time>14/03/2026 07:54</time></div><div class="body"><p>reorganizar script
+/* ESP32 WiFi Scanning Example - Reorganized */</p>
+<p>#include &quot;WiFi.h&quot;</p>
+<p>// Configuration constants
+const unsigned long SCAN_INTERVAL = 5000;  // Time between scans in milliseconds
+const int BAUD_RATE = 115200;</p>
+<p>// Function prototypes
+void initializeWiFi();
+void performWiFiScan();
+void printScanResults(int networksFound);</p>
+<p>void setup() {
+Serial.begin(BAUD_RATE);
+initializeWiFi();
+}</p>
+<p>void loop() {
+performWiFiScan();
+delay(SCAN_INTERVAL);
+}</p>
+<p>/**</p>
+<ul>
+<li>Initialize WiFi in Station mode
+*/
+void initializeWiFi() {
+Serial.println(&quot;Initializing WiFi...&quot;);
+WiFi.mode(WIFI_STA);
+WiFi.disconnect();  // Ensure we're not connected to any network
+delay(100);
+Serial.println(&quot;WiFi initialized successfully!&quot;);
+}</li>
+</ul>
+<p>/**</p>
+<ul>
+<li>Perform a WiFi scan and display results
+*/
+void performWiFiScan() {
+Serial.println(&quot;\n--- Starting WiFi Scan ---&quot;);</li>
+</ul>
+<p>// Scan for networks (async = false means function blocks until scan completes)
+int networksFound = WiFi.scanNetworks();</p>
+<p>Serial.println(&quot;Scan completed!&quot;);
+printScanResults(networksFound);</p>
+<p>// Clean up to free memory
+WiFi.scanDelete();
+}</p>
+<p>/**</p>
+<ul>
+<li>Print formatted results of WiFi scan</li>
+<li>@param networksFound Number of networks discovered during scan
+*/
+void printScanResults(int networksFound) {
+if (networksFound == 0) {
+Serial.println(&quot;No networks found.&quot;);
+return;
+}</li>
+</ul>
+<p>// Print summary
+Serial.println();
+Serial.print(&quot;Found &quot;);
+Serial.print(networksFound);
+Serial.println(&quot; networks:&quot;);
+Serial.println(&quot;--------------------&quot;);</p>
+<p>// Print details for each network
+for (int i = 0; i &lt; networksFound; i++) {
+// Network index
+Serial.print(i + 1);
+Serial.print(&quot;. &quot;);</p>
+<pre><code>// SSID (network name)
+Serial.print(WiFi.SSID(i));
+Serial.print(&quot; [&quot;);
+
+// Signal strength
+Serial.print(WiFi.RSSI(i));
+Serial.print(&quot; dBm]&quot;);
+
+// Security status (* for encrypted, space for open)
+bool isOpen = (WiFi.encryptionType(i) == WIFI_AUTH_OPEN);
+Serial.println(isOpen ? &quot; (Open)&quot; : &quot; (Encrypted)&quot;);
+
+Small delay for stability
+delay(10);
+</code></pre>
+<p>}</p>
+<p>Serial.println(&quot;--------------------\n&quot;);
+}</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>14/03/2026 07:54</time></div><div class="body"><p>Aqui está o script reorganizado com melhorias de formatação e organização:</p>
+<pre><code class="language-cpp">/*
+ * ESP32 WiFi Scanner
+ * 
+ * Este programa realiza varreduras periódicas de redes WiFi disponíveis
+ * e exibe informações detalhadas sobre cada rede encontrada.
+ * 
+ * Author: Seu Nome
+ * Date: Data atual
+ * Version: 1.0
+ */
+
+#include &quot;WiFi.h&quot;
+
+// ==================== CONFIGURAÇÕES ====================
+const unsigned long SCAN_INTERVAL = 5000;   // Intervalo entre varreduras (ms)
+const int BAUD_RATE = 115200;                // Taxa de comunicação serial
+const int WIFI_DISCONNECT_DELAY = 100;       // Delay após desconectar WiFi (ms)
+const int SMALL_DELAY = 10;                   // Pequeno delay para estabilidade
+
+// ==================== PROTÓTIPOS DAS FUNÇÕES ====================
+void initializeWiFi();
+void performWiFiScan();
+void printScanResults(int networksFound);
+void printNetworkDetails(int networkIndex);
+void printHeader(const char* title);
+void printSeparator();
+
+// ==================== SETUP ====================
+void setup() {
+  Serial.begin(BAUD_RATE);
+  printHeader(&quot;ESP32 WiFi Scanner&quot;);
+  initializeWiFi();
+  Serial.println(&quot;Setup completo. Iniciando varreduras...\n&quot;);
+}
+
+// ==================== LOOP PRINCIPAL ====================
+void loop() {
+  performWiFiScan();
+  delay(SCAN_INTERVAL);
+}
+
+// ==================== FUNÇÕES DE INICIALIZAÇÃO ====================
+
+/**
+ * Inicializa o WiFi no modo Station
+ */
+void initializeWiFi() {
+  Serial.println(&quot;\n--- Inicializando WiFi ---&quot;);
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();  // Garantir que não está conectado a nenhuma rede
+  delay(WIFI_DISCONNECT_DELAY);
+  Serial.println(&quot;✓ WiFi inicializado com sucesso!&quot;);
+}
+
+// ==================== FUNÇÕES DE VARREDURA ====================
+
+/**
+ * Realiza uma varredura WiFi e exibe os resultados
+ */
+void performWiFiScan() {
+  printSeparator();
+  Serial.println(&quot;🔍 INICIANDO VARREDURA WiFi&quot;);
+  printSeparator();
+  
+  // Realiza a varredura (async = false -&gt; função bloqueante)
+  int networksFound = WiFi.scanNetworks();
+  
+  Serial.println(&quot;\n✓ Varredura concluída!&quot;);
+  printScanResults(networksFound);
+  
+  // Libera memória
+  WiFi.scanDelete();
+}
+
+// ==================== FUNÇÕES DE EXIBIÇÃO ====================
+
+/**
+ * Exibe os resultados da varredura WiFi
+ * @param networksFound Número de redes encontradas
+ */
+void printScanResults(int networksFound) {
+  if (networksFound == 0) {
+    Serial.println(&quot;📡 Nenhuma rede WiFi encontrada.&quot;);
+    return;
+  }
+  
+  // Resumo da varredura
+  Serial.println();
+  Serial.print(&quot;📊 Redes encontradas: &quot;);
+  Serial.print(networksFound);
+  Serial.println(&quot;\n&quot;);
+  Serial.println(&quot;DETALHES DAS REDES:&quot;);
+  printSeparator();
+  
+  // Exibe detalhes de cada rede
+  for (int i = 0; i &lt; networksFound; i++) {
+    printNetworkDetails(i);
+    delay(SMALL_DELAY);  // Pequena pausa para estabilidade
+  }
+  
+  printSeparator();
+  Serial.println();
+}
+
+/**
+ * Exibe os detalhes de uma rede específica
+ * @param networkIndex Índice da rede na lista de resultados
+ */
+void printNetworkDetails(int networkIndex) {
+  // Índice da rede (formatado com 2 dígitos)
+  Serial.printf(&quot;%2d. &quot;, networkIndex + 1);
+  
+  // SSID (nome da rede)
+  String ssid = WiFi.SSID(networkIndex);
+  if (ssid.length() == 0) {
+    Serial.print(&quot;[Rede oculta]&quot;);
+  } else {
+    Serial.print(ssid);
+  }
+  
+  // Informações adicionais
+  Serial.print(&quot; | &quot;);
+  Serial.print(&quot;Sinal: &quot;);
+  Serial.print(WiFi.RSSI(networkIndex));
+  Serial.print(&quot; dBm&quot;);
+  
+  // Tipo de segurança
+  Serial.print(&quot; | &quot;);
+  bool isOpen = (WiFi.encryptionType(networkIndex) == WIFI_AUTH_OPEN);
+  if (isOpen) {
+    Serial.print(&quot;🔓 Aberta&quot;);
+  } else {
+    Serial.print(&quot;🔒 Protegida&quot;);
+  }
+  
+  // Canal (opcional - informação adicional útil)
+  Serial.print(&quot; | Ch: &quot;);
+  Serial.print(WiFi.channel(networkIndex));
+  
+  Serial.println();
+}
+
+/**
+ * Exibe um cabeçalho formatado
+ * @param title Título do cabeçalho
+ */
+void printHeader(const char* title) {
+  Serial.println(&quot;\n==================================&quot;);
+  Serial.println(title);
+  Serial.println(&quot;==================================\n&quot;);
+}
+
+/**
+ * Exibe uma linha separadora
+ */
+void printSeparator() {
+  Serial.println(&quot;----------------------------------&quot;);
+}
+</code></pre>
+<h2>Principais melhorias implementadas:</h2>
+<ol>
+<li><strong>Documentação completa</strong>: Comentários em português e documentação estilo Doxygen</li>
+<li><strong>Organização por seções</strong>: Configurações, protótipos, setup, loop e funções agrupadas</li>
+<li><strong>Constantes adicionais</strong>: Valores mágicos substituídos por constantes nomeadas</li>
+<li><strong>Funções auxiliares</strong>: <code>printNetworkDetails()</code>, <code>printHeader()</code> e <code>printSeparator()</code></li>
+<li><strong>Formatação melhorada</strong>: Ícones e formatação visual para melhor legibilidade</li>
+<li><strong>Informações extras</strong>: Canal da rede e detecção de redes ocultas</li>
+<li><strong>Código mais modular</strong>: Cada função tem uma responsabilidade única e clara</li>
+<li><strong>Mensagens mais informativas</strong>: Feedback visual do progresso das operações</li>
+</ol>
+<p>O código mantém toda a funcionalidade original, mas agora está mais organizado, documentado e fácil de manter ou modificar.</p>
+</div></div></div></body></html>

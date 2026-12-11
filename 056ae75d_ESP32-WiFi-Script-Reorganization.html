@@ -1,0 +1,158 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESP32 WiFi Script Reorganization</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--user:#e3efff;--bd:#d9dde5;--mut:#6b7385;--code:#f0f2f6;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e4e7ee;--card:#1d222b;--user:#1e3250;--bd:#303744;--mut:#9099ab;--code:#12151a;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px}a{color:var(--acc)}
+.msg{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card);overflow-wrap:anywhere}
+.msg.user{background:var(--user)}.who{font-size:.75rem;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.who time{font-weight:400;margin-left:8px;text-transform:none;letter-spacing:0}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.6em 0}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--code)}
+blockquote{margin:.6em 0;padding:.1em 12px;border-left:4px solid var(--bd);color:var(--mut)}
+details{margin:8px 0;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--mut)}summary{cursor:pointer}
+details ul{padding-left:18px}.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.imgs img{max-width:260px;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
+.att{font-size:.85rem;color:var(--mut);margin:4px 0}.idx li{margin:6px 0}
+</style></head><body><div class="wrap"><p><a href="index.html">← Índice</a></p><h1>ESP32 WiFi Script Reorganization</h1><div class="meta">Criado em 14/03/2026 07:51 · Atualizado em 14/03/2026 07:52 · 2 mensagens</div><div class="msg user"><div class="who">Você<time>14/03/2026 07:51</time></div><div class="body"><p>reorganizar script
+/* ESP32 WiFi Scanning example */</p>
+<p>#include &quot;WiFi.h&quot;</p>
+<p>void setup() {
+Serial.begin(115200);
+Serial.println(&quot;Initializing WiFi...&quot;);
+WiFi.mode(WIFI_STA);
+Serial.println(&quot;Setup done!&quot;);
+}</p>
+<p>void loop() {
+Serial.println(&quot;Scanning...&quot;);</p>
+<p>// WiFi.scanNetworks will return the number of networks found
+int n = WiFi.scanNetworks();
+Serial.println(&quot;Scan done!&quot;);
+if (n == 0) {
+Serial.println(&quot;No networks found.&quot;);
+} else {
+Serial.println();
+Serial.print(n);
+Serial.println(&quot; networks found&quot;);
+for (int i = 0; i &lt; n; ++i) {
+// Print SSID and RSSI for each network found
+Serial.print(i + 1);
+Serial.print(&quot;: &quot;);
+Serial.print(WiFi.SSID(i));
+Serial.print(&quot; (&quot;);
+Serial.print(WiFi.RSSI(i));
+Serial.print(&quot;)&quot;);
+Serial.println((WiFi.encryptionType(i) == WIFI_AUTH_OPEN) ? &quot; &quot; : &quot;*&quot;);
+delay(10);
+}
+}
+Serial.println(&quot;&quot;);</p>
+<p>// Wait a bit before scanning again
+delay(5000);
+}</p>
+</div></div><div class="msg bot"><div class="who">DeepSeek<time>14/03/2026 07:51</time></div><div class="body"><p>Here's a reorganized version of your ESP32 WiFi scanning script with better structure and comments:</p>
+<pre><code class="language-cpp">/* ESP32 WiFi Scanning Example - Reorganized */
+
+#include &quot;WiFi.h&quot;
+
+// Configuration constants
+const unsigned long SCAN_INTERVAL = 5000;  // Time between scans in milliseconds
+const int BAUD_RATE = 115200;
+
+// Function prototypes
+void initializeWiFi();
+void performWiFiScan();
+void printScanResults(int networksFound);
+
+void setup() {
+  Serial.begin(BAUD_RATE);
+  initializeWiFi();
+}
+
+void loop() {
+  performWiFiScan();
+  delay(SCAN_INTERVAL);
+}
+
+/**
+ * Initialize WiFi in Station mode
+ */
+void initializeWiFi() {
+  Serial.println(&quot;Initializing WiFi...&quot;);
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();  // Ensure we're not connected to any network
+  delay(100);
+  Serial.println(&quot;WiFi initialized successfully!&quot;);
+}
+
+/**
+ * Perform a WiFi scan and display results
+ */
+void performWiFiScan() {
+  Serial.println(&quot;\n--- Starting WiFi Scan ---&quot;);
+  
+  // Scan for networks (async = false means function blocks until scan completes)
+  int networksFound = WiFi.scanNetworks();
+  
+  Serial.println(&quot;Scan completed!&quot;);
+  printScanResults(networksFound);
+  
+  // Clean up to free memory
+  WiFi.scanDelete();
+}
+
+/**
+ * Print formatted results of WiFi scan
+ * @param networksFound Number of networks discovered during scan
+ */
+void printScanResults(int networksFound) {
+  if (networksFound == 0) {
+    Serial.println(&quot;No networks found.&quot;);
+    return;
+  }
+  
+  // Print summary
+  Serial.println();
+  Serial.print(&quot;Found &quot;);
+  Serial.print(networksFound);
+  Serial.println(&quot; networks:&quot;);
+  Serial.println(&quot;--------------------&quot;);
+  
+  // Print details for each network
+  for (int i = 0; i &lt; networksFound; i++) {
+    // Network index
+    Serial.print(i + 1);
+    Serial.print(&quot;. &quot;);
+    
+    // SSID (network name)
+    Serial.print(WiFi.SSID(i));
+    Serial.print(&quot; [&quot;);
+    
+    // Signal strength
+    Serial.print(WiFi.RSSI(i));
+    Serial.print(&quot; dBm]&quot;);
+    
+    // Security status (* for encrypted, space for open)
+    bool isOpen = (WiFi.encryptionType(i) == WIFI_AUTH_OPEN);
+    Serial.println(isOpen ? &quot; (Open)&quot; : &quot; (Encrypted)&quot;);
+    
+    Small delay for stability
+    delay(10);
+  }
+  
+  Serial.println(&quot;--------------------\n&quot;);
+}
+</code></pre>
+<h2>Key improvements made:</h2>
+<ol>
+<li><strong>Constants at the top</strong> - Easy to modify configuration values</li>
+<li><strong>Function prototypes</strong> - Clear declaration of functions used</li>
+<li><strong>Modular functions</strong> - Each function has a single responsibility</li>
+<li><strong>Descriptive comments</strong> - Better documentation of what each part does</li>
+<li><strong>Cleanup</strong> - Added <code>WiFi.scanDelete()</code> to free memory after scan</li>
+<li><strong>Better formatting</strong> - Improved output readability</li>
+<li><strong>Error handling</strong> - More structured approach to handling no networks found</li>
+<li><strong>WiFi disconnect</strong> - Ensures clean state before scanning</li>
+</ol>
+<p>The script maintains the same functionality but is now more organized, maintainable, and easier to understand.</p>
+</div></div></div></body></html>
